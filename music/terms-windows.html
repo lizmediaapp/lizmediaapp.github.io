@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.localhost')) {
+        return;
+      }
+
+      var targetHost = host;
+      var shouldRedirect = false;
+
+      if (host === 'lizmediaapp.github.io') {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === 'www.music.lizmediaapp.com') {
+        targetHost = canonicalHost;
+        shouldRedirect = true;
+      } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host !== canonicalHost) {
+        return;
+      }
+
+      if (path === '/index.html') {
+        path = '/';
+        shouldRedirect = true;
+      } else if (/\/index\.html$/.test(path)) {
+        path = path.replace(/\/index\.html$/, '/');
+        shouldRedirect = true;
+      }
+
+      if (host === canonicalHost && window.location.protocol !== 'https:') {
+        shouldRedirect = true;
+      }
+
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Terms of Service for Windows - LizMusic</title>
+  <meta name="description" content="Read the LizMusic for Windows terms covering use, your music, software updates, and support.">
+  <link rel="canonical" href="https://music.lizmediaapp.com/terms-windows.html">
+  <link rel="icon" type="image/x-icon" href="./image/lizmusic.ico">
+  <link rel="stylesheet" href="./assets/static-tailwind.css">
+  <meta property="og:title" content="Terms of Service for Windows - LizMusic">
+  <meta property="og:description" content="Read the LizMusic for Windows terms covering use, your music, software updates, and support.">
+  <meta property="og:url" content="https://music.lizmediaapp.com/terms-windows.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Terms of Service for Windows - LizMusic">
+  <meta name="twitter:description" content="Read the LizMusic for Windows terms covering use, your music, software updates, and support.">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Terms of Service for Windows - LizMusic","url":"https://music.lizmediaapp.com/terms-windows.html","description":"Read the LizMusic for Windows terms covering use, your music, software updates, and support.","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/"}}</script>
+<script src="./assets/back-to-top.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+<main class="max-w-4xl mx-auto px-6 py-12">
+<h1 class="text-4xl md:text-5xl font-black text-brand-chestnut mb-8">Terms of Service for Windows</h1>
+<p class="text-sm text-text-muted mb-8">Last updated: November 22, 2026</p>
+<div class="space-y-8 text-text-muted">
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">1. Scope</h2><p class="leading-relaxed">These terms apply to the Windows version of LizMusic (the App), provided by the LizMusic developer. Please read them before using the App. By using the App, you agree to these terms. If you do not agree, do not use the App. The separate terms applicable to other LizMusic products are not changed by this page.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">2. The App and your music</h2><p class="leading-relaxed">LizMusic for Windows is a desktop music player that helps you play and organize music from locations you choose. Its available features may change between versions. You provide your own audio, lyrics, artwork, and other content; the App does not grant you rights to that content. You are responsible for ensuring that you have the rights and permissions needed to access and use it, and for complying with applicable law.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">3. Using the software</h2><p class="leading-relaxed">You may install and use the App in accordance with these terms and applicable law. You may not use the App to infringe others’ rights, interfere with its operation, or violate the law. These terms do not override rights that applicable law grants you. The developer and relevant licensors retain their rights in the App and its components.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">4. Your files and backups</h2><p class="leading-relaxed">The App maintains a local library and settings to provide its features. You remain responsible for your music files, access to your chosen locations, and your backups. Files and settings can become unavailable or be lost because of device failure, removal, uninstalling software, or other events. Keep an independent backup of content and data that matters to you. Moving from an earlier Windows release may involve importing a copy of existing library data; versions may then maintain separate changes.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">5. Updates and third-party services</h2><p class="leading-relaxed">Updates may be made available through Microsoft Store or another distribution source from which you obtained the App. Those services are operated by their respective providers and may have their own terms. Availability and installation of updates depend on that source and your settings. Features, compatibility, and supported versions may change over time.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">6. Third-party components</h2><p class="leading-relaxed">The App includes third-party and open-source components, which are subject to their own license terms and notices provided with the App. Nothing in these terms removes any rights you have under those licenses.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">7. Privacy</h2><p class="leading-relaxed">The <a class="hover:text-brand-chestnut" href="./privacy-windows.html">LizMusic for Windows Privacy Policy</a> describes the handling of information when you use the Windows App. Microsoft Store, websites, and other third-party services handle information under their own policies.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">8. Availability and responsibility</h2><p class="leading-relaxed">We aim to provide a reliable App, but cannot promise uninterrupted or error-free operation, compatibility with every device or file, or the continued availability of every feature. To the extent permitted by applicable law, the App is provided as available. Nothing in these terms excludes or limits liability or consumer rights that cannot legally be excluded or limited.</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">9. Changes and contact</h2><p class="leading-relaxed">We may update these terms as the App or applicable requirements change. The current version and its update date will be published on this page. For questions about the Windows App or these terms, contact <a class="hover:text-brand-chestnut" href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a>.</p></section>
+</div>
+</main>
+<footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6"><div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row"><p>&copy; 2026 Liz Media. All rights reserved.</p><nav class="flex gap-6" aria-label="Windows legal links"><a href="./terms-windows.html" class="hover:text-brand-chestnut">Windows Terms</a><a href="./privacy-windows.html" class="hover:text-brand-chestnut">Windows Privacy</a></nav></div></footer>
+</body>
+</html>

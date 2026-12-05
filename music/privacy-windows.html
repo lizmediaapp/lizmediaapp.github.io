@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+      if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.localhost')) return;
+      var shouldRedirect = false;
+      if (host === 'lizmediaapp.github.io' || host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') {
+        if (path === '/music' || path.indexOf('/music/') === 0) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        }
+      } else if (host === 'www.music.lizmediaapp.com') {
+        shouldRedirect = true;
+      } else if (host === canonicalHost) {
+        if (path === '/music' || path.indexOf('/music/') === 0) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        }
+        if (window.location.protocol !== 'https:') shouldRedirect = true;
+      }
+      var target = 'https://' + canonicalHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) window.location.replace(target);
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Privacy Policy for Windows - LizMusic</title>
+  <meta name="description" content="Learn how LizMusic for Windows handles music libraries, settings, local logs, and optional external services.">
+  <link rel="canonical" href="https://music.lizmediaapp.com/privacy-windows.html">
+  <link rel="icon" type="image/x-icon" href="./image/lizmusic.ico">
+  <link rel="stylesheet" href="./assets/static-tailwind.css">
+  <meta property="og:title" content="Privacy Policy for Windows - LizMusic">
+  <meta property="og:description" content="Learn how LizMusic for Windows handles music libraries, settings, local logs, and optional external services.">
+  <meta property="og:url" content="https://music.lizmediaapp.com/privacy-windows.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Policy for Windows - LizMusic">
+  <meta name="twitter:description" content="Learn how LizMusic for Windows handles music libraries, settings, local logs, and optional external services.">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy for Windows - LizMusic","url":"https://music.lizmediaapp.com/privacy-windows.html","description":"Learn how LizMusic for Windows handles music libraries, settings, local logs, and optional external services.","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/"}}</script>
+  <script src="./assets/back-to-top.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <h1 class="text-4xl md:text-5xl font-black text-brand-chestnut mb-8">Privacy Policy for LizMusic on Windows</h1>
+    <p class="text-sm text-text-muted mb-8">Last updated: November 22, 2026</p>
+    <div class="space-y-8 text-text-muted">
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">1. Scope and contact</h2>
+        <p class="leading-relaxed mb-3">This policy describes how the LizMusic developer handles information when you use LizMusic for Windows. It is specific to the Windows application; other LizMusic products have their own policies.</p>
+        <p class="leading-relaxed">For privacy questions or requests, contact <a class="text-brand-chestnut" href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a>.</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">2. Information used by the app</h2>
+        <p class="leading-relaxed mb-3">You choose the music folders you want the app to use. To build and operate your library, LizMusic reads relevant music files and metadata, including file names and paths, track and artist details, album artwork, and available local lyrics.</p>
+        <p class="leading-relaxed mb-3">The app keeps a local database containing library and source records, playlists, favorites, playback state and history, and your settings. It may also keep artwork in a local cache. This information is used to organize your library, remember your choices, and support playback.</p>
+        <p class="leading-relaxed">Error logs are stored locally to help diagnose problems and may contain file paths and exception details. The app does not automatically send those logs to the developer. If you choose to share a log or contact support, please review the information you include.</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">3. Storage and migration</h2>
+        <p class="leading-relaxed mb-3">Application data is stored on your Windows device. Depending on the installation type, it is kept in the app's local data area or its Windows package data area. Your original music files stay at the locations you selected.</p>
+        <p class="leading-relaxed mb-3">On the first launch of the Microsoft Store package, if there is an eligible older EXE library and no existing package data, LizMusic can copy a snapshot of that library and available cached artwork into the package data area. It does not replace an existing package library. The original library and music files are retained.</p>
+        <p class="leading-relaxed">After this one-time import, the EXE and Microsoft Store installations keep separate data and do not automatically synchronize changes.</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">4. Connections and third-party services</h2>
+        <p class="leading-relaxed mb-3">A folder you select can be on your device or on a location provided through Windows, such as a network share. Access to a network location depends on your Windows settings and the provider of that location.</p>
+        <p class="leading-relaxed mb-3">When you choose an update or support link, Windows may open Microsoft Store, a browser, or another external service. Those providers process information under their own policies. The Windows version described here does not currently connect to WebDAV or cloud music providers or retrieve online lyrics through an in-app integration.</p>
+        <p class="leading-relaxed">This policy page is hosted on a website. When you visit it, your browser and the website's hosting or security providers may process technical request information, such as your IP address. Website access is separate from the app's local library processing.</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">5. Retention and your choices</h2>
+        <p class="leading-relaxed mb-3">Local library records, settings, cached artwork, and logs remain on your device until you remove them or they are removed as part of managing the app or Windows storage. Removing a source from the app does not itself delete the music files in that source. Uninstalling the Microsoft Store package may remove its package data; a separate older EXE library may remain. Back up data you want to keep before uninstalling or deleting files.</p>
+        <p class="leading-relaxed">You can choose which folders to add and whether to share diagnostic information with us. To ask about access, correction, deletion, or other rights that may apply to your information, email us. Information kept only on your device remains under your control; we cannot directly access or delete it without your involvement.</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">6. Security and changes</h2>
+        <p class="leading-relaxed mb-3">Protect your device and Windows account to help secure information stored there. No method of storage or transmission can be guaranteed completely secure.</p>
+        <p class="leading-relaxed">We may update this policy when the Windows app or its data practices change. The current version will be published on this page with an updated date.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6">
+    <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row">
+      <p>&copy; 2026 Liz Media. All rights reserved.</p>
+      <nav class="flex gap-6" aria-label="Windows legal links">
+        <a href="./terms-windows.html" class="hover:text-brand-chestnut">Windows Terms</a>
+        <a href="./privacy-windows.html" class="hover:text-brand-chestnut" aria-current="page">Windows Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
