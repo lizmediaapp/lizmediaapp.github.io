@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <title>打开 LizMusic</title>
+  <meta name="description" content="如果已安装 LizMusic，请打开应用，也可以前往 Google Play 安装。">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg: #fff8ef;
+      --ink: #23130b;
+      --muted: #6a5a50;
+      --card: rgba(255, 255, 255, 0.92);
+      --brand: #f47c20;
+      --brand-dark: #d8640f;
+      --line: rgba(36, 19, 11, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 196, 104, 0.55), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(110, 231, 183, 0.35), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    .shell {
+      width: min(100%, 560px);
+      padding: 32px clamp(14px, 4vw, 32px);
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 36px 80px -50px rgba(35, 19, 11, 0.45);
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(244, 124, 32, 0.12);
+      color: var(--brand-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 20px 0 12px;
+      font-size: clamp(2rem, 7vw, 3.3rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+
+    p {
+      margin: 0 auto;
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      padding: 15px 22px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      color: var(--ink);
+      background: linear-gradient(135deg, #f59e0b, var(--brand));
+      box-shadow: 0 18px 40px -24px rgba(244, 124, 32, 0.75);
+    }
+
+    .button-secondary {
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .status {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+  </style>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/open-app.html" data-local-href="../open-app.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/open-app.html" data-local-href="./open-app.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/open-app.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body>
+  <main class="shell"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./open-app.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../open-app.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="badge">Android 版 LizMusic</div>
+    <h1>打开 LizMusic</h1>
+    <p>如果这台 Android 设备已安装 LizMusic，请选择“打开应用”。按浏览器提示确认即可继续，取消则留在本页。</p>
+    <div class="actions">
+      <a id="open-button" class="button button-primary" href="lizmusic://open?target=home">打开应用</a>
+      <a id="store-button" class="button button-secondary" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.music">在 Google Play 获取</a>
+    </div>
+    <p class="status" id="status">如果应用没有打开，请从应用列表启动 LizMusic，或前往 Google Play 安装。你也可以 <a href="https://apps.microsoft.com/detail/9nj8smh2qd79">获取 Windows 版</a>。</p>
+    <p class="status"><a href="./">LizMusic 首页</a> · <a href="./help.html">帮助中心</a></p>
+    <nav class="status" aria-label="网站政策"><a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end--> · <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a></nav>
+  </main>
+  <script>
+    // Keep legacy campaign links usable without forwarding arbitrary URL data.
+    const params = new URLSearchParams(location.search);
+    const source = params.get('source');
+    const knownSource = /^(?:hero|footer|download-section|help-center-header|noscript-home|website|analysis|seo-(?:features|local|lyrics|offline|google-drive|dropbox|onedrive|webdav)-(?:hero|cta))$/;
+    const query = 'target=home' + (source && knownSource.test(source) ? '&source=' + encodeURIComponent(source) : '');
+    const button = document.getElementById('open-button');
+    if (/Android/i.test(navigator.userAgent)) {
+      button.href = 'intent://open?' + query + '#Intent;scheme=lizmusic;package=io.vicp.pomok.liz.music;end';
+    } else {
+      button.style.display = 'none';
+      document.querySelector('h1 + p').textContent = document.documentElement.lang === 'zh-CN'
+        ? '请在 Android 设备上打开此页面以启动已安装的应用。在电脑上，请选择下方的 Windows 版。'
+        : 'Open this page on an Android device to launch the installed app. On a PC, choose the Windows edition below.';
+    }
+    if (params.get('store') === '1') {
+      document.getElementById('store-button').className = 'button button-primary';
+      button.className = 'button button-secondary';
+    }
+  </script>
+
+
+</body></html>

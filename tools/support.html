@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ea">
+  <meta name="description" content="LizTools 支持中心。查看文件暂存架用法，排查投屏、Android 调试和剪贴板连接问题，通过 LizMedia 官方邮箱联系开发者。">
+  <title>联系与支持 · LizTools</title>
+  <link rel="canonical" href="https://tools.lizmediaapp.com/support.html?lang=zh-CN">
+  <link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/support.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/support.html?lang=zh-CN" data-local-href="support.html?lang=zh-CN">
+  <link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/support.html" data-local-href="en/support.html">
+  <script src="language.js?v=abb76b13ddd5"></script>
+  <link rel="stylesheet" href="privacy.css?v=fd98bb13594d">
+  <script defer data-site="tools" src="privacy.js?v=d7477cb23523"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/toolbox.svg" sizes="any">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="page-head"><div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/toolbox.svg" alt="" width="38" height="38"><span>LizTools</span></a>
+    <nav aria-label="站点导航"><a href="index.html">产品首页</a><a href="platforms.html">版本与获取</a><details class="language-picker"><summary aria-label="选择语言 · 简中">简中</summary><div>
+          <a data-language="system" href="support.html?lang=system" hidden>跟随系统</a>
+          <a data-language="zh-CN" lang="zh-CN" hreflang="zh-CN" href="support.html?lang=zh-CN">简体中文</a>
+          <a data-language="en" lang="en" hreflang="en" href="en/support.html?lang=en">English</a>
+        </div></details></nav>
+  </div></header>
+  <main id="main" class="wrap document">
+    <header class="doc-intro"><h1>联系与支持</h1><p>选择你遇到的问题，查看操作步骤。如果还需要帮助，可以直接给 LizMedia 写信。</p></header>
+    <div class="support-layout">
+      <section class="trouble" aria-labelledby="trouble-title">
+        <h2 id="trouble-title">常见问题</h2>
+        <details open><summary>iPhone 找不到 LizTools，或点选后连接失败</summary>
+          <p>Windows 版 1.2.56 暂不支持 iPhone 系统镜像。手机能发现电脑只说明收到了设备广播，无需为此重置网络。<a href="index.html#cast-iphone">查看当前支持状态</a></p>
+        </details>
+        <details><summary>Android 扫码后一直在等待，或者二维码已失效</summary>
+          <p>扫码投屏需要在 Android 手机上安装 LizTools。若尚未安装，可改用<a href="index.html#adb">已授权的 ADB 控制</a>。</p>
+          <p>在电脑的「App 投屏」中点「显示二维码」，用手机的「屏幕投送」扫码。若电脑有多张网卡，在「网络」里选择手机能访问的地址。二维码过期时，点码旁的刷新图标重新扫码。手机允许共享屏幕后，在电脑上点「接受」。</p>
+          <p>如果电脑提示缺少 WebView2，请按提示安装或修复 Microsoft Edge WebView2 Runtime，然后重新打开投屏页。<a href="index.html#cast-android">查看 App 投屏步骤</a></p>
+        </details>
+        <details><summary>USB 列表为空，或能看到手机却不能操作</summary>
+          <p>用数据线连接电脑，解锁手机并开启 USB 调试。在电脑的「ADB 控屏」选「USB」。若列表为空，点刷新图标。手机出现授权框时，如果信任这台电脑，勾选「始终允许使用这台计算机进行调试」，再点「允许」。如果上次只允许了一次，断开重连时可能会再次要求授权。若仍找不到手机，请在 Windows 设备管理器检查 Android 调试接口和驱动。</p>
+          <p>部分手机还会限制模拟输入。若已显示画面，请按控屏页的具体提示检查手机授权。使用六位码时选择「无线调试」。请分别核对配对端口和连接端口；手机调试身份变化时需重新配对。<a href="index.html#adb">查看控屏步骤</a></p>
+        </details>
+        <details><summary>Android 10 控屏有画面，电脑却没有声音</summary>
+          <p>在「画面与声音」勾选「在电脑播放手机声音」，选择实时画面并连接。若出现「启用兼容音频」，点击后在手机上确认安装、允许录音并同意本次共享。该步骤会安装 LizTools 音频组件；可以在手机的应用设置中卸载，下次使用兼容音频时可能需要重新安装和授权。</p>
+          <p>已取消授权时可重试。若只有某个应用无声，请换一段允许共享的本地媒体，并检查「投屏音量」是否大于零。</p>
+        </details>
+        <details><summary>手机还在播放，电脑上的 ADB 画面却停住了</summary>
+          <p>先记下画面停住的时间，以及电脑上是否还能听到手机声音或操作手机。USB 控屏可能在连接失效时尝试自动恢复。如果画面仍未恢复，可在控屏页断开后重新连接；手机出现授权提示时请先完成授权。</p>
+          <p>如需反馈，打开 Windows 版「设置 → 诊断日志」，只截取故障时间附近的 ADB 日志，附上连接方式和软件版本。发送前请遮盖设备标识和地址。 <a href="privacy.html#screen">查看日志记录范围</a></p>
+        </details>
+        <details><summary>剪贴板已配对，但另一端粘贴不出文字</summary>
+          <p>请先在 Android 手机和 Windows 电脑上打开 LizTools。</p>
+          <p>如果刚升级，请确认 Windows 版至少为 1.2.32、Android 版至少为 1.1，再扫描电脑上的新剪贴板配对码。更换电脑或重置电脑的配对身份后也需要重新扫码。</p>
+          <p>检查两端当前是否显示已连接。保存过配对信息的手机仍需连接正在运行的电脑。把 Android 端切到前台，复制一小段普通文字，分别检查从手机到电脑和从电脑到手机的同步情况。图片和文件不参与同步。</p>
+          <p>如果连不上，请打开电脑剪贴板页查看服务与防火墙状态，并核对两端使用的局域网。<a href="index.html#clipboard">查看剪贴板步骤</a></p>
+        </details>
+        <details id="file-shelf" open><summary>如何把不同文件夹里的文件一起拖到邮件或聊天窗口？</summary>
+          <p>在 LizTools Windows 商店版 1.2.56 中，点击左侧栏「剪贴板同步」下方的「文件暂存架」，也可以从工具箱或托盘打开。把文件分批拖入，或点「添加文件」（Ctrl+O）。浮窗默认置顶，可以取消。</p>
+          <p>收起后，按住把手拖动，松手时会吸附到最近的屏幕边缘。本次运行期间会记住位置。单击把手可重新展开，也可以直接把文件拖到把手上。在「设置」里可以关闭把手。</p>
+          <p>将鼠标停在文件名或目录上，可查看完整名称或路径。勾选文件，或用列表上方的「全选」（Ctrl+A）和「反选」（Ctrl+I）批量选择。按 Alt+↑ 或 Alt+↓ 调整顺序，按 Delete 移除选中的引用。</p>
+          <p>拖动选中的一项可带出所有选中文件，也可以拖动「拖出全部」。请只拖给可信窗口，松手前对方就可能读取文件路径。</p>
+          <p>若目标支持粘贴文件，在架上选中后按 Ctrl+C，再到目标窗口按 Ctrl+V。复制会替换系统剪贴板，每次启动 LizTools 后首次从架上复制时会请你确认。</p>
+          <p>隐藏浮窗或将主窗口收至托盘会保留未过期的引用。每项从加入起保留 2 小时，重复添加或重新选择不会延长时间。退出 LizTools 即清空。移除或清空不会删除原件，也不会清除剪贴板或撤回已交给其他应用的内容。<a href="privacy.html#file-shelf">了解文件信息的使用范围</a></p>
+        </details>
+        <details id="file-shelf-limits" open><summary>为什么有些文件无法暂存，或整组选中的文件都拖不出去？</summary>
+          <p>一次最多添加 50 项，架上最多 50 项。单文件不超过 512 MiB，原文件合计不超过 2 GiB。超过 512 MiB 的文件请直接从原文件夹拖到目标窗口。请选择本机普通文件。文件夹、快捷方式、网络位置和云端占位文件暂不支持。拖放受限时可试用「添加文件」。</p>
+          <p>选中的文件中只要有一项不可用，整组拖出或复制就会暂停。列表会在对应文件下显示原因。接回断开的设备后，点「重新检查」。原件已修改时，核对后点「使用更新版本」。原件被替换或移走时，点「重新选择」并确认文件。也可以点「选中可用项」后再拖出。</p>
+        </details>
+        <details id="adapter-check" open><summary>为什么 LizTools 记录的流量和系统统计或运营商账单不同？</summary>
+          <p>「网络监测」页面可见或网速条开启时，LizTools 会分别记录各张活动网卡的收发流量。退出程序后，记录就会停止。</p>
+          <p>使用 VPN 时，同一份下载数据可能先后经过物理网卡和 VPN 虚拟网卡。选择「全部网卡」可能会重复计入这部分流量。要查看电脑实际联网的网卡，请选 Wi-Fi 或以太网。要查看隧道内的流量，请单独选 VPN 网卡。</p>
+          <p>比较时请统一统计时段、单位和传输方向。核对下载量时，在同一张网卡上，用下载结束时的累计接收量减去开始时的读数。计费流量请以运营商账单为准。<a href="index.html#network">查看网速设置</a></p>
+        </details>
+        <details><summary>为什么设置下载限速后速度没有变化？</summary>
+          <p>SOCKS5 限速只作用于目标程序通过 LizTools 本机代理发起的 TCP 下载。请在目标程序中填入代理地址和端口，再重新建立下载连接。未使用代理的程序不会自动限速。</p>
+          <p>Windows 商店版 1.2.56 未附带系统级限速驱动。停止代理后，请恢复目标程序原来的代理设置。</p>
+        </details>
+      </section>
+      <aside class="contact-panel" id="contact" aria-labelledby="contact-title">
+        <img src="assets/clipboard.webp" width="105" height="105" alt="">
+        <h2 id="contact-title">写给 LizMedia</h2>
+        <p>请附上 LizTools 版本、系统版本、使用的工具、连接方式，以及失败时的提示文字。</p>
+        <a class="mail-address" href="mailto:lizmediaapp@gmail.com?subject=LizTools%20技术支持">lizmediaapp@gmail.com</a>
+        <p class="fine">请隐去配对二维码、调试密钥、私人剪贴板文本、文件名和完整路径，以及截图或日志中的个人信息。无需发送原文件。</p>
+        <div class="contact-links"><a href="https://lizmediaapp.com/zh/#contact">主站联系入口 ↗</a><a href="https://github.com/lizmediaapp">LizMedia GitHub ↗</a></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="page-footer"><div class="wrap foot-inner">
+    <a class="brand" href="index.html"><img src="assets/toolbox.svg" alt="" width="32" height="32"><span>LizTools</span></a>
+    <nav aria-label="页脚导航"><a href="https://lizmediaapp.com/zh/">LizMedia 主站 ↗</a><a href="support.html" aria-current="page">联系与支持</a><a href="privacy.html">应用隐私政策</a><a href="terms.html">应用服务协议</a><a href="https://lizmediaapp.com/zh/privacy/">网站隐私</a><a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><a href="https://lizmediaapp.com/zh/terms/">网站条款</a></nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      var targetHost = host;
+      var shouldRedirect = false;
+
+      if (host === 'lizmediaapp.github.io') {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === 'www.music.lizmediaapp.com') {
+        targetHost = canonicalHost;
+        shouldRedirect = true;
+      } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host !== canonicalHost) {
+        return;
+      }
+
+      if (path === '/index.html') {
+        path = '/';
+        shouldRedirect = true;
+      } else if (/\/index\.html$/.test(path)) {
+        path = path.replace(/\/index\.html$/, '/');
+        shouldRedirect = true;
+      }
+
+      if (host === canonicalHost && window.location.protocol !== 'https:') {
+        shouldRedirect = true;
+      }
+
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>服务条款 - LizMusic</title>
+  <meta name="description" content="阅读 LizMusic 服务条款，了解允许的用途、用户自行提供的音乐内容、Google Drive、Dropbox、WebDAV、OneDrive、订阅和法律条款。">
+  <link rel="canonical" href="https://music.lizmediaapp.com/zh/terms-plain.html">
+  <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+  <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <link rel="stylesheet" href="../music-guide.css">
+  <meta property="og:title" content="服务条款 - LizMusic">
+  <meta property="og:description" content="阅读 LizMusic 服务条款，了解允许的用途、用户自行提供的音乐内容、Google Drive、Dropbox、WebDAV、OneDrive、订阅和法律条款。">
+  <meta property="og:url" content="https://music.lizmediaapp.com/zh/terms-plain.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="服务条款 - LizMusic">
+  <meta name="twitter:description" content="阅读 LizMusic 服务条款，了解允许的用途、用户自行提供的音乐内容、Google Drive、Dropbox、WebDAV、OneDrive、订阅和法律条款。">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"服务条款 - LizMusic","url":"https://music.lizmediaapp.com/zh/terms-plain.html","description":"阅读 LizMusic 服务条款，了解允许的用途、用户自行提供的音乐内容、Google Drive、Dropbox、WebDAV、OneDrive、订阅和法律条款。","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/zh/","inLanguage":"zh-CN"},"inLanguage":"zh-CN"}</script>
+<script src="../assets/back-to-top.js" defer=""></script>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/terms-plain.html" data-local-href="../terms-plain.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/terms-plain.html" data-local-href="./terms-plain.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/terms-plain.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+<main class="max-w-4xl mx-auto px-6 py-12"><!--language:start--><div class="language-row"><a href="../terms-plain.html?viewLang=en" hreflang="en">中文译文 · 查看英文原文</a><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./terms-plain.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../terms-plain.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+<h1 class="text-4xl md:text-5xl font-black text-brand-chestnut mb-8">服务条款</h1>
+<p class="text-sm text-text-muted mb-8">最近更新于 2026 年 5 月 21 日</p>
+<p class="text-sm text-text-muted mb-8 font-semibold">版本 1.3.0</p>
+<div class="space-y-8 text-text-muted">
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">1. 接受条款</h2>
+<p class="leading-relaxed">下载、安装或使用 LizMusic（“本应用”），即表示你同意受本服务条款约束。如果你不同意这些条款，请勿使用本应用。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">2. 服务说明</h2>
+<p class="leading-relaxed mb-3">
+<strong>重要提示：LizMusic 仅为音乐播放客户端。</strong> 我们不提供、托管、存储或分发任何音乐内容、音频文件或媒体。本应用可供你完成以下操作。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>播放你从自己的设备存储或云账号提供的音频文件</li>
+<li>通过播放列表和元数据管理整理你自己的音乐库</li>
+<li>连接你自行设置和维护的受支持云存储来源，例如 Google Drive、Dropbox、OneDrive 和兼容 WebDAV 的服务器</li>
+<li>通过均衡器设置和音效自定义音频播放</li>
+<li>在没有互联网连接时离线访问自己的音乐</li>
+<li>通过蓝牙设备和车载音响系统控制播放</li>
+<li>使用摇一摇切歌等手势免按键操作</li>
+<li>显示和整理你提供的本地歌词文件，例如 <code>.lrc</code> 文件（与音乐库一同存放）</li>
+<li>通过应用内订阅使用可选的高级功能</li>
+</ul>
+<p class="leading-relaxed mt-3 font-semibold text-brand-chestnut">你须自行负责提供音乐文件、歌词文件和云存储连接。LizMusic 不提供任何内容、流媒体服务或音乐来源。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">3. 许可与所有权</h2>
+<p class="leading-relaxed mb-3">
+<strong>3.1 应用许可：</strong> 在你遵守本条款的前提下，我们授予你有限、非独占、不可转让且可撤销的许可，允许你出于个人非商业目的使用 LizMusic。</p>
+<p class="leading-relaxed mb-3">
+<strong>3.2 你的内容：</strong> 你保留音乐文件、歌词文件和数据的全部所有权。LizMusic 不对你的内容主张任何所有权。</p>
+<p class="leading-relaxed">
+<strong>3.3 知识产权：</strong> 本应用及其设计、功能和代码均归 LizMusic（个人开发者）所有，受著作权法及其他知识产权法律保护。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">4. 用户责任</h2>
+<p class="leading-relaxed mb-3">你同意遵守下列要求。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>合法内容：</strong> 仅使用你拥有或有权合法访问和使用的音乐文件、歌词文件及相关元数据。</li>
+<li>
+<strong>遵守著作权规定：</strong> 尊重著作权法律，不使用本应用侵犯他人权利。</li>
+<li>
+<strong>个人使用：</strong> 仅出于个人非商业目的使用本应用。</li>
+<li>
+<strong>禁止分发：</strong> 未经适当授权，不得再分发、共享或公开表演受著作权保护的音乐或歌词。</li>
+<li>
+<strong>自行提供内容：</strong> 自行提供音乐文件、歌词文件、云存储账号和 WebDAV 服务器连接。</li>
+<li>
+<strong>设置云账号：</strong> 自行承担费用，设置和维护受支持的云存储账号，包括 Google Drive、Dropbox、OneDrive 或兼容 WebDAV 的服务器账号。</li>
+<li>
+<strong>信息准确：</strong> 联系支持团队时提供准确的信息。</li>
+<li>
+<strong>安全：</strong> 保障云存储凭据的安全和保密性。</li>
+</ul>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">5. 内容与著作权免责声明</h2>
+<p class="leading-relaxed mb-3">
+<strong>5.1 不提供内容：</strong> LizMusic 不提供、托管、存储、以流媒体形式传送或分发任何音乐、音频文件、歌词或媒体内容。我们仅提供播放客户端或工具。所有内容均须由你自行提供。</p>
+<p class="leading-relaxed mb-3">
+<strong>5.2 用户内容责任：</strong> 你须独自承担以下全部责任。</p>
+<ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+<li>取得你通过本应用使用的所有音乐文件、歌词文件及相关内容，获得其使用许可或拥有其所有权</li>
+<li>确保你有合法权利访问、展示和播放全部音频及歌词内容</li>
+<li>遵守所有适用的著作权法律和许可要求</li>
+<li>自行设置云存储服务并支付费用</li>
+<li>自行配置 Google Drive、Dropbox、OneDrive、WebDAV 服务器或其他受支持的云存储连接</li>
+<li>承担任何侵犯著作权或未经授权使用内容的责任</li>
+</ul>
+<p class="leading-relaxed mb-3">
+<strong>5.3 不对用户内容承担责任：</strong> LizMusic 开发者不控制、不审核你通过本应用访问的任何音乐或内容，也不对此负责。我们无法也不会核实你是否对任何内容享有权利。</p>
+<p class="leading-relaxed mb-3">
+<strong>5.4 歌词与元数据：</strong> 你须对使用本应用导入、存储、显示或使用的歌词文件、歌词文本及相关元数据负责。LizMusic 公开版本不承诺普遍提供在线歌词搜索或下载功能。即使某些获准的安装实例启用了小范围发布的歌词查询，该功能仍为可选功能，可能依赖第三方来源，遵守著作权规定的责任也不会转移给 LizMusic。</p>
+<p class="leading-relaxed mb-3">
+<strong>5.5 侵犯著作权：</strong> 如果你使用本应用播放或展示未经授权且受著作权保护的内容，由此产生的任何法律后果、损害赔偿或责任均由你独自承担，LizMusic 开发者不承担上述责任。</p>
+<p class="leading-relaxed">
+<strong>5.6 赔偿：</strong> 因你通过本应用使用受著作权保护的内容而产生任何索赔、损失或费用时，你同意赔偿 LizMusic 开发者并使其免受损害。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">6. 禁止的活动</h2>
+<p class="leading-relaxed mb-3">你不得从事下列活动。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>对本应用进行逆向工程、反编译或反汇编</li>
+<li>修改、改编本应用或基于本应用创作衍生作品</li>
+<li>删除或更改任何著作权、商标或专有权声明</li>
+<li>使用本应用侵犯知识产权</li>
+<li>将本应用用于任何违法或未经授权的目的</li>
+<li>播放、存储、展示或分发你未取得相应权利或许可的内容</li>
+<li>使用本应用向他人提供音乐流媒体服务</li>
+<li>尝试未经授权访问本应用或其系统的任何部分</li>
+<li>通过本应用传播恶意软件或病毒</li>
+</ul>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">7. 云存储接入</h2>
+<p class="leading-relaxed mb-3">
+<strong>7.1 用户自行提供账号：</strong> 接入云存储需要你在受支持的第三方提供方（例如 Google Drive、Dropbox、OneDrive 和兼容 WebDAV 的服务器）拥有自己的账号。LizMusic 不提供也不附带任何云存储服务或账号。</p>
+<p class="leading-relaxed mb-3">
+<strong>7.2 授权与访问范围：</strong> 当你授权 Google Drive、Dropbox 或 OneDrive 等提供方，或配置兼容 WebDAV 的服务器时，即允许 LizMusic 访问浏览、导入、播放、封面、歌词和可选离线缓存功能所需的文件夹、文件、元数据及音乐相关内容。如果你撤销访问权限、更改凭据、移除文件，或提供方更改 API 或服务可用性，LizMusic 相关功能可能停止工作。</p>
+<p class="leading-relaxed mb-3">
+<strong>7.3 提供方服务可用性与 API 变更：</strong> 云端播放受所连接提供方的服务持续可用性、授权规则、速率限制、文件链接行为和 API 兼容性影响。Google Drive、Dropbox、OneDrive 和兼容 WebDAV 的服务器可能变更其服务、权限、账号要求或 API 行为。这些变更可能影响该来源的浏览、导入、播放、歌词、封面或离线缓存功能。</p>
+<p class="leading-relaxed mb-3">
+<strong>7.4 第三方服务：</strong> 使用云存储功能时，你须受相应第三方提供方的条款和政策约束，并负责遵守其服务条款。</p>
+<p class="leading-relaxed mb-3">
+<strong>7.5 你的责任：</strong> 你须负责以下事项。</p>
+<ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+<li>自行注册云存储订阅并支付费用</li>
+<li>配置和维护云存储连接</li>
+<li>维护云存储账号及凭据的安全</li>
+<li>确保拥有充足的存储空间和带宽</li>
+</ul>
+<p class="leading-relaxed">
+<strong>7.6 免责：</strong> 我们不对第三方云存储服务相关的数据丢失、损坏、未经授权的访问、服务中断、API 变更、授权变更、账号限制、速率限制或账单问题承担责任。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">8. 订阅和应用内购买</h2>
+<p class="leading-relaxed mb-3">
+<strong>8.1 高级功能：</strong> LizMusic 可能提供高级功能、订阅或应用内购买，以增强应用功能（不包含内容或音乐）。所有音乐内容须由你自行提供。价格和可用功能在应用内展示。</p>
+<p class="leading-relaxed mb-3">
+<strong>8.2 支付处理：</strong> 所有购买均通过 Google Play 商店处理。支付信息由 Google 处理，LizMusic 不经手。你同意 Google Play 的支付条款。</p>
+<p class="leading-relaxed mb-3">
+<strong>8.3 订阅：</strong> 除非你在续订日期前取消，否则订阅将在每个结算周期结束时自动续订。你可以在 Google Play 账号设置中管理或取消订阅。</p>
+<p class="leading-relaxed mb-3">
+<strong>8.4 退款：</strong> 退款申请适用 Google Play 的退款政策。我们不直接处理退款。如有退款问题，请联系 Google Play 支持团队。</p>
+<p class="leading-relaxed mb-3">
+<strong>8.5 价格变更：</strong> 我们保留提前通知后更改订阅价格的权利。价格变更在下次续订前不会影响当前有效的订阅。</p>
+<p class="leading-relaxed mb-3">
+<strong>8.6 取消：</strong> 你可以随时取消订阅。取消后，在当前结算周期结束前你仍可使用高级功能。</p>
+<p class="leading-relaxed">
+<strong>8.7 订阅包含的内容：</strong> 高级订阅提供增强的应用功能（例如高级均衡器、更多主题或云同步功能）。订阅不包含音乐内容、云存储账号或任何媒体文件的访问权限。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">9. 应用更新和修改</h2>
+<p class="leading-relaxed mb-3">
+<strong>9.1 自动更新：</strong> 本应用可能自动检查并下载更新，以改善性能、安全性和功能。</p>
+<p class="leading-relaxed mb-3">
+<strong>9.2 强制更新：</strong> 出于安全或兼容性考虑，某些更新可能必须安装。如未安装强制更新，本应用的部分或全部功能可能无法使用。</p>
+<p class="leading-relaxed mb-3">
+<strong>9.3 更新机制：</strong> 更新通过 Google Play 商店提供，可能使用 Firebase Remote Config 确定更新要求、可用性或进行有限范围的功能发布。</p>
+<p class="leading-relaxed">
+<strong>9.4 功能变更：</strong> 我们保留在更新中增加、修改或移除功能的权利。更新后继续使用本应用即表示你接受相应变更。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">10. 保证免责声明</h2>
+<p class="leading-relaxed">本应用按“现状”和“可用情况”提供，不附带任何明示或默示保证。我们不保证应用运行不中断、无错误，或不含病毒及其他有害组件。使用本应用的风险由你自行承担。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">11. 责任限制</h2>
+<p class="leading-relaxed">在法律允许的最大范围内，因使用本应用而产生的任何间接、附带、特殊、后果性或惩罚性损害，直接或间接发生的任何利润或收入损失，以及任何数据、使用权益、商誉或其他无形损失，LizMusic 开发者均不承担责任。我们不对你侵犯著作权或未经授权使用内容的行为承担任何责任。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">12. 条款变更</h2>
+<p class="leading-relaxed">我们保留随时修改本条款的权利。发生重大变更时，我们将在应用内或网站上发布更新后的条款，以此通知你。变更后继续使用本应用即表示接受修改后的条款。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">13. 终止</h2>
+<p class="leading-relaxed mb-3">
+<strong>13.1 由你终止：</strong> 你可以随时从设备上卸载本应用，并通过 Google Play 取消所有有效订阅，从而停止使用本应用。</p>
+<p class="leading-relaxed">
+<strong>13.2 由我们终止：</strong> 如果你违反本条款或从事被禁止的活动，我们保留终止或暂停你访问本应用的权利。终止不赋予你退款权利。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">14. 著作权与《数字千年版权法》（DMCA）</h2>
+<p class="leading-relaxed mb-3">我们尊重知识产权。鉴于 LizMusic 不托管、存储或提供任何内容，著作权问题仅涉及你和著作权人。如果你认为通过本应用可访问的内容侵犯了你的著作权，请联系我们并提供以下信息。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>受著作权保护作品的说明</li>
+<li>你的联系方式</li>
+<li>声明你善意地相信该使用行为未经授权</li>
+<li>声明信息准确且你已获授权采取行动</li>
+</ul>
+<p class="leading-relaxed mt-3">请注意，由于我们不托管任何内容，因此无法移除内容。著作权索赔应向用户或其云存储提供方提出。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">15. 适用法律</h2>
+<p class="leading-relaxed">本条款受适用于运营数字服务的个人开发者的法律管辖并依其解释，不考虑法律冲突规则。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">16. 联系方式</h2>
+<p class="leading-relaxed">如对本服务条款有任何疑问，请通过以下方式联系我们。</p>
+<p class="mt-3 font-bold text-brand-chestnut">电子邮箱：lizmediaapp@gmail.com</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">17. 可分割性</h2>
+<p class="leading-relaxed">如果本条款的任何规定被认定为不可执行或无效，该规定将在必要的最小范围内受到限制或被删除，其余规定继续完全有效。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">18. 完整协议</h2>
+<p class="leading-relaxed">本条款构成你与 LizMusic 开发者就本应用使用事宜达成的完整协议，取代此前的任何协议。</p>
+</section>
+</div>
+</main>
+<footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6">
+<div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row">
+<p>© 2026 Liz Media。保留所有权利。</p>
+<nav class="flex flex-wrap gap-6" aria-label="LizMusic 政策">
+<a href="./">LizMusic 首页</a>
+<a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+<a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+<a href="./terms-plain.html" class="hover:text-brand-chestnut">Android 应用服务条款</a>
+<a href="./privacy-plain.html" class="hover:text-brand-chestnut">Android 应用隐私政策</a>
+</nav>
+</div>
+</footer>
+
+
+</body></html>

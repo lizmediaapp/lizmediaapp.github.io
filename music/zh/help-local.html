@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+    <title>本地文件帮助 - LizMusic</title>
+    <meta name="description" content="了解 LizMusic 在 Android 上如何使用本地音乐文件，包括存储访问、曲库扫描及歌曲不显示时的排查方法。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/help-local.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="本地文件帮助 - LizMusic">
+    <meta property="og:description" content="在 LizMusic 中播放本地音乐时的存储访问、扫描与故障排查指南。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/help-local.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="本地文件帮助 - LizMusic">
+    <meta name="twitter:description" content="了解 LizMusic 的本地曲库、扫描和权限设置。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/help-local.html" data-local-href="../help-local.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/help-local.html" data-local-href="./help-local.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/help-local.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./help-local.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../help-local.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <a href="./help.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回帮助中心</a>
+        <div class="mt-8 max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">本地文件帮助</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">用 LizMusic 播放 Android 设备上已有的音乐</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                LizMusic 支持播放已保存在设备上的本地音乐。如果看不到歌曲，通常与存储访问权限、文件夹位置或曲库扫描方式有关。
+            </p>
+        </div>
+
+        <section class="mt-10 grid gap-5 md:grid-cols-2">
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">基本设置</h2>
+                <ol class="mt-4 list-decimal space-y-3 pl-5 text-[0.98rem] leading-8 text-slate-600">
+                    <li>将音乐文件保存在设备上 Android 允许应用读取的位置。</li>
+                    <li>LizMusic 请求权限时，请授予必要的媒体或存储访问权限。</li>
+                    <li>如果刚添加了新文件，请打开应用，刷新或重新扫描曲库。</li>
+                    <li>确认音乐文件的格式可以被 LizMusic 识别。</li>
+                </ol>
+            </article>
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">使用本地模式可以省去哪些准备？</h2>
+                <ul class="mt-4 space-y-3 text-[0.98rem] leading-8 text-slate-600">
+                    <li>无需 WebDAV 服务器。</li>
+                    <li>无需 OneDrive 账号。</li>
+                    <li>文件已保存在设备上时，普通本地播放无需联网。</li>
+                </ul>
+            </article>
+        </section>
+<section class="music-guide">
+    <h2>跟着一段录音检查存储和播放器</h2>
+    <p>在 Android 文件管理器中找到一段自己的录音，打开详情并记下实际位置。“最近使用”列表也可能包含云端文件。确认无需重新下载就能打开这段录音。</p>
+    <p>若文件可以播放，检查 LizMusic 的媒体权限以及所选目录是否包含该文件。刷新曲库，同时按标题和文件名查找。音频标签中的标题可能与文件名不同。试听开头几秒确认是否找对了录音。</p>
+    <nav><a href="./personal-audio-library-android.html">整理多段录音</a></nav>
+</section>
+
+
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2rem] font-extrabold tracking-[-0.04em] text-slate-900">找不到音乐时</h2>
+            <div class="mt-6 grid gap-5 md:grid-cols-2">
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">未授予权限</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">打开 Android 应用设置，确认 LizMusic 仍有权访问你的媒体或存储空间。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">文件刚刚添加</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">将新音乐复制到设备后，请刷新或重新扫描曲库。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">格式不受支持或文件异常</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">确认文件确实是音频文件，排除压缩包、快捷方式或仅含元数据的条目。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">文件在应用或文件夹之间移动过</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">如果在 LizMusic 以外移动或删除了文件，可能需要刷新旧的曲库条目后才能恢复播放。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+            <h2 class="text-3xl font-extrabold">需要更多指导？</h2>
+            <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+                如果本地曲库正常但云端无法播放，请对照本页与 WebDAV、OneDrive 帮助指南，找出出错的存储路径。
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4">
+                <a href="./help-webdav.html" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">WebDAV 帮助</a>
+                <a href="./help-onedrive.html" class="inline-flex rounded-xl border border-slate-500 px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:border-slate-300">OneDrive 帮助</a>
+            </div>
+        </section>
+    </main>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+</body></html>

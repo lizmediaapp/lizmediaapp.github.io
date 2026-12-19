@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+    <title>Google Drive Help - LizMusic</title>
+    <meta name="description" content="Learn how to authorize your own Google Drive account, choose a folder from My Drive, and troubleshoot Google Drive playback in LizMusic.">
+    <link rel="canonical" href="https://music.lizmediaapp.com/help-google-drive.html">
+    <link rel="icon" type="image/x-icon" href="./image/lizmusic.ico">
+    <meta property="og:title" content="Google Drive Help - LizMusic">
+    <meta property="og:description" content="Authorization and troubleshooting help for Google Drive playback in LizMusic.">
+    <meta property="og:url" content="https://music.lizmediaapp.com/help-google-drive.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Google Drive Help - LizMusic">
+    <meta name="twitter:description" content="Connect your own Google Drive music folder to LizMusic and recover from common authorization or playback issues.">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <link rel="stylesheet" href="./assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="./assets/back-to-top.js" defer></script>
+<link rel="stylesheet" href="./music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/help-google-drive.html" data-local-href="./help-google-drive.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/help-google-drive.html" data-local-href="./zh/help-google-drive.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/help-google-drive.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/help-google-drive.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./help-google-drive.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <a href="./help.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">Back to Help Center</a>
+        <div class="mt-8 max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Google Drive Help</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">Fix Google Drive playback in LizMusic</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                LizMusic can browse and play music from your own Google Drive after you sign in with your Google account and choose a folder from My Drive.
+                The app does not create Google accounts or provide shared libraries.
+            </p>
+        </div>
+
+        <section class="music-guide">
+            <h2>Before you reconnect</h2>
+            <p>These checks cover LizMusic for Android with a network connection. The Windows edition plays local files.</p>
+            <nav aria-label="Google Drive guides"><a href="./google-drive-music-player-android.html">Is Google Drive right for me?</a><a href="./how-to-play-music-from-google-drive-on-android.html">Play your first recording</a></nav>
+        </section>
+
+        <section class="mt-10 grid gap-5 md:grid-cols-2">
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">What you need</h2>
+                <ul class="mt-4 space-y-3 text-[0.98rem] leading-8 text-slate-600">
+                    <li>A Google account with access to Google Drive.</li>
+                    <li>Music files already stored in a folder inside your own My Drive.</li>
+                    <li>A browser or Google sign-in flow on your device to complete authorization.</li>
+                </ul>
+            </article>
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">Check a single file first</h2>
+                <p class="mt-4 leading-8">Open a recording you own in Drive on the phone. If it fails there too, check the upload and connection. If it works, try a second supported audio file from the same folder in LizMusic to distinguish a file problem from an account problem.</p>
+            </article>
+        </section>
+
+        <section class="music-guide">
+            <h2>Where did the recording disappear?</h2>
+            <p>Use a copy of a recording you made, such as Practice/rehearsal.mp3. These examples describe what to compare. Keep the original intact and leave working permissions alone.</p>
+            <p>If you need help, note the LizMusic version, Android version and the last place where you could open the recording. Leave out your email address, private links and account details.</p>
+            <div class="music-checks">
+                <div><h3>Missing folder</h3><p>Check which Google account can see Practice in My Drive. If the browser uses a different account during authorization, choose the account that holds the folder. Verify that the same recording appears in LizMusic.</p></div>
+                <div><h3>Old playlist entry</h3><p>If the file is now named rehearsal-final.mp3, try that name in Drive and then in the refreshed folder in LizMusic. Once it plays directly, update the playlist and replay the new entry.</p></div>
+                <div><h3>Access was withdrawn</h3><p>If you revoked access, decide whether to reconnect. To resume, review the request for the correct account, choose the folder again and open a second recording from it. To keep access revoked, use a local copy instead.</p></div>
+                <div><h3>Only one file fails</h3><p>Try a known working MP3 in the same folder. If it plays, compare the failing file with the original in Drive. Changing a file extension does not convert the audio.</p></div>
+            </div>
+            <nav><a href="./help-feedback.html">Prepare a private support report</a></nav>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+            <h2 class="text-3xl font-extrabold">Need Google account help?</h2>
+            <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+                For Google account creation, password recovery, billing, or Google Drive service issues, use Google's own support resources.
+                LizMusic only handles the client-side playback connection to the folder you authorize.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4">
+                <a href="./help-feedback.html" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">Contact support</a>
+                <a href="./privacy-plain.html" class="inline-flex rounded-xl border border-slate-500 px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:border-slate-300">Android app privacy</a>
+            </div>
+        </section>
+
+    </main>
+    <nav class="music-links" aria-label="LizMusic resources">
+        <a href="./">LizMusic home</a>
+        <a href="./help.html">Help center</a>
+        <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+        <a href="https://lizmediaapp.com/terms/">Website terms</a>
+        <a href="./privacy-plain.html">Android app privacy</a>
+        <a href="./terms-plain.html">Android app terms</a>
+        <a href="./privacy-windows.html">Windows app privacy</a>
+        <a href="./terms-windows.html">Windows app terms</a>
+    </nav>
+</body>
+</html>

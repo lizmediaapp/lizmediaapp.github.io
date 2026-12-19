@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+    <title>WebDAV 与 NAS 帮助 - LizMusic</title>
+    <meta name="description" content="在 LizMusic 中设置自己的 WebDAV 或 NAS 曲库，了解连接所需的信息和常见排查步骤。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/help-webdav.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="WebDAV 与 NAS 帮助 - LizMusic">
+    <meta property="og:description" content="了解如何将自己的 WebDAV 兼容存储连接到 LizMusic。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/help-webdav.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WebDAV 与 NAS 帮助 - LizMusic">
+    <meta name="twitter:description" content="WebDAV、NAS 和自建曲库的连接技巧与故障排查。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/help-webdav.html" data-local-href="../help-webdav.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/help-webdav.html" data-local-href="./help-webdav.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/help-webdav.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./help-webdav.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../help-webdav.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <a href="./help.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回帮助中心</a>
+        <div class="mt-8 max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">WebDAV 帮助</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">将 LizMusic 连接到自己的 WebDAV 或 NAS 曲库</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                LizMusic 可以播放由你管理的 WebDAV 兼容存储中的音乐，包括 NAS、家庭服务器或其他由你控制的托管式 WebDAV 服务。
+            </p>
+        </div>
+
+        <section class="music-guide">
+            <h2>只有在某个网络下才能播放</h2>
+            <p>如果同一段录音在家庭 Wi-Fi 下能播放，但换成移动网络后就找不到服务器，请先测试获准使用的网络连接。如果其他可信客户端在该网络下也无法连接，修改已保存的凭据前请先与管理员核对访问权限。</p>
+            <p>这些排查步骤适用于已联网的 Android 版 LizMusic。Windows 版播放本地文件。</p>
+            <nav aria-label="WebDAV 指南"><a href="./webdav-music-player-android.html">WebDAV 适合我吗？</a><a href="./how-to-play-audio-from-webdav-on-android.html">播放第一段录音</a></nav>
+        </section>
+<section class="music-guide">
+    <h2>先不改服务器，用一个文件定位故障</h2>
+    <p>两次尝试都使用同一台手机、同一个账号和同一段录音。记下在家时最后成功的一步，仅在获准远程访问时才换到另一网络重试。</p>
+    <div class="music-checks">
+        <div><h3>服务器没有响应</h3><p>如果两个客户端离家后都无法连接，请确认该服务是否允许从当前网络访问。限家庭使用的地址在外无法连接可能符合原有设置。</p></div>
+        <div><h3>已连接却看不到目录</h3><p>对照正常连接的服务路径和端口。浏览器里的登录页面有可能是 NAS 管理后台。</p></div>
+        <div><h3>有目录却无法播放</h3><p>使用同一个账号直接打开录音。若文件名可见却无法读取，请让所有者检查该文件的单独权限。</p></div>
+    </div>
+    <nav><a href="./how-to-secure-webdav-with-https.html">出现证书警告怎么办？</a></nav>
+</section>
+
+
+        <section class="mt-10 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2rem] font-extrabold tracking-[-0.04em] text-slate-900">准备工作</h2>
+            <ul class="mt-5 space-y-3 text-[0.98rem] leading-8 text-slate-600">
+                <li>一台由你拥有或管理、兼容 WebDAV 的服务器。</li>
+                <li>服务器网址。如果使用自定义配置，请包含正确的路径和端口。</li>
+                <li>有效的用户名与密码，或该服务器支持的其他凭据。</li>
+                <li>服务器上有音乐文件夹，且其中的文件已授权你访问。</li>
+            </ul>
+        </section>
+
+        <section class="mt-12 grid gap-5 md:grid-cols-2">
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">常用设置步骤</h2>
+                <ol class="mt-4 list-decimal space-y-3 pl-5 text-[0.98rem] leading-8 text-slate-600">
+                    <li>先在 NAS 或服务器上启用 WebDAV。</li>
+                    <li>添加到 LizMusic 前，先在其他可信客户端中确认 WebDAV 网址可用。</li>
+                    <li>在 LizMusic 中依次进入“设置”→“存储”→“添加存储”。</li>
+                    <li>选择 WebDAV，输入服务器地址、用户名和密码。</li>
+                    <li>保存存储配置，打开一个熟悉的文件夹，测试浏览或播放功能。</li>
+                </ol>
+            </article>
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">重要提示</h2>
+                <ul class="mt-4 space-y-3 text-[0.98rem] leading-8 text-slate-600">
+                    <li>LizMusic 不会为你搭建 WebDAV，只会连接你提供的服务器。</li>
+                    <li>如果自签名证书或网络限制影响连接，请先在服务器端解决。</li>
+                    <li>确保路径和端口与 NAS 或服务器实际提供的服务地址一致。</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2rem] font-extrabold tracking-[-0.04em] text-slate-900">常见问题</h2>
+            <div class="mt-6 grid gap-5 md:grid-cols-2">
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">401 或 403 错误</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">再次核对用户名、密码和目标文件夹权限，并确认 WebDAV 路径正确。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">找不到服务器</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">确认手机可以访问该网址，且当前网络能够连接到服务器。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">开始播放需要很长时间</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">检查服务器性能、网络质量和文件大小。如果连接不稳定，可以试用离线缓存。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">看不到音乐</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">确认远程文件夹中确实有受支持的音频文件，且当前账号有权读取。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+            <h2 class="text-3xl font-extrabold">需要特定厂商的操作说明？</h2>
+            <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+                如果要配置 Synology、QNAP、Windows 或其他第三方服务器，先按相应厂商的官方文档完成服务器端设置，再回到 LizMusic 建立客户端连接。
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4">
+                <a href="./webdav-music-player-android.html" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">查看产品概览</a>
+                <a href="./help-feedback.html" class="inline-flex rounded-xl border border-slate-500 px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:border-slate-300">联系支持团队</a>
+            </div>
+        </section>
+    </main>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+</body></html>

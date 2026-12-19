@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ea">
+  <meta name="description" content="Get help with File Shelf, screen casting, Android debugging and clipboard sync. Find troubleshooting steps or email LizMedia support.">
+  <title>Support · LizTools</title>
+  <link rel="canonical" href="https://tools.lizmediaapp.com/en/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/support.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/support.html?lang=zh-CN" data-local-href="../support.html?lang=zh-CN">
+  <link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/support.html" data-local-href="support.html">
+  <script src="../language.js?v=abb76b13ddd5"></script>
+  <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+  <script defer data-site="tools" src="../privacy.js?v=d7477cb23523"></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/toolbox.svg" sizes="any">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="page-head"><div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/toolbox.svg" alt="" width="38" height="38"><span>LizTools</span></a>
+    <nav aria-label="Site navigation"><a href="index.html">Home</a><a href="platforms.html">Platforms</a><details class="language-picker"><summary aria-label="Choose language · English">EN</summary><div>
+          <a data-language="system" href="../support.html?lang=system" hidden>System language</a>
+          <a data-language="zh-CN" lang="zh-CN" hreflang="zh-CN" href="../support.html?lang=zh-CN">简体中文</a>
+          <a data-language="en" lang="en" hreflang="en" href="support.html?lang=en">English</a>
+        </div></details></nav>
+  </div></header>
+  <main id="main" class="wrap document">
+    <header class="doc-intro"><h1>Support</h1><p>Choose a question to see the steps. If you still need help, you can email LizMedia directly.</p></header>
+    <div class="support-layout">
+      <section class="trouble" aria-labelledby="trouble-title">
+        <h2 id="trouble-title">Frequently asked questions</h2>
+        <details open><summary>My iPhone can’t find LizTools, or it fails to connect when selected</summary>
+          <p>LizTools 1.2.56 for Windows cannot receive iPhone system mirroring. Seeing a PC only confirms device discovery. You can leave your network settings unchanged. <a href="index.html#cast-iphone">See current availability</a></p>
+        </details>
+        <details><summary>Android keeps waiting after a scan, or the QR code has expired</summary>
+          <p>QR casting requires LizTools for Android. If you do not have it, try <a href="index.html#adb">ADB control</a> with permission from your phone.</p>
+          <p>In App cast on the PC, select Show QR code. On the phone, scan it from Share screen. If the PC has several network adapters, open Network and choose an address your phone can reach. If the code has expired, select the refresh icon next to it and scan again. Allow screen sharing on Android, then select Accept on the PC.</p>
+          <p>If the PC reports that WebView2 is missing, follow the prompt to install or repair the Microsoft Edge WebView2 Runtime, then reopen the casting page. <a href="index.html#cast-android">QR-code casting guide</a></p>
+        </details>
+        <details><summary>The USB list is empty, or the screen appears but the controls don’t work</summary>
+          <p>Use a USB data cable, unlock the phone and enable USB debugging. Choose ADB control, then USB on the PC. If the list is empty, select the refresh icon. When the phone prompts you, select “Always allow from this computer” if you trust this PC, then tap Allow. If you previously allowed debugging just once, the phone may ask again when you reconnect. If the phone still does not appear, check its Android debugging interface and driver in Windows Device Manager.</p>
+          <p>Some phones restrict simulated input. If the screen appears, check the phone’s permissions against the message in the control panel. Select Wireless for six-digit codes. Check the pairing and connection ports separately. Pair again if the debugging identity changes. <a href="index.html#adb">Android control guide</a></p>
+        </details>
+        <details><summary>I can see my Android 10 screen but cannot hear it on my PC</summary>
+          <p>Enable Play phone audio on PC under Video &amp; audio, select Live video and connect. If Enable compatible audio appears, select it, confirm installation if prompted, and approve recording and sharing on the phone. This installs the LizTools Audio component. You can uninstall it in Android app settings; using compatible audio again may require reinstalling and granting permission.</p>
+          <p>If you cancel, you can retry. If only one app is silent, try local media that allows sharing and check that Playback volume is above zero.</p>
+        </details>
+        <details><summary>The phone keeps playing but the ADB picture freezes on my PC</summary>
+          <p>Note the time the picture froze and whether audio or controls still work on the PC. During USB control, LizTools may attempt recovery if the connection is lost. If the picture stays frozen, disconnect and reconnect from the control page; complete any authorization prompt on the phone.</p>
+          <p>To report the freeze, open Settings → Diagnostic logs in LizTools for Windows. Include the ADB log excerpt around that time, your connection type and the app version. Redact device identifiers and addresses before sending. <a href="privacy.html#screen">What the logs contain</a></p>
+        </details>
+        <details><summary>My devices are paired, but I can’t paste text on the other device</summary>
+          <p>Open LizTools on both your Android phone and your Windows PC.</p>
+          <p>After upgrading, use Windows version 1.2.32 or later with Android version 1.1 or later and scan the new clipboard QR code. Scan again if you change PCs or reset the PC’s pairing identity.</p>
+          <p>Confirm that both devices currently show a connection. A phone with saved pairing details still needs to connect to the running Windows app. Bring LizTools to the foreground on Android and test a short piece of plain text in both directions. Sync supports text only.</p>
+          <p>If the connection fails, check the service and firewall status on the PC’s clipboard page and confirm that both devices are on the same local network. <a href="index.html#clipboard">Clipboard sync guide</a></p>
+        </details>
+        <details id="file-shelf" open><summary>How can I drag files from different folders into an email or chat together?</summary>
+          <p>In the Microsoft Store edition of LizTools 1.2.56, open File Shelf from the left sidebar, toolbox or system tray. Drag files onto the shelf in batches or select Add files (Ctrl+O). The window starts pinned on top. You can unpin it or collapse it.</p>
+          <p>Drag the collapsed handle and release it to snap to the nearest screen edge. It remembers its position until you quit. Click the handle to reopen the shelf or drop files directly onto it. You can turn the handle off in Settings.</p>
+          <p>Hover over a file name or folder to see the full name or path. Check individual files or use Select all (Ctrl+A) and Invert selection (Ctrl+I) above the list. Press Alt+↑ or Alt+↓ to reorder the selection. Press Delete to remove the selected references.</p>
+          <p>Drag any selected file to drag the group, or use Drag all. Drag only to windows you trust. They may read file paths before you release the mouse.</p>
+          <p>If the destination accepts pasted files, select files on the shelf, press Ctrl+C and paste with Ctrl+V in the destination. Copying replaces the system clipboard. LizTools asks for confirmation the first time you copy from the shelf in each session.</p>
+          <p>Hiding the shelf or minimizing LizTools to the tray keeps unexpired references. Each one expires 2 hours after you add it. Adding the same file again or reselecting it does not extend that time. Quitting LizTools clears the shelf. Removing items or clearing the shelf leaves the originals, the clipboard and any data already shared with other apps intact. <a href="privacy.html#file-shelf">How File Shelf uses file details</a></p>
+        </details>
+        <details id="file-shelf-limits" open><summary>Why can’t I add some files or drag my selection out of File Shelf?</summary>
+          <p>You can add up to 50 files at once and keep up to 50 on the shelf. Each file can be up to 512 MiB, with a total limit of 2 GiB. For files larger than 512 MiB, drag directly from the original folder to the destination. Choose ordinary local files. Folders, shortcuts, network locations and cloud placeholders are unsupported. If dragging is blocked, try Add files.</p>
+          <p>If any selected file is unavailable, File Shelf pauses the entire drag or copy operation. The list shows the reason under the affected file. After reconnecting a drive, select Recheck under the file. If the file changed, review it before selecting Use updated version. If it moved or was replaced, choose Reselect and confirm the file. You can also choose Select available and drag that group instead.</p>
+        </details>
+        <details id="adapter-check" open><summary>Why does data usage in LizTools differ from my system or carrier totals?</summary>
+          <p>LizTools records traffic on each active adapter while Network monitor is visible or the speed meter is on. Recording stops when you quit LizTools.</p>
+          <p>If you use a VPN, the same download can pass through both the virtual VPN adapter and your Wi-Fi or Ethernet adapter. Choosing All adapters can count it twice. Select Wi-Fi or Ethernet to check the physical connection, or select the VPN adapter to see traffic inside the tunnel.</p>
+          <p>Compare the same time period, unit and direction of transfer. For a download, subtract the amount received at the start from the amount received at the end on the same adapter. Check your carrier’s records for billed usage. <a href="index.html#network">Network monitor settings</a></p>
+        </details>
+        <details><summary>Why did the download speed not change after setting a limit?</summary>
+          <p>The SOCKS5 limit applies only to TCP downloads that the selected program sends through the LizTools local proxy. Configure the address and port shown in that program, then reconnect the download. Programs that do not use the proxy are not automatically limited.</p>
+          <p>The Microsoft Store edition of LizTools 1.2.56 does not include a system-wide rate limiting driver. Restore the program’s original proxy settings after stopping the proxy.</p>
+        </details>
+      </section>
+      <aside class="contact-panel" id="contact" aria-labelledby="contact-title">
+        <img src="../assets/clipboard.webp" width="105" height="105" alt="">
+        <h2 id="contact-title">Email LizMedia</h2>
+        <p>Include your LizTools version, operating system version, the tool and connection method you used, and the message shown when it failed.</p>
+        <a class="mail-address" href="mailto:lizmediaapp@gmail.com?subject=LizTools%20support">lizmediaapp@gmail.com</a>
+        <p class="fine">Remove pairing QR codes, debugging keys, private clipboard text, file names, paths and personal information from screenshots or logs before sending them. You don’t need to send the original files.</p>
+        <div class="contact-links"><a href="https://lizmediaapp.com/#contact">LizMedia contact page ↗</a><a href="https://github.com/lizmediaapp">LizMedia GitHub ↗</a></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="page-footer"><div class="wrap foot-inner">
+    <a class="brand" href="index.html"><img src="../assets/toolbox.svg" alt="" width="32" height="32"><span>LizTools</span></a>
+    <nav aria-label="Footer navigation"><a href="https://lizmediaapp.com/">LizMedia ↗</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">App privacy</a><a href="terms.html">App terms</a><a href="https://lizmediaapp.com/privacy/">Website privacy</a><a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><a href="https://lizmediaapp.com/terms/">Website terms</a></nav>
+  </div></footer>
+</body>
+</html>
