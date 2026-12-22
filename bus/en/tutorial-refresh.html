@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LizBus for Windows, step by step. Check scheduled hours, old results and stop lists.">
+  <meta name="theme-color" content="#fff8ef">
+  <link rel="canonical" href="https://bus.lizmediaapp.com/en/tutorial-refresh.html">
+  <link rel="icon" href="../app.ico?v=e5c7c4c2b515">
+  <link rel="stylesheet" href="../guides.css?v=3eccddf18ab5">
+  <link rel="stylesheet" href="../tutorial/guide.css?v=bd595e7e6a31">
+  <script defer="" src="../tutorial/guide.js"></script>
+  <title>Why isn’t my bus information updating? | LizBus guides</title>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://bus.lizmediaapp.com/en/tutorial-refresh.html" data-local-href="./tutorial-refresh.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bus.lizmediaapp.com/tutorial-refresh.html" data-local-href="../tutorial-refresh.html">
+    <link rel="alternate" hreflang="x-default" href="https://bus.lizmediaapp.com/tutorial-refresh.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="bus" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="bus" src="../privacy.js?v=d7477cb23523"></script><!--language:end--></head>
+<body><a class="skip" href="#main">Skip to main content</a><header class="header"><div class="wrap header-inner"><a class="brand" href="./"><img src="../buddy-logo.png" alt="" width="38" height="38"><span>LizBus</span></a><nav class="top-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./guides.html" aria-current="page">Guides</a><a href="./faq.html">FAQ</a><a href="./#download">Download</a></nav></div></header>
+<main id="main" class="tutorial-page"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="../tutorial-refresh.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./tutorial-refresh.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+  <article class="wrap lb-guide">
+    <nav class="crumb" aria-label="Guide navigation"><a href="./guides.html">All guides</a> / <a href="./guides.html#support">Troubleshooting</a></nav>
+    <h1>Why isn’t my bus information updating?</h1>
+    <p class="lb-intro">If you see “Waiting for commute period” or “Last update,” check what the status means before trying again.</p>
+
+    <div class="lb-flow">
+      <section id="waiting" style="--focus-box: 11.94% 65.74% 55.56% 3.33%">
+        <div class="lb-copy">
+          <h2><a href="#waiting"><span>1</span> Check your commute schedule</a></h2>
+          <p>“Waiting for commute period” means monitoring is on and you’re outside your scheduled hours. In this example, it’s 07:19. LizBus will start checking buses at 07:20, when the first period begins.</p>
+          <p>To check buses now, select <strong>Edit route and periods</strong>. Check that the period is on, its start and end times are correct and it repeats today. If you see “Monitoring stopped,” also select <strong>Start monitoring</strong>.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/schedule/home-waiting.png" target="_blank" rel="noopener">
+            <img loading="eager" decoding="async" src="../tutorial/schedule/home-waiting.png" width="1620" height="1080" alt="The top left of the home screen shows “Waiting for commute period.” The button reads Stop monitoring, and today’s first period starts at 07:20.">
+          </a>
+          <figcaption><span>Live monitoring · Waiting for commute period</span><a class="lb-zoom" href="../tutorial/schedule/home-waiting.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="stale" style="--focus-box: 11.39% 1.67% 73.33% 69.26%">
+        <div class="lb-copy">
+          <h2><a href="#stale"><span>2</span> Distinguish past estimates from live data</a></h2>
+          <p>“Last update” before a time means you’re seeing the last successful check. Look at the update time at the bottom right to see how old the estimate is.</p>
+          <p>Check your connection and select <strong>Retry now</strong> in the message. If updates keep failing, select <strong>View details</strong> or filter by “Errors” in the Activity log.</p>
+          <p>“No buses currently available” may mean this check found no vehicles. The route may still be running.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/schedule/home-stale.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/schedule/home-stale.png" width="1620" height="1080" alt="The top right says the update failed and LizBus kept the previous information. The top left shows the last estimate of about 5 minutes.">
+          </a>
+          <figcaption><span>Update failed · Retry now or view details</span><a class="lb-zoom" href="../tutorial/schedule/home-stale.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="stations" style="--focus-box: 35.28% 66.3% 50.56% 2.41%">
+        <div class="lb-copy">
+          <h2><a href="#stations"><span>3</span> Correct a route or stop</a></h2>
+          <p>Open <strong>Settings → Tools and diagnostics</strong>, expand “Advanced diagnostics and compatibility,” scroll down and select <strong>Reload routes and stops</strong>. Check the result, then verify the direction and target stop in Commute plan.</p>
+          <p>Transfer searches use a separate stop list. If the routes serving your starting stop or destination have changed, go to Transfers → Find a trip and select <strong>Refresh stop list</strong>.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/advanced.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/advanced.png" width="1620" height="1080" alt="Advanced diagnostics and compatibility is expanded, showing options to reload routes and stops and set the regular interval.">
+          </a>
+          <figcaption><span>Tools and diagnostics · Reload routes and stops</span><a class="lb-zoom" href="../tutorial/settings/advanced.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="interval" style="--focus-box: 25.83% 2.04% 56.39% 49.81%">
+        <div class="lb-copy">
+          <h2><a href="#interval"><span>4</span> Check the refresh interval and system load</a></h2>
+          <p>In Tools and diagnostics, <strong>Regular interval (minutes)</strong> sets the base interval for routine checks and retries after a failure. You can set it from 1 to 1,440 minutes.</p>
+          <p>Next, check <strong>Settings → Trips and refresh</strong>. With automatic adjustment on, LizBus may check less often when the system or network is busy. It prioritizes arrival alerts for buses that are close to your stop.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/journey.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/journey.png" width="1620" height="1080" alt="Automatic refresh and stop settings show the switch for adjusting the refresh rate based on system load and its current status.">
+          </a>
+          <figcaption><span>Trips and refresh · Adjust the refresh rate based on system load</span><a class="lb-zoom" href="../tutorial/settings/journey.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <nav aria-label="Step navigation">
+        <button type="button" class="lb-prev">Previous</button>
+        <button type="button" class="lb-next">Next</button>
+      </nav>
+    </div>
+    <p class="lb-note">Screenshots show the Chinese interface of LizBus for Windows v1.3.20. Routes, buses and times are examples. Check the signs and buses at your stop before boarding.</p>
+    <nav class="lb-links" aria-label="Related guides">
+      <a class="previous" href="./tutorial-optimize.html"><small>Previous guide</small><strong>Compare faster routes and set time limits</strong></a>
+      <a class="all" href="./guides.html#support">All guides</a>
+      <a class="following" href="./tutorial-troubleshoot.html"><small>Next guide</small><strong>Why didn’t I get an arrival alert?</strong></a>
+    </nav>
+  </article>
+  <dialog class="viewer" aria-label="Screenshot viewer">
+    <div class="viewer-bar"><span></span><button type="button" class="magnify">Zoom in</button><a target="_blank" rel="noopener">Original image</a><button type="button" class="close" aria-label="Close image" autofocus="">×</button></div>
+    <div class="viewer-body" tabindex="0"></div>
+  </dialog>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>LizBus · A calmer start to your trip</span><nav aria-label="Footer navigation"><a href="./guides.html">Guides</a><a href="./privacy.html">App privacy policy</a><a href="./terms.html">App terms of service</a><a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end--><a href="https://lizmediaapp.com/terms/">Website terms</a><a href="mailto:lizmediaapp@gmail.com">Contact us</a></nav></div></footer>
+
+
+</body></html>

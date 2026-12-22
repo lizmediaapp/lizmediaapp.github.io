@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      var targetHost = host;
+      var shouldRedirect = false;
+
+      if (host === 'lizmediaapp.github.io') {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === 'www.music.lizmediaapp.com') {
+        targetHost = canonicalHost;
+        shouldRedirect = true;
+      } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host !== canonicalHost) {
+        return;
+      }
+
+      if (path === '/index.html') {
+        path = '/';
+        shouldRedirect = true;
+      } else if (/\/index\.html$/.test(path)) {
+        path = path.replace(/\/index\.html$/, '/');
+        shouldRedirect = true;
+      }
+
+      if (host === canonicalHost && window.location.protocol !== 'https:') {
+        shouldRedirect = true;
+      }
+
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>隐私政策 - LizMusic</title>
+  <meta name="description" content="了解 LizMusic 如何处理本地音乐文件、Google Drive、Dropbox、WebDAV、OneDrive、使用情况分析、崩溃报告和应用设置相关数据。">
+  <link rel="canonical" href="https://music.lizmediaapp.com/zh/privacy-plain.html">
+  <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+  <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <link rel="stylesheet" href="../music-guide.css">
+  <meta property="og:title" content="隐私政策 - LizMusic">
+  <meta property="og:description" content="了解 LizMusic 如何处理本地音乐文件、Google Drive、Dropbox、WebDAV、OneDrive、使用情况分析、崩溃报告和应用设置相关数据。">
+  <meta property="og:url" content="https://music.lizmediaapp.com/zh/privacy-plain.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="隐私政策 - LizMusic">
+  <meta name="twitter:description" content="了解 LizMusic 如何处理本地音乐文件、Google Drive、Dropbox、WebDAV、OneDrive、使用情况分析、崩溃报告和应用设置相关数据。">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"隐私政策 - LizMusic","url":"https://music.lizmediaapp.com/zh/privacy-plain.html","description":"了解 LizMusic 如何处理本地音乐文件、Google Drive、Dropbox、WebDAV、OneDrive、使用情况分析、崩溃报告和应用设置相关数据。","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/zh/","inLanguage":"zh-CN"},"inLanguage":"zh-CN"}</script>
+<script src="../assets/back-to-top.js" defer=""></script>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/privacy-plain.html" data-local-href="../privacy-plain.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/privacy-plain.html" data-local-href="./privacy-plain.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/privacy-plain.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+<main class="max-w-4xl mx-auto px-6 py-12"><!--language:start--><div class="language-row"><a href="../privacy-plain.html?viewLang=en" hreflang="en">中文译文 · 查看英文原文</a><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./privacy-plain.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../privacy-plain.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+<h1 class="text-4xl md:text-5xl font-black text-brand-chestnut mb-8">隐私政策</h1>
+<p class="text-sm text-text-muted mb-8">最近更新于 2026 年 5 月 21 日</p>
+<p class="text-sm text-text-muted mb-8 font-semibold">版本 1.1.0</p>
+<div class="space-y-8 text-text-muted">
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">1. 引言</h2>
+<p class="leading-relaxed mb-4">欢迎使用 LizMusic。我们尊重你的隐私，致力于保护你的个人数据。本政策介绍你使用我们的音乐播放器应用时，我们如何处理你的数据。</p>
+<p class="leading-relaxed font-semibold text-brand-chestnut">重要提示：LizMusic 仅为音乐播放客户端。我们不提供、托管、存储、以流媒体形式传送或分发任何音乐内容。你须自行提供音乐文件和云存储账号。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">2. 我们收集和访问的数据</h2>
+<p class="leading-relaxed mb-3">使用 LizMusic 时，我们可能访问或收集以下信息。</p>
+<h3 class="text-xl font-bold text-brand-chestnut mt-4 mb-3">仅在本地访问的数据（不会上传至服务器）</h3>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>音乐和音频文件：</strong> 我们仅为播放而访问你设备或云存储中的音乐文件（MP3、FLAC、AAC 等）及其他音频文件。这些文件保留在你自己的设备或云存储中，绝不会上传至我们的服务器。</li>
+<li>
+<strong>专辑封面和内嵌图片：</strong> 我们访问音乐文件内嵌的专辑封面或音乐文件夹中单独存储的图片文件（JPG、PNG）用于展示。这些图片在本地处理，不会上传。</li>
+<li>
+<strong>音乐库元数据：</strong> 从音乐文件中提取的艺术家、专辑、标题、时长、流派和其他 ID3 标签，仅保存在你的设备本地。</li>
+<li>
+<strong>文件和文档（仅限与音乐有关的内容）：</strong> 我们可能访问音乐文件夹中的播放列表文件（.m3u、.pls）、歌词文件（.lrc）及音乐相关文档。我们不会访问或处理你的私人文档、与音乐无关的照片、视频或其他非音乐文件。</li>
+<li>
+<strong>播放历史：</strong> 你播放过的曲目、播放列表和收听偏好（保存在设备本地，绝不会上传至我们的服务器）。</li>
+<li>
+<strong>云存储凭据与授权令牌：</strong> 如果你选择接入受支持的云服务（例如兼容 WebDAV 的服务器、OneDrive、Google Drive 或 Dropbox），加密的连接凭据或 OAuth 授权令牌会保存在设备本地。</li>
+<li>
+<strong>应用设置：</strong> 你的偏好、均衡器设置、自定义选项和功能开关。</li>
+</ul>
+<h3 class="text-xl font-bold text-brand-chestnut mt-4 mb-3">收集或传输的数据</h3>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>假名化的安装标识符和分析标识符：</strong> Firebase 服务可能分配仅限本次安装使用的标识符或假名化标识符，例如 Firebase Installation ID 和 Firebase Analytics 标识符，以支持使用情况分析、诊断、远程配置及小范围发布的功能控制。这些标识符与实际姓名或电子邮件地址不同。</li>
+<li>
+<strong>已连接服务提供方的账号标识符：</strong> 连接 Google Drive、Dropbox 或 OneDrive 时，服务提供方可能返回账号 ID、电子邮件地址或显示名称等账号标识符。LizMusic 仅将其用于显示和管理已连接的来源、刷新授权，以及提供你请求的浏览、导入、播放、歌词、封面和离线缓存功能。</li>
+<li>
+<strong>设备信息：</strong> 用于兼容性处理的设备类型、操作系统版本、应用版本及音频输出设备类型。</li>
+<li>
+<strong>使用情况分析与诊断：</strong> 我们可能通过 Firebase（Google）收集使用统计、崩溃报告和性能指标，以提高应用稳定性并改善使用体验。我们不会上传你的音乐文件，也不会有意在分析事件中发送完整的收听历史内容。</li>
+<li>
+<strong>广告与同意数据：</strong> 如果你的应用版本或所在地区启用了广告，Google 移动广告和 Google 用户消息传递平台可能处理设备、应用、网络及同意选择相关信息，并可能在 Android 支持、设备设置和 Google 政策允许时使用广告标识符。</li>
+<li>
+<strong>网络与连接信息：</strong> 为提高可靠性和播放兼容性，并改善广告投放或分析服务，我们可能处理网络连接类型和相关诊断信号。</li>
+<li>
+<strong>可选歌词查询所用的元数据：</strong> 如果你的安装版本获准使用小范围发布的歌词查询功能且你选择使用，歌曲标题、艺术家、专辑或时长等元数据可能会发送至第三方歌词服务以尝试匹配歌词。通过该功能保存的歌词会缓存在你的设备上。</li>
+<li>
+<strong>蓝牙信息：</strong> 使用车载模式或蓝牙播放功能时已连接的蓝牙设备名称和类型。</li>
+<li>
+<strong>订阅信息：</strong> 高级功能的购买记录和订阅状态（由 Google Play 处理）。</li>
+</ul>
+<h3 class="text-xl font-bold text-brand-chestnut mt-4 mb-3">重要说明</h3>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>音乐文件：</strong> 我们在本地访问并播放你的音乐文件。你的音乐文件绝不会上传至我们的服务器，也不会与第三方共享。</li>
+<li>
+<strong>歌词文件：</strong> LizMusic 可以读取你提供的本地歌词文件，例如与音乐库一同存放的 <code>.lrc</code> 文件。除非你另行选择使用小范围发布的歌词查询功能，否则这些文件会保留在你的设备或你自己的存储账号中。</li>
+<li>
+<strong>用户 ID 和设备 ID：</strong> LizMusic 无需注册 LizMusic 账号。Firebase 和广告标识符用于标识设备、应用实例或安装实例。只有在你授权云服务提供方后，我们才会使用该提供方的账号标识符，且仅用于你选择使用的已连接存储功能。</li>
+<li>
+<strong>照片和视频：</strong> 受 READ_EXTERNAL_STORAGE 权限机制所限，旧版 Android 上的存储权限在技术上可能允许访问照片和视频，但我们不会访问、处理、收集或查看你的私人照片或视频。我们仅访问音乐相关图片（专辑封面）。</li>
+<li>
+<strong>录音：</strong> 我们不录制音频，也不访问你的语音录音、语音备忘录或其他录制内容。我们仅访问你为播放而存储的已有音乐和音频文件。</li>
+<li>
+<strong>文档：</strong> 我们不会访问你的私人文档、PDF、文本文件或其他非音乐文档。文件访问仅限音乐文件及音乐相关元数据。</li>
+</ul>
+<p class="leading-relaxed mt-3 font-semibold text-brand-chestnut">重要隐私提示：你的音乐文件、音频内容和个人媒体绝不会离开你的设备或个人云存储。LizMusic 是本地音乐播放器，核心播放过程在设备上完成。网络通信仅限应用基础服务和你选择使用的可选服务，例如分析、广告、云连接、更新或小范围发布的歌词查询。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">2a. 与 Google Play 数据安全声明的对应关系</h2>
+<p class="leading-relaxed mb-3">为便于你将我们的数据处理方式与 Google Play 的数据安全表单对照，主要数据类别汇总如下。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>设备或其他 ID：</strong> 我们可能处理 Firebase Installation ID、Firebase Analytics 标识符、应用实例标识符和广告标识符，用于分析、诊断、远程配置、同意管理、广告、防欺诈及保障应用可靠性。</li>
+<li>
+<strong>用户 ID 和账号信息：</strong> LizMusic 没有自建的用户账号系统。如果你连接 Google Drive、Dropbox 或 OneDrive，我们可能处理提供方的账号标识符，仅用于管理该连接和访问你授权的文件。</li>
+<li>
+<strong>应用活动与诊断：</strong> 为维护和改进应用，我们可能处理应用交互、功能使用情况、导入或播放事件、崩溃日志及性能数据。我们不会有意将完整收听历史或音乐库内容作为分析事件发送。</li>
+<li>
+<strong>文件、音频及音乐元数据：</strong> 我们访问音频文件、歌词文件、播放列表、封面、文件名、文件夹路径和音乐标签，用于浏览、导入、播放、缓存及整理你自己的音乐库。这些文件不会上传至 LizMusic 服务器。</li>
+<li>
+<strong>购买信息：</strong> Google Play 处理订阅权益和购买状态以解锁付费功能。支付详情由 Google Play 处理，LizMusic 不经手。</li>
+<li>
+<strong>蓝牙设备信息：</strong> 我们可能在本地处理设备名称、类型和连接状态，以支持蓝牙播放、车载模式及外部设备兼容功能。</li>
+</ul>
+<p class="leading-relaxed mt-3">我们不会使用你的音乐文件、云端文件内容、播放列表、歌词或收听曲库建立广告画像或出售数据。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">2b. 云存储授权与文件访问</h2>
+<p class="leading-relaxed mb-3">仅当你主动连接服务提供方后，LizMusic 才会访问云存储，用于浏览文件夹、导入音乐库元数据、串流或播放音频文件、展示封面和歌词文件，以及在你选择离线功能时将所选内容缓存在设备上。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>Google Drive：</strong> 授权 Google Drive 后，LizMusic 可能在你批准的访问范围内读取文件和文件夹的名称、路径、元数据及受支持的音乐相关文件内容。我们不会将 Google Drive 文件上传至 LizMusic 服务器、出售你的 Google Drive 数据或将其用于广告画像。</li>
+<li>
+<strong>Dropbox：</strong> 授权 Dropbox 后，LizMusic 可能读取浏览、导入、播放、封面、歌词及离线缓存功能所需的文件和文件夹名称、路径、元数据，以及受支持的音乐相关文件内容。我们不会将 Dropbox 文件上传至 LizMusic 服务器、出售你的 Dropbox 数据或将其用于广告画像。</li>
+<li>
+<strong>OneDrive：</strong> 授权 OneDrive 后，LizMusic 可能读取你所请求功能需要的文件和文件夹名称、路径、元数据，以及受支持的音乐相关文件内容。我们不会将 OneDrive 文件上传至 LizMusic 服务器，也不会用它们运营托管曲库。</li>
+<li>
+<strong>兼容 WebDAV 的服务器：</strong> 连接 WebDAV 服务器后，LizMusic 使用你提供的服务器地址和凭据浏览、读取和播放该服务器上的音乐相关文件。</li>
+</ul>
+<p class="leading-relaxed mt-3">你可以在应用内断开云端来源。OAuth 提供方也可能允许你在 Google、Dropbox 或 Microsoft 账号设置中撤销 LizMusic 的访问权限。断开连接或撤销授权后，该来源的云端播放、导入、歌词、封面和离线缓存功能可能停止工作。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">3. 我们如何使用你的数据</h2>
+<p class="leading-relaxed mb-3">我们使用你的数据来实现以下目的。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>提供和维护音乐播放功能</li>
+<li>通过你自己连接的云存储提供方同步音乐库（如已启用云功能）</li>
+<li>应用远程配置、针对特定设备的功能开关和分批发布控制</li>
+<li>记住你的偏好和设置</li>
+<li>通过分析改善应用性能、稳定性和使用体验</li>
+<li>通过自动错误报告诊断和修复崩溃及其他故障</li>
+<li>监控应用性能并优化资源使用</li>
+<li>应要求提供客户支持</li>
+<li>管理订阅和处理应用内购买</li>
+<li>按要求征求并保存广告同意选择，在启用广告时展示广告</li>
+<li>提供应用更新和新功能</li>
+</ul>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">4. 隐私优先</h2>
+<p class="leading-relaxed mb-3">LizMusic 将保护隐私作为核心设计原则。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>本地存储：</strong> 所有音乐数据、播放历史和偏好都保存在你的设备本地。</li>
+<li>
+<strong>有限的分析：</strong> 使用情况分析和诊断仅用于改进产品、提高稳定性和了解汇总使用情况。我们不上传你的音乐文件，也不运营云端曲库。</li>
+<li>
+<strong>无需账号：</strong> 使用 LizMusic 无需创建账号或提供个人信息。</li>
+<li>
+<strong>凭据加密：</strong> 云存储凭据经过加密，仅保存在你的设备上。</li>
+<li>
+<strong>不出售数据：</strong> 我们绝不会向第三方出售你的个人数据，也不会为定向广告出售或共享你的数据。</li>
+<li>
+<strong>最少权限：</strong> 我们只申请你选择使用的特定功能所必需的权限。</li>
+<li>
+<strong>处理透明：</strong> 本政策说明了使用情况分析、广告、同意管理、订阅、远程配置和已连接存储功能涉及的数据收集与共享。</li>
+<li>
+<strong>不转售音乐或根据曲库建立画像：</strong> 我们不会出售你的音乐文件、托管你的曲库，也不会根据音乐库内容建立流媒体推荐画像。</li>
+</ul>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">4a. 数据控制者信息</h2>
+<p class="leading-relaxed mb-3">
+<strong>数据控制者：</strong> LizMusic（个人开发者）是负责处理你个人数据的数据控制者。</p>
+<p class="leading-relaxed mb-3">
+<strong>联系方式：</strong>
+<br>电子邮箱：lizmediaapp@gmail.com</p>
+<p class="leading-relaxed mb-3">
+<strong>数据保护联系方式：</strong>
+<br>我们是个人开发者，不大规模处理个人数据，因此未指定数据保护官。如有隐私或数据保护问题，或希望行使你的权利，请联系 lizmediaapp@gmail.com。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">4b. 数据处理的法律依据</h2>
+<p class="leading-relaxed mb-3">我们依据以下法律事由处理你的个人数据。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>履行合同所必需：</strong> 为提供你请求的应用功能和服务，必须进行相应处理。</li>
+<li>
+<strong>合法利益：</strong> 我们为使用情况分析、崩溃报告和改进应用处理数据。这些合法利益不优先于你的隐私权。</li>
+<li>
+<strong>同意：</strong> 对于云同步、OAuth 云端授权、摇一摇切歌和分析等可选功能，我们在获得你明确同意后处理相关数据。</li>
+<li>
+<strong>法定义务：</strong> 为遵守法律要求并响应主管机关的合法请求，我们可能处理数据。</li>
+</ul>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">4c. 数据保留政策</h2>
+<p class="leading-relaxed mb-3">我们仅在实现本政策所述目的所需的期限内保留你的个人数据。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>应用本地数据：</strong> 音乐库元数据、播放历史和偏好保存在设备本地，直至你卸载应用或手动清除数据。</li>
+<li>
+<strong>分析数据：</strong> 匿名使用统计和崩溃报告保留 12 个月，之后自动删除。</li>
+<li>
+<strong>订阅记录：</strong> 出于会计和税务需要，购买和订阅信息保留 7 年。</li>
+<li>
+<strong>支持通信：</strong> 客户支持邮件及咨询记录保留 3 年。</li>
+<li>
+<strong>云同步凭据：</strong> 加密的云存储凭据和 OAuth 令牌仅保存在你的设备上。当你断开云账号或卸载应用时，这些信息会被删除。</li>
+</ul>
+<p class="leading-relaxed mt-3">你可随时联系 lizmediaapp@gmail.com 申请删除数据。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">4d. 数据共享与第三方访问</h2>
+<p class="leading-relaxed mb-3">
+<strong>我们不会向第三方出售你的个人数据。</strong> 我们仅与以下服务提供方共享有限的数据。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>Firebase / Google：</strong> 运行和改进应用所需的分析、崩溃诊断和远程配置数据（适用 Google 隐私政策）。</li>
+<li>
+<strong>Google 广告与同意管理服务：</strong> 启用广告后，Google 移动广告和 Google 用户消息传递平台可能接收设备、应用及同意选择相关信息，用于投放广告和管理征求同意的流程。</li>
+<li>
+<strong>Google Play 服务：</strong> 订阅结算与应用内购买处理。</li>
+<li>
+<strong>支持的云存储提供方：</strong> 仅当你主动连接自己的 Google Drive、Dropbox、OneDrive 或兼容 WebDAV 的存储来源时。</li>
+<li>
+<strong>可选歌词提供方：</strong> 如果你的安装版本已启用小范围发布的歌词查询功能且你使用了它，相关歌曲元数据可能会发送至第三方歌词提供方进行匹配。</li>
+</ul>
+<p class="leading-relaxed mt-3">这些第三方依合同负有保护你数据的义务，且只能按我们指定的目的使用数据。我们不会与任何第三方分享你的音乐收听习惯、播放列表或个人偏好。</p>
+<p class="leading-relaxed mt-3 font-semibold text-brand-chestnut">你的知情权：你有权了解自己的个人数据是否被共享，以及与谁共享。上方列出了所有相关第三方。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">5. 云存储接入</h2>
+<p class="leading-relaxed mb-3">
+<strong>用户自行提供的云存储：</strong> LizMusic 不提供云存储服务。使用云同步功能需要你自行向受支持的第三方提供方（如 Google Drive、Dropbox、OneDrive 或兼容 WebDAV 的服务器）开设账号并独立承担费用。</p>
+<p class="leading-relaxed mb-3">连接个人云存储账号后，音乐文件直接在你的设备与云服务提供方之间同步。LizMusic 不会在我们的服务器上存储、访问或处理你的音乐文件。我们只在你的设备本地保存加密的连接凭据。</p>
+<p class="leading-relaxed mb-3">存放在云账号中的所有数据均适用云服务提供方的隐私政策。你应当负责以下事项。</p>
+<ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+<li>注册云存储订阅并支付费用</li>
+<li>妥善保障云存储凭据的安全</li>
+<li>确保你对云存储中的所有内容享有合法权利</li>
+<li>遵守云服务提供方的条款和隐私政策</li>
+</ul>
+<p class="leading-relaxed font-semibold text-brand-chestnut">LizMusic 无权访问或控制你云存储账号中的内容，也不对这些内容负责。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">6. 数据安全</h2>
+<p class="leading-relaxed">我们采取适当的技术和组织措施，防止数据遭到未经授权的访问、篡改、披露或破坏。但任何电子存储方式都无法做到 100% 安全，我们无法保证绝对安全。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">7. 第三方服务</h2>
+<p class="leading-relaxed mb-3">LizMusic 接入以下第三方服务。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>Firebase（Google）：</strong> 使用情况分析、崩溃报告、诊断和远程配置。</li>
+<li>
+<strong>Google 移动广告和用户消息传递平台：</strong> 启用广告时的广告投放和同意管理。</li>
+<li>
+<strong>Google Play 服务：</strong> 应用内更新、订阅结算和支付处理。</li>
+<li>
+<strong>云存储提供方：</strong> 你为访问和播放文件而连接的 Google Drive、Dropbox、OneDrive 及兼容 WebDAV 的服务器。</li>
+<li>
+<strong>可选歌词提供方：</strong> 第三方歌词服务，仅在你的安装版本已启用小范围发布的歌词查询功能且你选择使用时接入。</li>
+</ul>
+<p class="leading-relaxed mt-3">这些服务各有隐私政策，建议你阅读。我们不对第三方服务的隐私做法负责。与这些服务共享的数据分别受其隐私政策约束。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">8. 儿童隐私</h2>
+<p class="leading-relaxed">LizMusic 不会在知情的情况下收集未满 13 岁儿童的个人信息。如果你是家长或监护人，并认为孩子向我们提供了个人信息，请联系我们。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">9. 你的权利及行使方式</h2>
+<p class="leading-relaxed mb-3">对于个人数据，你享有以下权利。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>访问权：</strong> 你可以随时在应用设置中访问已保存的数据。</li>
+<li>
+<strong>更正或修正权：</strong> 你有权更正或更新不准确的个人数据。你可以直接在应用中编辑偏好、播放列表和设置。对于我们存储的数据，请联系 lizmediaapp@gmail.com。</li>
+<li>
+<strong>删除权：</strong> 你可以通过卸载应用删除数据，或联系 lizmediaapp@gmail.com 申请删除分析数据。</li>
+<li>
+<strong>数据可携带权：</strong> 你可以通过应用的导出功能导出播放列表和设置。</li>
+<li>
+<strong>选择退出权：</strong> 你可以在应用设置中关闭分析和崩溃报告。你也可以选择退出个性化广告（尽管我们不使用定向广告）。</li>
+<li>
+<strong>撤回同意权：</strong> 对于需要同意的功能（云同步、分析），你可以随时在应用设置中撤回同意。</li>
+<li>
+<strong>反对权：</strong> 你可以通过关闭特定功能或卸载应用反对数据处理。</li>
+<li>
+<strong>限制处理权：</strong> 你可以关闭分析和可选功能，以限制我们处理数据的方式。</li>
+<li>
+<strong>投诉权：</strong> 如果你认为我们侵犯了你的隐私权，你有权向当地数据保护机构或监管机构投诉。</li>
+</ul>
+<p class="leading-relaxed mt-3 font-semibold">如需行使上述权利，请联系 lizmediaapp@gmail.com。我们将在 30 天内回复你的请求。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">9a. 选择退出数据共享和出售</h2>
+<p class="leading-relaxed mb-3">
+<strong>我们不会出售你的个人数据。</strong> 我们不会为跨场景行为广告或定向广告共享你的数据。</p>
+<p class="leading-relaxed mb-3">我们不会使用你的音乐库、云端文件内容、播放列表、歌词或收听历史建立定向广告画像。如果你的应用版本或所在地区已启用广告，Google 移动广告和 Google 用户消息传递平台可能根据 Google 政策和你的设备设置处理广告及同意信号。</p>
+<p class="leading-relaxed mb-3">如果你希望减少第三方数据处理，可以在应用提供相应开关时关闭可选功能，不连接你不想使用的云账号，在已连接的服务提供方账号中撤销 OAuth 访问权限，并使用 Android 或 Google 账号的隐私控制项管理广告偏好。</p>
+<p class="leading-relaxed mt-3">你也可以发送主题为“Opt-Out Request”的邮件至 lizmediaapp@gmail.com。</p>
+<p class="leading-relaxed mt-3">你还可以通过应用提供的同意提示（如有）、Android 设置中的“广告”选项或 Google 广告设置选择退出个性化广告。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">9b. GDPR 权利（欧盟用户）</h2>
+<p class="leading-relaxed mb-3">如果你位于欧盟（EU）、欧洲经济区（EEA）、英国（UK）或瑞士，根据《通用数据保护条例》（GDPR），你还享有以下权利。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>访问权：</strong> 索取我们持有的有关你的全部个人数据的副本</li>
+<li>
+<strong>更正权：</strong> 更正任何不准确或不完整的数据</li>
+<li>
+<strong>删除权（“被遗忘权”）：</strong> 申请删除你的个人数据</li>
+<li>
+<strong>限制处理权：</strong> 限制我们使用你的数据的方式</li>
+<li>
+<strong>数据可携带权：</strong> 以机器可读格式接收你的数据</li>
+<li>
+<strong>反对权：</strong> 反对基于合法利益进行的处理</li>
+<li>
+<strong>撤回同意权：</strong> 随时撤回对数据处理的同意</li>
+<li>
+<strong>投诉权：</strong> 向你所在国家的数据保护机构投诉</li>
+</ul>
+<p class="leading-relaxed mt-3">如需行使 GDPR 权利，请联系 lizmediaapp@gmail.com。</p>
+<p class="leading-relaxed mt-3">欧盟监管机构联系方式：你可以在 https://edpb.europa.eu/about-edpb/board/members_en 查找当地的数据保护机构。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">9c. CCPA 权利（加利福尼亚州用户）</h2>
+<p class="leading-relaxed mb-3">如果你是加利福尼亚州居民，根据《加利福尼亚州消费者隐私法》（CCPA）和《加利福尼亚州隐私权法》（CPRA），你享有以下特定权利。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>知情权：</strong> 请求了解我们收集、使用、披露和出售的个人数据的类别及具体内容</li>
+<li>
+<strong>删除权：</strong> 申请删除你的个人数据，但某些例外情况除外</li>
+<li>
+<strong>选择退出出售的权利：</strong> 我们不会出售你的个人数据。若做法有变，我们将提供“请勿出售我的个人信息”链接。</li>
+<li>
+<strong>选择退出共享的权利：</strong> 拒绝为跨场景行为广告共享你的数据（我们不从事此类活动）</li>
+<li>
+<strong>更正权：</strong> 申请更正不准确的个人信息</li>
+<li>
+<strong>限制使用敏感个人信息的权利：</strong> 我们不收集或使用敏感个人信息。</li>
+<li>
+<strong>不受歧视的权利：</strong> 我们不会因你行使 CCPA 权利而歧视你。</li>
+</ul>
+<p class="leading-relaxed mt-3">如需行使 CCPA 权利，请联系 lizmediaapp@gmail.com 或拨打我们的免费电话（如适用）。</p>
+<p class="leading-relaxed mt-3">我们会在处理请求前核实你的身份，并在 45 天内回复。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">9d. VCDPA 权利（弗吉尼亚州用户）</h2>
+<p class="leading-relaxed mb-3">如果你是弗吉尼亚州居民，根据《弗吉尼亚州消费者数据保护法》（VCDPA），你享有以下权利。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>访问权：</strong> 确认我们是否处理你的个人数据并访问这些数据</li>
+<li>
+<strong>更正权：</strong> 更正个人数据中的错误</li>
+<li>
+<strong>删除权：</strong> 申请删除你的个人数据</li>
+<li>
+<strong>数据可携带权：</strong> 获取可携带格式的数据副本</li>
+<li>
+<strong>选择退出权：</strong> 选择退出定向广告、个人数据出售和画像分析（我们不从事这些活动）</li>
+</ul>
+<p class="leading-relaxed mt-3">如需行使 VCDPA 权利，请联系 lizmediaapp@gmail.com。我们将在 45 天内回复你的请求。</p>
+<p class="leading-relaxed mt-3">如果我们拒绝了你的请求，你可以联系 lizmediaapp@gmail.com 对该决定提出申诉。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">9e. LGPD 权利（巴西用户）</h2>
+<p class="leading-relaxed mb-3">如果你是巴西居民，根据巴西《通用数据保护法》（Lei Geral de Proteção de Dados，LGPD），你享有以下权利。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>确认与访问权：</strong> 确认是否存在数据处理并访问你的个人数据</li>
+<li>
+<strong>更正权：</strong> 申请更正不完整、不准确或过时的数据</li>
+<li>
+<strong>匿名化、封锁或删除权：</strong> 申请对不必要或过量的数据进行匿名化、封锁或删除</li>
+<li>
+<strong>数据可携带权：</strong> 申请将你的数据转移至其他服务提供方</li>
+<li>
+<strong>删除权：</strong> 申请删除经你同意处理的数据</li>
+<li>
+<strong>知情权：</strong> 了解我们与哪些公共和私营实体共享数据</li>
+<li>
+<strong>有关同意的知情权：</strong> 获知你可以拒绝同意，以及拒绝同意的后果</li>
+<li>
+<strong>撤回同意权：</strong> 随时撤销同意</li>
+<li>
+<strong>反对权：</strong> 反对违反 LGPD 的处理</li>
+<li>
+<strong>复核权：</strong> 申请复核自动化决策</li>
+</ul>
+<p class="leading-relaxed mt-3">如需行使 LGPD 权利，请联系 lizmediaapp@gmail.com。</p>
+<p class="leading-relaxed mt-3">你也可以通过 https://www.gov.br/anpd 向巴西国家数据保护局（ANPD）投诉。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">10. 本政策的变更</h2>
+<p class="leading-relaxed">我们可能不时更新本隐私政策。发生任何变更时，我们将在本页发布新政策并更新“最近更新”日期，以此通知你。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">11. 权限说明</h2>
+<p class="leading-relaxed mb-3">LizMusic 申请以下权限来提供相应功能。所有权限仅用于所述目的。</p>
+<ul class="list-disc list-inside space-y-2 ml-4">
+<li>
+<strong>访问互联网（INTERNET）：</strong> 用于与你自己的云账号同步云存储、应用更新、订阅、可选分析、可选广告及小范围发布的在线服务。</li>
+<li>
+<strong>网络状态（ACCESS_NETWORK_STATE）：</strong> 用于判断连接状态，以保障播放可靠性，并支持云端访问、分析、广告加载和更新。</li>
+<li>
+<strong>存储或媒体访问（READ_EXTERNAL_STORAGE、READ_MEDIA_AUDIO）：</strong> 用于读取和播放设备存储中的音乐文件。在 Android 12 及以下版本，使用 READ_EXTERNAL_STORAGE 以兼容本地音乐扫描和播放。在 Android 13 及以上版本，使用 READ_MEDIA_AUDIO 将访问范围更细致地限定为音频媒体。</li>
+<li>
+<strong>写入存储（WRITE_EXTERNAL_STORAGE）：</strong> 仅在 Android 9 及以下版本用于将播放列表和应用数据保存至外部存储。</li>
+<li>
+<strong>前台服务（FOREGROUND_SERVICE、FOREGROUND_SERVICE_MEDIA_PLAYBACK）：</strong> 用于在后台持续播放音乐并显示常驻播放通知。</li>
+<li>
+<strong>通知（POST_NOTIFICATIONS）：</strong> 用于显示播放控件、正在播放的信息和媒体通知（Android 13 及以上版本需明确授权）。</li>
+<li>
+<strong>唤醒锁（WAKE_LOCK）：</strong> 用于防止设备在播放期间进入休眠状态。</li>
+<li>
+<strong>蓝牙（BLUETOOTH、BLUETOOTH_CONNECT）：</strong> 用于连接车载音响、无线耳机和音箱，控制播放和输出音频。</li>
+<li>
+<strong>开机完成（RECEIVE_BOOT_COMPLETED）：</strong> 可选功能，用于在设备重启后恢复播放状态或重新启用小组件。</li>
+</ul>
+<p class="leading-relaxed mt-3">你可随时在设备设置中撤销任何权限（设置 → 应用 → LizMusic → 权限）。拒绝相关权限可能导致部分功能无法使用。</p>
+</section>
+<section>
+<h2 class="text-2xl font-black text-brand-chestnut mb-4">12. 联系我们</h2>
+<p class="leading-relaxed">如对本隐私政策有任何疑问，请通过以下方式联系我们。</p>
+<p class="mt-3 font-bold text-brand-chestnut">电子邮箱：lizmediaapp@gmail.com</p>
+</section>
+</div>
+</main>
+<footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6">
+<div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row">
+<p>© 2026 Liz Media。保留所有权利。</p>
+<nav class="flex flex-wrap gap-6" aria-label="LizMusic 政策">
+<a href="./">LizMusic 首页</a>
+<a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+<a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+<a href="./terms-plain.html" class="hover:text-brand-chestnut">Android 应用服务条款</a>
+<a href="./privacy-plain.html" class="hover:text-brand-chestnut">Android 应用隐私政策</a>
+</nav>
+</div>
+</footer>
+
+
+</body></html>

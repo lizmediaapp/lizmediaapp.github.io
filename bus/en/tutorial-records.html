@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LizBus for Windows, step by step. Filter and copy log entries and run advanced checks.">
+  <meta name="theme-color" content="#fff8ef">
+  <link rel="canonical" href="https://bus.lizmediaapp.com/en/tutorial-records.html">
+  <link rel="icon" href="../app.ico?v=e5c7c4c2b515">
+  <link rel="stylesheet" href="../guides.css?v=3eccddf18ab5">
+  <link rel="stylesheet" href="../tutorial/guide.css?v=bd595e7e6a31">
+  <script defer="" src="../tutorial/guide.js"></script>
+  <title>Troubleshoot with the activity log | LizBus guides</title>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://bus.lizmediaapp.com/en/tutorial-records.html" data-local-href="./tutorial-records.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bus.lizmediaapp.com/tutorial-records.html" data-local-href="../tutorial-records.html">
+    <link rel="alternate" hreflang="x-default" href="https://bus.lizmediaapp.com/tutorial-records.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="bus" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="bus" src="../privacy.js?v=d7477cb23523"></script><!--language:end--></head>
+<body><a class="skip" href="#main">Skip to main content</a><header class="header"><div class="wrap header-inner"><a class="brand" href="./"><img src="../buddy-logo.png" alt="" width="38" height="38"><span>LizBus</span></a><nav class="top-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./guides.html" aria-current="page">Guides</a><a href="./faq.html">FAQ</a><a href="./#download">Download</a></nav></div></header>
+<main id="main" class="tutorial-page"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="../tutorial-records.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./tutorial-records.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+  <article class="wrap lb-guide">
+    <nav class="crumb" aria-label="Guide navigation"><a href="./guides.html">All guides</a> / <a href="./guides.html#support">Troubleshooting</a></nav>
+    <h1>Troubleshoot with the activity log</h1>
+    <p class="lb-intro">Did LizBus save your route? Did the last bus check succeed? Find the relevant entries by time and keyword.</p>
+
+    <div class="lb-flow">
+      <section id="list" style="--focus-box: 28.61% 1.85% 39.17% 1.48%">
+        <div class="lb-copy">
+          <h2><a href="#list"><span>1</span> Find an action by time</a></h2>
+          <p>Click <strong>Activity log</strong> at the top, or go to Settings → Tools and diagnostics and click <strong>View activity log</strong>. Check the monitoring status and last update time at the top.</p>
+          <p>Find the time the issue occurred. Here, the entry at 07:20:08 shows the search found 3 buses.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/records.png" target="_blank" rel="noopener">
+            <img loading="eager" decoding="async" src="../tutorial/settings/records.png" width="1620" height="1080" alt="The activity log shows searches and configuration changes by time, with monitoring, update and configuration status at the top.">
+          </a>
+          <figcaption><span>Activity log · Recent searches and configuration changes</span><a class="lb-zoom" href="../tutorial/settings/records.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="filter" style="--focus-box: 21.67% 22.59% 70.56% 1.3%">
+        <div class="lb-copy">
+          <h2><a href="#filter"><span>2</span> Filter by type and keyword</a></h2>
+          <p>To check whether LizBus saved a route, click <strong>Configuration</strong> and enter 线路 (route) in the log search box. Choose Alerts to check reminders or Errors to investigate problems.</p>
+          <p>If nothing matches, click <strong>Clear filters</strong> to restore the list. Be careful with “Clear display,” which removes every entry from the current view.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/records-filtered.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/records-filtered.png" width="1620" height="1080" alt="With Configuration selected and the search set to “route,” the list shows when LizBus saved the B20 settings.">
+          </a>
+          <figcaption><span>Activity log · Search configuration entries for a route</span><a class="lb-zoom" href="../tutorial/settings/records-filtered.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="copy" style="--focus-box: 61.67% 2.41% 19.44% 2.59%">
+        <div class="lb-copy">
+          <h2><a href="#copy"><span>3</span> Copy the entries you need</a></h2>
+          <p>Click a row to read the full entry in the details pane below. <strong>Copy details</strong> copies the current entry only. If you selected several rows, it copies the last one you selected.</p>
+          <p>To copy several entries, hold Ctrl and click each row, then click <strong>Copy selected</strong>. Before sharing, remove personal file paths, license plate numbers, commute locations and any other unnecessary details.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/records.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/records.png" width="1620" height="1080" alt="The selected search entry and Copy details button are below the list. Copy selected is on the toolbar.">
+          </a>
+          <figcaption><span>Entry details · Copy the full entry</span><a class="lb-zoom" href="../tutorial/settings/records.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="diagnose" style="--focus-box: 69.44% 9.07% 13.06% 1.67%">
+        <div class="lb-copy">
+          <h2><a href="#diagnose"><span>4</span> Check diagnostics</a></h2>
+          <p>Expand <strong>Advanced diagnostics</strong> to compare the bus count, data status and actual refresh interval. The page shows up to 1,000 recent entries. Clearing the display leaves the log files on disk.</p>
+          <p>To see the app’s configuration folder, go to Settings → Tools and diagnostics and click <strong>Open configuration folder</strong>.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/records-filtered.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/records-filtered.png" width="1620" height="1080" alt="Advanced diagnostics below the list shows the bus count, data status, load and refresh interval.">
+          </a>
+          <figcaption><span>Activity log · Advanced diagnostics</span><a class="lb-zoom" href="../tutorial/settings/records-filtered.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="tools" style="--focus-box: 73.33% 3.7% 9.17% 2.59%">
+        <div class="lb-copy">
+          <h2><a href="#tools"><span>5</span> Check what a reset changes</a></h2>
+          <p>To remove entries from the screen only, use <strong>Clear display</strong> in the activity log.</p>
+          <p>At the bottom of Tools and diagnostics, <strong>Reset local interface settings</strong> stops bus monitoring and reloads the configuration. It keeps your configuration file, favorites and trip plans. Confirm only if you need to reset the interface.</p>
+          <p>To learn about the service and how LizBus handles data, open the links under Privacy and terms on the same page.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/advanced.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/advanced.png" width="1620" height="1080" alt="The reset notice explains that monitoring will stop and settings will reload. The configuration file, favorites and trip plans will be kept.">
+          </a>
+          <figcaption><span>Tools and diagnostics · Reset local interface settings</span><a class="lb-zoom" href="../tutorial/settings/advanced.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <nav aria-label="Step navigation">
+        <button type="button" class="lb-prev">Previous</button>
+        <button type="button" class="lb-next">Next</button>
+      </nav>
+    </div>
+    <p class="lb-note">Screenshots show the Chinese interface of LizBus for Windows v1.3.20. Routes, buses and times are examples. Check the signs and buses at your stop before boarding.</p>
+    <nav class="lb-links" aria-label="Related guides">
+      <a class="previous" href="./tutorial-troubleshoot.html"><small>Previous guide</small><strong>Why didn’t I get an arrival alert?</strong></a>
+
+      <a class="following" href="./guides.html">Back to guides</a>
+    </nav>
+  </article>
+  <dialog class="viewer" aria-label="Screenshot viewer">
+    <div class="viewer-bar"><span></span><button type="button" class="magnify">Zoom in</button><a target="_blank" rel="noopener">Original image</a><button type="button" class="close" aria-label="Close image" autofocus="">×</button></div>
+    <div class="viewer-body" tabindex="0"></div>
+  </dialog>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>LizBus · A calmer start to your trip</span><nav aria-label="Footer navigation"><a href="./guides.html">Guides</a><a href="./privacy.html">App privacy policy</a><a href="./terms.html">App terms of service</a><a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end--><a href="https://lizmediaapp.com/terms/">Website terms</a><a href="mailto:lizmediaapp@gmail.com">Contact us</a></nav></div></footer>
+
+
+</body></html>

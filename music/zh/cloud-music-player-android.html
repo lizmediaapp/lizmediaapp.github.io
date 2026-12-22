@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        var targetHost = host;
+        var shouldRedirect = false;
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+        if (host === canonicalHost && window.location.protocol !== 'https:') shouldRedirect = true;
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) window.location.replace(target);
+      })();
+    </script>
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <title>Android 云端音乐播放器 - LizMusic</title>
+    <meta name="description" content="LizMusic 是一款 Android 云端音乐播放器，支持 Google Drive、Dropbox、OneDrive、WebDAV、本地文件、离线缓存、播放列表和歌词。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/cloud-music-player-android.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="Android 云端音乐播放器 - LizMusic">
+    <meta property="og:description" content="比较在 Android 上用 LizMusic 播放 Google Drive、Dropbox、OneDrive、WebDAV 和本地文件以及离线听歌的方式。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/cloud-music-player-android.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Android 云端音乐播放器 - LizMusic">
+    <meta name="twitter:description" content="用一款 Android 播放器管理自己的云端曲库、本地文件、离线缓存、播放列表与歌词。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Android 云端音乐播放器","url":"https://music.lizmediaapp.com/zh/cloud-music-player-android.html","description":"LizMusic 云端播放指南，介绍如何使用自己的 Google Drive、Dropbox、OneDrive、WebDAV、本地及离线曲库。","hasPart":[{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/personal-audio-library-android.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/google-drive-music-player-android.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/dropbox-music-player-android.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/onedrive-music-player-android.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/webdav-music-player-android.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/what-is-webdav.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/is-cloud-music-playback-private.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/local-vs-cloud-music-player-android.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://music.lizmediaapp.com/zh/offline-music-player-android.html","inLanguage":"zh-CN"}],"inLanguage":"zh-CN"}</script>
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/cloud-music-player-android.html" data-local-href="../cloud-music-player-android.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/cloud-music-player-android.html" data-local-href="./cloud-music-player-android.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/cloud-music-player-android.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <main class="mx-auto max-w-6xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./cloud-music-player-android.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../cloud-music-player-android.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <a href="./" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回 LizMusic</a>
+        <div class="mt-8 max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">云端音乐</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">在 Android 上播放自己管理的云端曲库</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                LizMusic 让你在一款 Android 播放器中使用本地文件、Google Drive、Dropbox、OneDrive 和 WebDAV。它适用于你拥有、自行创作、录制或获准使用的个人音频文件。
+            </p>
+        </div>
+
+        <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm">
+            <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">仅用于个人音频文件</h2>
+            <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+                LizMusic 不提供音乐、卡拉 OK 曲目、伴奏、共享曲库、下载链接或绕过版权限制的工具。Google Drive、Dropbox、OneDrive 和 WebDAV 是由你配置或授权的存储位置。
+            </p>
+        </section>
+<section class="music-guide">
+    <h2>谁来维护曲库的可用性？</h2>
+    <p>如果由服务商管理存储，请确认录音所属的账号及其恢复方式。如果自行管理服务器，请确定离家后由谁维持服务运行和处理访问错误。</p>
+    <p>对于只在一台手机上使用的小型曲库，先估算保存本地副本所需的空间。设备上已有的目录或许就能满足需要，无需再引入其他服务。</p>
+    <nav><a href="./google-drive-vs-dropbox-vs-onedrive-for-music.html">比较三种网盘服务</a><a href="./webdav-vs-google-drive.html">了解自建服务器的取舍</a></nav>
+</section>
+
+
+        <section class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <a href="./google-drive-music-player-android.html" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                <h2 class="text-[1.45rem] font-extrabold tracking-[-0.03em] text-slate-900">Google Drive</h2>
+                <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">播放保存在你自己 Google Drive 账号中的音频文件。</p>
+            </a>
+            <a href="./dropbox-music-player-android.html" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                <h2 class="text-[1.45rem] font-extrabold tracking-[-0.03em] text-slate-900">Dropbox</h2>
+                <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">用 LizMusic 播放自己 Dropbox 文件夹中的音乐。</p>
+            </a>
+            <a href="./onedrive-music-player-android.html" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                <h2 class="text-[1.45rem] font-extrabold tracking-[-0.03em] text-slate-900">OneDrive</h2>
+                <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">连接 Microsoft OneDrive 中的音乐文件，在 Android 上播放。</p>
+            </a>
+            <a href="./webdav-music-player-android.html" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                <h2 class="text-[1.45rem] font-extrabold tracking-[-0.03em] text-slate-900">WebDAV</h2>
+                <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">使用 NAS、自建服务器或兼容 WebDAV 的曲库。</p>
+            </a>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2.15rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">选择适合你的听歌方式</h2>
+            <div class="mt-6 grid gap-5 md:grid-cols-3">
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold tracking-[-0.03em] text-slate-900">云端优先</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">适合曲库已经保存在 Google Drive、Dropbox、OneDrive 或 WebDAV 中，希望跨设备访问的用户。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold tracking-[-0.03em] text-slate-900">本地优先</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">适合希望播放稳定、无需登录，并将音乐直接保存在 Android 设备上的用户。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold tracking-[-0.03em] text-slate-900">混合使用</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">把完整曲库放在云端，将断网时想听的专辑提前缓存到本地。</p>
+                </article>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-4">
+                <a href="./local-vs-cloud-music-player-android.html" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">比较本地与云端播放</a>
+                <a href="./personal-audio-library-android.html" class="inline-flex rounded-xl border border-slate-300 px-6 py-3 text-[1rem] font-bold text-slate-800 transition-colors hover:border-primary/50">个人音频库</a>
+                <a href="./help.html" class="inline-flex rounded-xl border border-slate-300 px-6 py-3 text-[1rem] font-bold text-slate-800 transition-colors hover:border-primary/50">打开帮助中心</a>
+            </div>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2.15rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">云端存储与 WebDAV 指南</h2>
+            <div class="mt-6 grid gap-4 md:grid-cols-2">
+                <a href="./what-is-webdav.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">什么是 WebDAV？</a>
+                <a href="./how-to-create-a-webdav-server.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">如何搭建 WebDAV 服务器</a>
+                <a href="./google-drive-vs-dropbox-vs-onedrive-for-music.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">Google Drive、Dropbox 与 OneDrive 对比</a>
+                <a href="./is-cloud-music-playback-private.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">云端音乐播放如何保护隐私？</a>
+            </div>
+        </section>
+    </main>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+</body></html>

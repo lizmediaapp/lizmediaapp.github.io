@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var canonicalHost='music.lizmediaapp.com';var host=window.location.hostname.toLowerCase();var path=window.location.pathname||'/';var search=window.location.search||'';var hash=window.location.hash||'';var targetHost=host;var shouldRedirect=false;if(host==='lizmediaapp.github.io'){targetHost=canonicalHost;path=path.replace(/^\/music(?=\/|$)/,'')||'/';shouldRedirect=true;}else if(host==='www.music.lizmediaapp.com'){targetHost=canonicalHost;shouldRedirect=true;}else if((host==='lizmediaapp.com'||host==='www.lizmediaapp.com')&&(path==='/music'||path.indexOf('/music/')===0)){targetHost=canonicalHost;path=path.replace(/^\/music(?=\/|$)/,'')||'/';shouldRedirect=true;}else if(host===canonicalHost&&(path==='/music'||path.indexOf('/music/')===0)){path=path.replace(/^\/music(?=\/|$)/,'')||'/';shouldRedirect=true;}else if(host!==canonicalHost){return;}if(path==='/index.html'){path='/';shouldRedirect=true;}else if(/\/index\.html$/.test(path)){path=path.replace(/\/index\.html$/,'/');shouldRedirect=true;}if(host===canonicalHost&&window.location.protocol!=='https:')shouldRedirect=true;var target='https://'+targetHost+path+search+hash;if(shouldRedirect&&target!==window.location.href)window.location.replace(target);})();</script>
+    <meta name="robots" content="index,follow,max-image-preview:large"><title>How to Create a WebDAV Server for Personal Audio Files</title>
+    <meta name="description" content="Learn the basic steps for creating a WebDAV server for personal files, including NAS setup, HTTPS, accounts, folders, and Android playback.">
+    <link rel="canonical" href="https://music.lizmediaapp.com/how-to-create-a-webdav-server.html"><link rel="icon" type="image/x-icon" href="./image/lizmusic.ico">
+    <meta property="og:title" content="How to Create a WebDAV Server for Personal Audio Files"><meta property="og:description" content="A safe, general WebDAV setup checklist for personal files and Android playback."><meta property="og:url" content="https://music.lizmediaapp.com/how-to-create-a-webdav-server.html"><meta property="og:type" content="article"><meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary"><meta name="twitter:title" content="How to Create a WebDAV Server"><meta name="twitter:description" content="General setup steps for WebDAV folders, HTTPS, accounts, and Android playback."><meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to create a WebDAV server for personal audio files","step":[{"@type":"HowToStep","name":"Prepare two harmless samples","text":"Create Practice and Notes as separate folders. Put a copy of your own short recording in Practice and a blank test document in Notes. Leave your actual library untouched."},{"@type":"HowToStep","name":"Set a listening account","text":"Give a dedicated account permission to list Practice and read its files. Keep Notes private and leave administrative rights off. Review permissions inherited from the parent folder."},{"@type":"HowToStep","name":"Enable WebDAV on the intended network","text":"Use the NAS settings to enable its WebDAV service over HTTPS. Record the service address and port privately. A home listening test does not require making the NAS public."},{"@type":"HowToStep","name":"Verify both boundaries","text":"From the same network, sign in with the listening account in a trusted WebDAV client. The recording should open. The blank document should be inaccessible. If both open, correct permissions before adding personal files."}]}</script>
+    <link rel="stylesheet" href="./assets/static-tailwind.css"><style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="./assets/back-to-top.js" defer></script>
+<link rel="stylesheet" href="./music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/how-to-create-a-webdav-server.html" data-local-href="./how-to-create-a-webdav-server.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/how-to-create-a-webdav-server.html" data-local-href="./zh/how-to-create-a-webdav-server.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/how-to-create-a-webdav-server.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans"><main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/how-to-create-a-webdav-server.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./how-to-create-a-webdav-server.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <a href="./what-is-webdav.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">Back to WebDAV basics</a>
+    <div class="mt-8 max-w-3xl"><p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">WebDAV Setup</p><h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">How to create a WebDAV server for personal audio files</h1><p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">A WebDAV server can be a NAS, a home server, or a hosted storage service. The exact interface depends on the provider, but the core setup is usually the same: create a folder, enable WebDAV, secure access, and test from Android.</p></div>
+    <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm"><h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Important copyright boundary</h2><p class="mt-4 text-[1.02rem] leading-8 text-slate-700">Only store and play files you own, created, recorded, or have permission to use. LizMusic does not provide music, karaoke tracks, backing tracks, shared libraries, download links, or copyright bypass tools.</p></section>
+
+<section class="music-guide">
+    <h2>Prepare one private folder on a NAS you manage</h2>
+    <p>This example assumes you administer a NAS on your home network. Use the instructions for its model and firmware. If someone else manages storage, ask them for an approved address and account instead.</p>
+    <ol>
+        <li><strong>Prepare two harmless samples</strong><p>Create Practice and Notes as separate folders. Put a copy of your own short recording in Practice and a blank test document in Notes. Leave your actual library untouched.</p></li>
+        <li><strong>Set a listening account</strong><p>Give a dedicated account permission to list Practice and read its files. Keep Notes private and leave administrative rights off. Review permissions inherited from the parent folder.</p></li>
+        <li><strong>Enable WebDAV on the intended network</strong><p>Use the NAS settings to enable its WebDAV service over HTTPS. Record the service address and port privately. A home listening test does not require making the NAS public.</p></li>
+        <li><strong>Verify both boundaries</strong><p>From the same network, sign in with the listening account in a trusted WebDAV client. The recording should open. The blank document should be inaccessible. If both open, correct permissions before adding personal files.</p></li>
+    </ol>
+    <nav><a href="./how-to-secure-webdav-with-https.html">Check an HTTPS address</a></nav>
+</section>
+
+    <section class="mt-12 grid gap-4 md:grid-cols-2"><a href="./is-webdav-secure.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">Is WebDAV secure?</a><a href="./how-to-use-webdav-on-android.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">How to use WebDAV on Android</a></section>
+</main>    <nav class="music-links" aria-label="LizMusic resources">
+        <a href="./">LizMusic home</a>
+        <a href="./help.html">Help center</a>
+        <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+        <a href="https://lizmediaapp.com/terms/">Website terms</a>
+        <a href="./privacy-plain.html">Android app privacy</a>
+        <a href="./terms-plain.html">Android app terms</a>
+        <a href="./privacy-windows.html">Windows app privacy</a>
+        <a href="./terms-windows.html">Windows app terms</a>
+    </nav>
+</body></html>

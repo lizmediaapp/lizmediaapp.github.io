@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var canonicalHost='music.lizmediaapp.com';var host=window.location.hostname.toLowerCase();var path=window.location.pathname||'/';var search=window.location.search||'';var hash=window.location.hash||'';var targetHost=host;var shouldRedirect=false;if(host==='lizmediaapp.github.io'){targetHost=canonicalHost;path=path.replace(/^\/music(?=\/|$)/,'')||'/';shouldRedirect=true;}else if(host==='www.music.lizmediaapp.com'){targetHost=canonicalHost;shouldRedirect=true;}else if((host==='lizmediaapp.com'||host==='www.lizmediaapp.com')&&(path==='/music'||path.indexOf('/music/')===0)){targetHost=canonicalHost;path=path.replace(/^\/music(?=\/|$)/,'')||'/';shouldRedirect=true;}else if(host===canonicalHost&&(path==='/music'||path.indexOf('/music/')===0)){path=path.replace(/^\/music(?=\/|$)/,'')||'/';shouldRedirect=true;}else if(host!==canonicalHost){return;}if(path==='/index.html'){path='/';shouldRedirect=true;}else if(/\/index\.html$/.test(path)){path=path.replace(/\/index\.html$/,'/');shouldRedirect=true;}if(host===canonicalHost&&window.location.protocol!=='https:')shouldRedirect=true;var target='https://'+targetHost+path+search+hash;if(shouldRedirect&&target!==window.location.href)window.location.replace(target);})();</script>
+    <meta name="robots" content="index,follow,max-image-preview:large"><title>如何为个人音频文件搭建 WebDAV 服务器</title>
+    <meta name="description" content="了解如何为个人文件搭建 WebDAV 服务器，包括 NAS 设置、HTTPS、账号、文件夹与 Android 播放的基本步骤。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/how-to-create-a-webdav-server.html"><link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="如何为个人音频文件搭建 WebDAV 服务器"><meta property="og:description" content="面向个人文件存储与 Android 播放的 WebDAV 通用安全设置清单。"><meta property="og:url" content="https://music.lizmediaapp.com/zh/how-to-create-a-webdav-server.html"><meta property="og:type" content="article"><meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary"><meta name="twitter:title" content="如何搭建 WebDAV 服务器"><meta name="twitter:description" content="设置 WebDAV 文件夹、HTTPS、账号和 Android 播放的通用步骤。"><meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"如何为个人音频文件搭建 WebDAV 服务器","step":[{"@type":"HowToStep","name":"准备两份无敏感内容的样本","text":"分别创建 Practice 和 Notes 两个文件夹。在 Practice 放一段自己录制的短音频副本，在 Notes 放一份空白测试文档。原曲库保持不变。"},{"@type":"HowToStep","name":"设置听歌账号","text":"为专用账号授予列出 Practice 内容和读取其文件的权限。将 Notes 保持为私有，不授予管理权限。检查从上级文件夹继承的权限。"},{"@type":"HowToStep","name":"在指定网络启用 WebDAV","text":"在 NAS 设置中启用通过 HTTPS 连接的 WebDAV 服务。妥善保存服务地址和端口。测试家庭网络听歌无需将 NAS 对外公开。"},{"@type":"HowToStep","name":"检查可访问与不可访问的范围","text":"在同一网络中，用可信的 WebDAV 客户端登录听歌账号。应能打开录音，不能读取空白文档。若两者都能打开，请先修正权限，再添加个人文件。"}],"inLanguage":"zh-CN"}</script>
+    <link rel="stylesheet" href="../assets/static-tailwind.css"><style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/how-to-create-a-webdav-server.html" data-local-href="../how-to-create-a-webdav-server.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/how-to-create-a-webdav-server.html" data-local-href="./how-to-create-a-webdav-server.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/how-to-create-a-webdav-server.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans"><main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./how-to-create-a-webdav-server.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../how-to-create-a-webdav-server.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <a href="./what-is-webdav.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回 WebDAV 基础知识</a>
+    <div class="mt-8 max-w-3xl"><p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">WebDAV 设置</p><h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">如何为个人音频文件搭建 WebDAV 服务器</h1><p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">WebDAV 服务器可以是 NAS、家庭服务器或托管存储服务。不同服务商的界面各异，基本流程通常一致。先创建文件夹，再启用 WebDAV、配置安全访问，最后在 Android 上测试。</p></div>
+    <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm"><h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">重要版权提示</h2><p class="mt-4 text-[1.02rem] leading-8 text-slate-700">仅存储和播放自己拥有、创作、录制或获准使用的文件。LizMusic 不提供音乐、卡拉 OK 曲目、伴奏、共享曲库、下载链接或绕过版权限制的工具。</p></section>
+
+<section class="music-guide">
+    <h2>在自己管理的 NAS 上准备一个私有文件夹</h2>
+    <p>本例假设你管理着家庭网络上的 NAS。按对应型号和固件版本的说明操作。如果存储由他人管理，请向管理员索取获准使用的地址和账号。</p>
+    <ol>
+        <li><strong>准备两份无敏感内容的样本</strong><p>分别创建 Practice 和 Notes 两个文件夹。在 Practice 放一段自己录制的短音频副本，在 Notes 放一份空白测试文档。原曲库保持不变。</p></li>
+        <li><strong>设置听歌账号</strong><p>为专用账号授予列出 Practice 内容和读取其文件的权限。将 Notes 保持为私有，不授予管理权限。检查从上级文件夹继承的权限。</p></li>
+        <li><strong>在指定网络启用 WebDAV</strong><p>在 NAS 设置中启用通过 HTTPS 连接的 WebDAV 服务。妥善保存服务地址和端口。测试家庭网络听歌无需将 NAS 对外公开。</p></li>
+        <li><strong>检查可访问与不可访问的范围</strong><p>在同一网络中，用可信的 WebDAV 客户端登录听歌账号。应能打开录音，不能读取空白文档。若两者都能打开，请先修正权限，再添加个人文件。</p></li>
+    </ol>
+    <nav><a href="./how-to-secure-webdav-with-https.html">检查 HTTPS 地址</a></nav>
+</section>
+
+    <section class="mt-12 grid gap-4 md:grid-cols-2"><a href="./is-webdav-secure.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">WebDAV 安全吗？</a><a href="./how-to-use-webdav-on-android.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">如何在 Android 上使用 WebDAV</a></section>
+</main>    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+</body></html>

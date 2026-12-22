@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+    <title>OneDrive 帮助 - LizMusic</title>
+    <meta name="description" content="了解如何使用自己的 Microsoft 账号登录、授权访问 OneDrive，以及在授权过期后恢复 LizMusic 播放。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/help-onedrive.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="OneDrive 帮助 - LizMusic">
+    <meta property="og:description" content="在 LizMusic 中播放 OneDrive 音乐的授权和故障排查指南。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/help-onedrive.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="OneDrive 帮助 - LizMusic">
+    <meta name="twitter:description" content="将自己的 OneDrive 曲库连接到 LizMusic，解决常见登录问题。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/help-onedrive.html" data-local-href="../help-onedrive.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/help-onedrive.html" data-local-href="./help-onedrive.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/help-onedrive.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./help-onedrive.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../help-onedrive.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <a href="./help.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回帮助中心</a>
+        <div class="mt-8 max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">OneDrive 帮助</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">将 LizMusic 连接到自己的 OneDrive 曲库</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                使用自己的 Microsoft 账号授权访问后，LizMusic 即可播放你个人 OneDrive 存储空间中的音乐。应用不会为用户创建或提供 OneDrive 账号。
+            </p>
+        </div>
+
+        <section class="music-guide">
+            <h2>文件夹同名，里面的文件却不一样</h2>
+            <p>两个 Microsoft 账号里可能各有一个叫 Music 的文件夹。如果看到了文件夹却找不到预期的歌曲，请与手机上的 OneDrive 核对文件夹内容及登录账号。如果组织拒绝访问，请向管理员了解允许的访问方式。</p>
+            <p>这些排查步骤适用于已联网的 Android 版 LizMusic。Windows 版播放本地文件。</p>
+            <nav aria-label="OneDrive 指南"><a href="./onedrive-music-player-android.html">OneDrive 适合我吗？</a><a href="./how-to-play-music-from-onedrive-on-android.html">播放第一段录音</a></nav>
+        </section>
+<section class="music-guide">
+    <h2>两个名为 Music 的文件夹</h2>
+    <p>假设个人账号中有 Music/Choir/warmup.mp3，而工作账号中有 Music/Meetings。两个账号里都有 Music 文件夹。开始授权前，先在手机上的 OneDrive 中查找 Choir，记下它属于哪个账号。</p>
+    <p>重新连接后，沿目录逐级找到 warmup.mp3。听几秒开头，与 OneDrive 中的文件对照。如果账号要求组织审批，请停下来。换一个文件夹名称无法解决这项限制。</p>
+</section>
+
+
+        <section class="mt-10 grid gap-5 md:grid-cols-2">
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">准备工作</h2>
+                <ul class="mt-4 space-y-3 text-[0.98rem] leading-8 text-slate-600">
+                    <li>一个可访问 OneDrive 的 Microsoft 账号。</li>
+                    <li>音乐文件已保存在自己的 OneDrive 文件夹中。</li>
+                    <li>设备上需有浏览器，以便在 Microsoft 登录页面完成授权。</li>
+                </ul>
+            </article>
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">常用设置步骤</h2>
+                <ol class="mt-4 list-decimal space-y-3 pl-5 text-[0.98rem] leading-8 text-slate-600">
+                    <li>打开 LizMusic，依次进入“设置”→“存储”→“添加存储”。</li>
+                    <li>选择 OneDrive。</li>
+                    <li>登录自己的 Microsoft 账号。</li>
+                    <li>同意所请求的访问权限。</li>
+                    <li>选择要让 LizMusic 播放音乐的文件夹路径。</li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2rem] font-extrabold tracking-[-0.04em] text-slate-900">之前能播放，后来无法播放</h2>
+            <div class="mt-6 grid gap-5 md:grid-cols-2">
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">授权已过期</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">如果 Microsoft 访问权限被撤销或登录会话已失效，请在 LizMusic 中重新连接 OneDrive 存储。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">文件已移动或删除</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">如果 OneDrive 中的原始文件路径发生变化，播放链接可能失效，直到曲库刷新或文件恢复。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">登录了错误的账号</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">在浏览器中授权时，请确认所用的 Microsoft 账号中确实有你想播放的音乐文件。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">看不到任何文件</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">确认选定文件夹中有受支持的音频文件，并已授权访问正确的位置。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+            <h2 class="text-3xl font-extrabold">需要账号方面的帮助？</h2>
+            <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+                创建 Microsoft 账号、找回密码、处理账单或解决 OneDrive 服务问题，请前往 Microsoft 官方支持和账号恢复页面。LizMusic 仅负责客户端的播放连接。
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4">
+                <a href="./onedrive-music-player-android.html" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">查看产品概览</a>
+                <a href="./help-feedback.html" class="inline-flex rounded-xl border border-slate-500 px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:border-slate-300">联系支持团队</a>
+            </div>
+        </section>
+    </main>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+</body></html>

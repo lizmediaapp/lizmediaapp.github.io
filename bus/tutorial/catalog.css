@@ -1,0 +1,133 @@
+.catalog { --accent: #a44731; --muted: #756052; --line: #ecdfd3; }
+html:lang(en) .catalog { font-family: "Segoe UI", system-ui, sans-serif; }
+.catalog [hidden] { display: none; }
+.catalog svg { fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 39%;
+  gap: 32px;
+  align-items: center;
+  margin: 10px 0 22px;
+}
+.cover > img { width: 100%; height: auto; display: block; }
+.cover h1 { margin: 6px 0 22px; letter-spacing: -.045em; font-size: clamp(38px, 4vw, 52px); line-height: 1.12; }
+.cover p { margin: 0; }
+.platform { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: .05em; }
+.catalog search { position: relative; display: flex; align-items: center; max-width: 520px; }
+.catalog search svg { position: absolute; left: 18px; color: var(--accent); }
+.catalog input {
+  min-width: 0;
+  width: 100%;
+  padding: 0 48px;
+  height: 54px;
+  border: 1px solid #dfc7b5;
+  border-radius: 16px;
+  background: #fff;
+  color: #553729;
+  font: inherit;
+  box-shadow: 0 5px 16px #7f482509;
+}
+.catalog input::placeholder { color: #846e60; }
+.catalog input::-webkit-search-cancel-button { display: none; }
+.catalog input:focus-visible, .catalog button:focus-visible { outline: 3px solid #bd624b; outline-offset: 2px; }
+.catalog button {
+  position: absolute; right: 4px; background: none; border: none; color: var(--accent);
+  font-size: 24px; width: 44px; height: 44px; cursor: pointer; border-radius: 12px;
+}
+.cover .start { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.start a, .more-help a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; color: var(--accent); }
+.start a + a::after, .more-help a::after { content: "→"; margin-left: 6px; }
+.topics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px;
+  background: #f5e8dc;
+  border-radius: 18px;
+}
+.topics a {
+  flex: auto; padding: 10px 6px; text-align: center; font-size: 14px; font-weight: 700;
+  color: #714b39; line-height: 1.45; text-decoration: none; border-radius: 13px;
+}
+.topics a:hover, .topics a:focus-visible { color: var(--accent); background: #fffdfa; }
+.matches:not(:empty) { margin: 28px 0; color: var(--muted); }
+.topic { margin-top: 36px; scroll-margin-top: 18px; }
+.topic h2, .more-help h2 {
+  display: flex; align-items: center; gap: 12px; font-size: 22px;
+  letter-spacing: -.025em; line-height: 1.4; margin: 0 0 15px;
+}
+.topic h2 svg { color: var(--accent); }
+#desktop svg, #journey svg { color: #407461; }
+#planning svg, #reference svg { color: #97580b; }
+.topic ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.topic a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #583929;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: #fffefa;
+  padding: 20px 22px 16px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.topic a:is(:hover, :focus-visible) { color: var(--accent); border-color: #d8947e; box-shadow: 0 8px 22px #8e482410; }
+.topic strong { font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.topic span { margin: 6px 0 14px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.topic small { margin-top: auto; color: var(--accent); font-size: 13px; font-weight: 650; }
+.topic a::after {
+  content: "→"; position: absolute; right: 22px; bottom: 15px;
+  color: var(--accent); font: 600 19px/1.35 system-ui;
+}
+#reference a { padding-bottom: 28px; }
+.more-help {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px;
+  margin: 44px 0; padding: 20px 28px; font-size: 14px; background: #f5e8dc; border-radius: 20px;
+}
+.more-help h2 { margin: 0 auto 0 0; font-size: 18px; }
+@media (max-width: 940px) {
+  .cover { gap: 18px; margin-block: 30px; }
+  .cover h1 { font-size: 34px; }
+  .topic ul { gap: 10px; }
+  .topic a { padding: 16px; }
+  .topic a::after { right: 16px; }
+  .topic strong { font-size: 16px; }
+  .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .topics a { display: grid; place-items: center; height: 100%; min-height: 42px; }
+}
+@media (max-width: 760px) {
+  .cover { position: relative; display: block; margin: 23px 0 14px; }
+  .cover h1 { font-size: clamp(29px, 6vw, 36px); margin: 5px 0 18px; }
+  .cover > img { position: absolute; width: min(34%, 140px); top: -14px; right: 0; z-index: -1; }
+  html:lang(en) .cover h1 { max-width: 65%; }
+  .cover .start { gap: 0 12px; font-size: 13px; }
+  .catalog search { max-width: none; }
+  .catalog input { height: 48px; padding-inline: 39px; border-radius: 14px; }
+  .catalog input::placeholder { font-size: 13px; }
+  .catalog search svg { left: 13px; width: 18px; }
+  .topic { margin-top: 28px; }
+  .topic h2 { font-size: 19px; margin-bottom: 12px; gap: 8px; }
+  .topic ul { display: block; padding: 0 16px; border-radius: 18px; border: 1px solid var(--line); background: #fffefa; }
+  .topic a, #reference a { padding: 15px 18px 15px 0; border: 0; border-radius: 0; background: none; }
+  .topic li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--line); }
+  .topic a::after { right: 1px; top: 50%; transform: translateY(-50%) rotate(45deg); content: ""; width: 7px; height: 7px; border: solid; border-width: 2px 2px 0 0; }
+  .topic span { margin: 3px 0 0; font-size: 13px; }
+  .topic small { display: none; }
+  .more-help { margin-block: 28px; padding: 20px; gap: 4px 14px; }
+  .more-help h2 { flex-basis: 100%; }
+}
+@media (max-width: 520px) {
+  .topics a { font-size: 13px; padding-inline: 2px; }
+  html:lang(en) .topics { grid-template-columns: 1fr 1fr; }
+  .cover .start { gap: 0 8px; }
+  html:lang(en) .start span { flex-basis: 100%; }
+  .platform { font-size: 12px; }
+}
+@media (max-width: 359px) {
+  .topics a { font-size: 12px; }
+  .catalog input::placeholder { font-size: 12px; }
+  .start a + a::after { display: none; }
+}

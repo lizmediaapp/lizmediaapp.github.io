@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+      var shouldRedirect = false;
+      if (host === 'lizmediaapp.github.io' || host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') {
+        if (path === '/music' || path.indexOf('/music/') === 0) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        }
+      } else if (host === 'www.music.lizmediaapp.com') {
+        shouldRedirect = true;
+      } else if (host === canonicalHost) {
+        if (path === '/music' || path.indexOf('/music/') === 0) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        }
+        if (window.location.protocol !== 'https:') shouldRedirect = true;
+      }
+      var target = 'https://' + canonicalHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) window.location.replace(target);
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Windows 版隐私政策 - LizMusic</title>
+  <meta name="description" content="了解 LizMusic Windows 版如何处理音乐库、设置、本地日志和可选外部服务相关信息。">
+  <link rel="canonical" href="https://music.lizmediaapp.com/zh/privacy-windows.html">
+  <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+  <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <meta property="og:title" content="Windows 版隐私政策 - LizMusic">
+  <meta property="og:description" content="了解 LizMusic Windows 版如何处理音乐库、设置、本地日志和可选外部服务相关信息。">
+  <meta property="og:url" content="https://music.lizmediaapp.com/zh/privacy-windows.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Windows 版隐私政策 - LizMusic">
+  <meta name="twitter:description" content="了解 LizMusic Windows 版如何处理音乐库、设置、本地日志和可选外部服务相关信息。">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Windows 版隐私政策 - LizMusic","url":"https://music.lizmediaapp.com/zh/privacy-windows.html","description":"了解 LizMusic Windows 版如何处理音乐库、设置、本地日志和可选外部服务相关信息。","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/zh/","inLanguage":"zh-CN"},"inLanguage":"zh-CN"}</script>
+  <script src="../assets/back-to-top.js" defer=""></script>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/privacy-windows.html" data-local-href="../privacy-windows.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/privacy-windows.html" data-local-href="./privacy-windows.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/privacy-windows.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <main class="max-w-4xl mx-auto px-6 py-12"><!--language:start--><div class="language-row"><a href="../privacy-windows.html?viewLang=en" hreflang="en">中文译文 · 查看英文原文</a><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./privacy-windows.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../privacy-windows.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <h1 class="text-4xl md:text-5xl font-black text-brand-chestnut mb-8">LizMusic Windows 版隐私政策</h1>
+    <p class="text-sm text-text-muted mb-8">最近更新于 2026 年 11 月 22 日</p>
+    <div class="space-y-8 text-text-muted">
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">1. 适用范围和联系方式</h2>
+        <p class="leading-relaxed mb-3">本政策说明在你使用 LizMusic Windows 版时，LizMusic 开发者如何处理信息。本政策仅适用于 Windows 应用，其他 LizMusic 产品各有相应政策。</p>
+        <p class="leading-relaxed">如有隐私问题或请求，请联系 <a class="text-brand-chestnut" href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a>。</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">2. 应用使用的信息</h2>
+        <p class="leading-relaxed mb-3">你可以选择供应用使用的音乐文件夹。为建立和管理音乐库，LizMusic 会读取相关音乐文件和元数据，包括文件名和路径、曲目和艺术家详情、专辑封面及可用的本地歌词。</p>
+        <p class="leading-relaxed mb-3">应用在本地数据库中保存音乐库和来源记录、播放列表、收藏、播放状态、播放历史及你的设置。应用也可能将封面缓存在本地。这些信息用于整理音乐库、记住你的选择并支持播放。</p>
+        <p class="leading-relaxed">错误日志保存在本地，用于协助诊断问题，可能包含文件路径和异常详情。应用不会自动将这些日志发送给开发者。如果你选择分享日志或联系支持团队，请先检查准备提供的信息。</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">3. 存储和迁移</h2>
+        <p class="leading-relaxed mb-3">应用数据保存在你的 Windows 设备上。根据安装方式，数据会保存在应用本地数据区或 Windows 程序包数据区。原始音乐文件仍保留在你选择的位置。</p>
+        <p class="leading-relaxed mb-3">首次启动 Microsoft Store 版时，如果存在符合条件的旧版 EXE 音乐库且尚无程序包数据，LizMusic 可将旧音乐库的快照和已有的封面缓存复制到程序包数据区。此操作不会替换程序包中已有的音乐库。原音乐库和音乐文件都会保留。</p>
+        <p class="leading-relaxed">完成一次性导入后，EXE 版与 Microsoft Store 版各自保存数据，后续变更不会自动同步。</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">4. 连接和第三方服务</h2>
+        <p class="leading-relaxed mb-3">你选择的文件夹可以位于设备上，也可以位于 Windows 提供的位置（如网络共享目录）。访问网络位置取决于你的 Windows 设置及该位置的提供方。</p>
+        <p class="leading-relaxed mb-3">选择更新或支持链接后，Windows 可能打开 Microsoft Store、浏览器或其他外部服务。这些提供方根据各自政策处理信息。本政策所述的 Windows 版目前未在应用内集成 WebDAV、云音乐服务连接或在线歌词获取功能。</p>
+        <p class="leading-relaxed">本政策页面托管在网站上。你访问本页时，浏览器以及网站托管或安全服务提供方可能处理 IP 地址等技术请求信息。网站访问与应用的本地音乐库处理相互独立。</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">5. 保留期限和你的选择</h2>
+        <p class="leading-relaxed mb-3">本地音乐库记录、设置、封面缓存和日志会保留在你的设备上，直至你自行移除，或在管理应用或 Windows 存储时被移除。从应用中移除来源本身不会删除该来源下的音乐文件。卸载 Microsoft Store 版可能移除其程序包数据，单独存放的旧版 EXE 音乐库可能仍会保留。卸载或删除文件前，请备份你希望保留的数据。</p>
+        <p class="leading-relaxed">你可以选择添加哪些文件夹以及是否向我们提供诊断信息。如需咨询访问、更正、删除或其他可能适用于你个人信息的权利，请发送邮件。仅保存在设备上的信息由你掌控，没有你的参与，我们无法直接访问或删除这些信息。</p>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-brand-chestnut mb-4">6. 安全和变更</h2>
+        <p class="leading-relaxed mb-3">请保护你的设备和 Windows 账号，以保障其中信息的安全。任何存储或传输方式都无法保证绝对安全。</p>
+        <p class="leading-relaxed">Windows 应用或其数据处理方式发生变化时，我们可能更新本政策。现行版本会连同更新日期发布在本页。</p>
+      </section>
+    </div>
+  </main>
+  <footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6">
+    <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row">
+      <p>© 2026 Liz Media。保留所有权利。</p>
+      <nav class="flex flex-wrap gap-6" aria-label="LizMusic 政策">
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./terms-windows.html" class="hover:text-brand-chestnut">Windows 版服务条款</a>
+        <a href="./privacy-windows.html" class="hover:text-brand-chestnut" aria-current="page">Windows 版隐私政策</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body></html>
