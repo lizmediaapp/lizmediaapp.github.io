@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "liztools",
+      "type": "skill-md",
+      "description": "Use LizTools on Windows for paired PC reachability, LAN traffic comparisons, assigned inbox items, delivery drafts and receipts. For Codex, Claude Code and other local agents with MCP or shell access. 用户要用 LizTools 查看哪些电脑在线、对比多台电脑流量、检查收件箱、准备文件分发或核对回执时使用。",
+      "url": "https://tools.lizmediaapp.com/.well-known/agent-skills/liztools/SKILL.md",
+      "digest": "sha256:8ef702747fe520b1e428535312db60a37b204cb4fbe081b2fefcba58144323ef"
+    }
+  ]
+}

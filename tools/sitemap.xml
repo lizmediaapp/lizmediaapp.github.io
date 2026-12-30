@@ -1,63 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://tools.lizmediaapp.com/?lang=zh-CN</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/platforms.html?lang=zh-CN</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/platforms.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/platforms.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/platforms.html" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/en/platforms.html</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/platforms.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/platforms.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/platforms.html" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/privacy.html?lang=zh-CN</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/privacy.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/privacy.html" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/en/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/privacy.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/privacy.html" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/support.html?lang=zh-CN</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/support.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/support.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/support.html" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/en/support.html</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/support.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/support.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/support.html" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/terms.html?lang=zh-CN</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/terms.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/terms.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/terms.html" />
-  </url>
-  <url>
-    <loc>https://tools.lizmediaapp.com/en/terms.html</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/terms.html?lang=zh-CN" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/terms.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/terms.html" />
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://tools.lizmediaapp.com/</loc></url>
+<url><loc>https://tools.lizmediaapp.com/guides.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/start.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/pairing.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/files.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/clipboard.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/cast.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/file-shelf.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/survey.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/diagnose.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/records.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/monitor.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/adb.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/computers.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/rules.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/backup.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/display.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/gaming-ping-test.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/wifi-speed-test.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/packet-loss-test.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/android-internet-speed-test-app.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/ping-vs-jitter-vs-packet-loss.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/what-is-ping.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/what-is-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/what-is-packet-loss.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/how-to-fix-slow-wifi.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/what-is-good-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/what-is-good-jitter-for-gaming.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/what-is-good-jitter-for-video-calls.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/how-to-fix-high-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/jitter-vs-ping.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/jitter-vs-latency.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/why-is-my-jitter-high.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/why-is-my-ping-so-high.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/how-to-reduce-ping-for-gaming.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/packet-loss-vs-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/what-is-good-packet-loss.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/how-to-test-wifi-in-every-room.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/internet-speed-test-results.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/fast-internet-but-laggy.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/network-quality-score.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/platforms.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/support.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/help.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/about.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/changelog.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/collaboration.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/privacy-android.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/privacy-windows.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/terms-android.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/terms-windows.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/privacy.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/terms.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/guides.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/start.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/pairing.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/files.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/clipboard.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/cast.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/file-shelf.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/survey.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/diagnose.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/records.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/monitor.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/adb.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/computers.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/rules.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/backup.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/display.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/gaming-ping-test.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/wifi-speed-test.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/packet-loss-test.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/android-internet-speed-test-app.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/ping-vs-jitter-vs-packet-loss.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/what-is-ping.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/what-is-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/what-is-packet-loss.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/how-to-fix-slow-wifi.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/what-is-good-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/what-is-good-jitter-for-gaming.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/what-is-good-jitter-for-video-calls.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/how-to-fix-high-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/jitter-vs-ping.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/jitter-vs-latency.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/why-is-my-jitter-high.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/why-is-my-ping-so-high.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/how-to-reduce-ping-for-gaming.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/packet-loss-vs-jitter.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/what-is-good-packet-loss.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/how-to-test-wifi-in-every-room.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/internet-speed-test-results.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/fast-internet-but-laggy.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/network-quality-score.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/platforms.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/support.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/help.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/about.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/changelog.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/collaboration.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/privacy-android.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/privacy-windows.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/terms-android.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/terms-windows.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/privacy.html</loc></url>
+<url><loc>https://tools.lizmediaapp.com/en/terms.html</loc></url>
 </urlset>

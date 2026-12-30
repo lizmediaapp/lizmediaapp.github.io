@@ -1,0 +1,23 @@
+# LizTools
+
+> LizTools combines network testing and cross-device utilities for Android and Windows. Its Windows desktop edition supports local AI access to paired PCs via MCP or CLI. LizSpeedTest is the earlier Android product name.
+
+## Windows AI tools · 多机协作
+
+- [LizTools for AI agents](https://tools.lizmediaapp.com/ai.md): Start here for Codex, Claude Code and other local agents. Locate the installed tools, check authorized PCs, compare traffic, review assigned inbox items and prepare deliveries.
+- [AI 使用指南](https://tools.lizmediaapp.com/collaboration.html): 查询哪些电脑在线、对比流量、查收件箱、核对文件回执。
+- [AI guide](https://tools.lizmediaapp.com/en/collaboration.html): Tasks, permissions and troubleshooting.
+- [Skill index](https://tools.lizmediaapp.com/.well-known/agent-skills/index.json): Agent Skills Discovery metadata and digest.
+- [LizTools skill](https://tools.lizmediaapp.com/.well-known/agent-skills/liztools/SKILL.md): Local workflows and consent boundaries.
+- [Input schemas](https://tools.lizmediaapp.com/assets/collaboration/schema.json): Reference only. Check the installed version and live permissions.
+
+## Product documentation
+
+- [中文首页](https://tools.lizmediaapp.com/): 产品功能与获取渠道。
+- [English home](https://tools.lizmediaapp.com/en/): Product overview and downloads.
+- [Guides](https://tools.lizmediaapp.com/en/guides.html): Network tests, file transfer, screen sharing and Windows tools.
+- [电脑配对](https://tools.lizmediaapp.com/computers.html): 电脑互信和多机协作。
+- [Support](https://tools.lizmediaapp.com/en/support.html): Help, recovery and contact.
+- Android (Google Play, formerly LizSpeedTest) · [Privacy policy](https://tools.lizmediaapp.com/en/privacy-android.html) · [Terms of service](https://tools.lizmediaapp.com/en/terms-android.html) · [隐私政策](https://tools.lizmediaapp.com/privacy-android.html) · [服务协议](https://tools.lizmediaapp.com/terms-android.html)
+- Windows (Microsoft Store and EXE) · [Privacy policy](https://tools.lizmediaapp.com/en/privacy-windows.html) · [Terms of service](https://tools.lizmediaapp.com/en/terms-windows.html) · [隐私政策](https://tools.lizmediaapp.com/privacy-windows.html) · [服务协议](https://tools.lizmediaapp.com/terms-windows.html)
+- Website · [Privacy policy](https://tools.lizmediaapp.com/en/privacy.html) · [Terms of service](https://tools.lizmediaapp.com/en/terms.html) · [网站隐私政策](https://tools.lizmediaapp.com/privacy.html) · [网站服务协议](https://tools.lizmediaapp.com/terms.html)
