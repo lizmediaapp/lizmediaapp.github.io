@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+    <title>支持歌词的 Android 音乐播放器 - LizMusic</title>
+    <meta name="description" content="用 LizMusic 在 Android 上播放本地或云端音乐，搭配本地歌词文件、播放列表、收藏和专辑浏览功能。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/android-music-player-with-lyrics.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="支持歌词的 Android 音乐播放器 - LizMusic">
+    <meta property="og:description" content="在 Android 上用 LizMusic 管理自己的曲库，查看本地歌词文件、创建播放列表并收藏歌曲。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/android-music-player-with-lyrics.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="支持歌词的 Android 音乐播放器 - LizMusic">
+    <meta name="twitter:description" content="一款 Android 音乐播放器，支持本地歌词文件、播放列表、收藏和按专辑浏览曲库。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/android-music-player-with-lyrics.html" data-local-href="../android-music-player-with-lyrics.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/android-music-player-with-lyrics.html" data-local-href="./android-music-player-with-lyrics.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/android-music-player-with-lyrics.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <header class="fixed left-0 right-0 top-5 z-40 px-4 sm:px-6">
+    <div class="mx-auto flex h-[86px] max-w-[1400px] items-center justify-between rounded-[2rem] border border-[#efe3d7] bg-white/94 px-6 shadow-[0_22px_60px_-38px_rgba(106,74,47,0.35)] backdrop-blur-xl sm:px-8 lg:px-10">
+        <a href="./" class="flex items-center gap-3 transition-opacity hover:opacity-90">
+            <img src="../image/lizmusic-logo.png" alt="LizMusic" class="h-12 w-12 rounded-2xl object-contain">
+            <span class="text-[2rem] font-extrabold tracking-[-0.03em] text-[#141414]">LizMusic</span>
+        </a>
+        <nav class="hidden items-center gap-10 lg:flex">
+            <a href="./" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">首页</a>
+            <a href="./features.html" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">功能</a>
+            <a href="./help.html" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">帮助</a>
+            <a href="./privacy-plain.html" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">Android 应用隐私政策</a>
+            <a href="./terms-plain.html" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">Android 应用服务条款</a>
+        </nav>
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.music" class="inline-flex min-w-[148px] items-center justify-center rounded-[1.1rem] bg-[#f47c20] px-6 py-4 text-base font-bold text-white shadow-[0_16px_32px_-22px_rgba(244,124,32,0.8)] transition-transform hover:-translate-y-0.5">
+            获取应用
+        </a>
+    </div>
+</header>
+
+    <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./android-music-player-with-lyrics.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../android-music-player-with-lyrics.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <div class="max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">本地歌词与曲库管理工具</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">用 LizMusic 在 Android 上浏览自己的曲库，搭配本地歌词文件和播放列表听歌</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                LizMusic 连接你的存储空间，还能让你像使用音乐曲库一样浏览个人收藏。你可以加载自己的本地歌词文件、创建播放列表、收藏歌曲，或按专辑和艺术家浏览。
+            </p>
+        </div>
+
+        <section class="mt-10 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">这些功能如何帮助你管理曲库</h2>
+            <div class="mt-6 grid gap-5 md:grid-cols-3">
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">支持本地歌词</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">为已有的音乐配上本地歌词文件，听歌时就能跟着歌词欣赏作品，让个人曲库更有吸引力。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">播放列表与收藏</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">随着曲库扩大，整理音乐和播放音乐一样重要。LizMusic 兼顾这两项需求。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">适用于多种存储方式</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">音乐无论来自本地文件、WebDAV 服务器还是 OneDrive 曲库，都能用到这些听歌工具。</p>
+                </article>
+            </div>
+        </section>
+<section class="music-guide">
+    <h2>用自己写的一行文字检查歌词是否匹配</h2>
+    <p>试用一段自己录制的短音频。例如，录下“窗边放着一个蓝色杯子”，用同一句话作为测试文本。把音频和文字放在同一个目录中，暂时不要放入其他版本。</p>
+    <p>使用当前应用版本支持的歌词格式和选择方式。如果显示了其他文字，检查是否有同名的另一段录音。若出现乱码，先用文本编辑器检查文件，无需修改音频。请保留原文本副本。</p>
+    <nav><a href="./help-local.html">检查本地文件访问权限</a></nav>
+</section>
+
+
+        <section class="mt-12">
+            <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">相关 LizMusic 页面</h2>
+            <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+                了解本地歌词和曲库整理功能如何与云端播放或优先离线播放搭配使用。
+            </p>
+            <div class="mt-6 grid gap-4 md:grid-cols-2">
+                <a href="./offline-music-player-android.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                    <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Android 离线音乐播放器</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解如何在本地曲库和离线听歌时使用本地歌词文件、播放列表与收藏。</p>
+                </a>
+                <a href="./onedrive-music-player-android.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                    <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">适用于 Android 的 OneDrive 音乐播放器</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解如何使用同一套听歌与整理工具管理云端曲库。</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+            <h2 class="text-3xl font-extrabold">在 Android 应用中试用本地歌词与曲库工具</h2>
+            <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+                LizMusic 在一款 Android 音乐播放器中提供本地播放、WebDAV 服务器连接、OneDrive 支持、离线缓存、播放列表、收藏、本地歌词文件与蓝牙听歌功能。
+            </p>
+            <div class="mt-6">
+          <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.music" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">
+                    在 Google Play 下载
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6">
+        <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row">
+            <p>© 2026 Liz Media。保留所有权利。</p>
+            <nav class="flex gap-6">
+                <a href="./help.html" class="hover:text-primary">帮助中心</a>
+                <a href="./features.html" class="hover:text-primary">功能</a>
+            </nav>
+        </div>
+    </footer>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+
+
+</body></html>

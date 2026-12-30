@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      var targetHost = host;
+      var shouldRedirect = false;
+
+      if (host === 'lizmediaapp.github.io') {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === 'www.music.lizmediaapp.com') {
+        targetHost = canonicalHost;
+        shouldRedirect = true;
+      } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host !== canonicalHost) {
+        return;
+      }
+
+      if (path === '/index.html') {
+        path = '/';
+        shouldRedirect = true;
+      } else if (/\/index\.html$/.test(path)) {
+        path = path.replace(/\/index\.html$/, '/');
+        shouldRedirect = true;
+      }
+
+      if (host === canonicalHost && window.location.protocol !== 'https:') {
+        shouldRedirect = true;
+      }
+
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>LizMusic Privacy Policy · Android</title>
+  <meta name="description" content="How LizMusic for Android accesses audio and video, works with connected services and gives you control over permissions and data requests.">
+  <link rel="canonical" href="https://music.lizmediaapp.com/privacy-plain.html">
+  <link rel="icon" type="image/x-icon" href="./image/lizmusic.ico">
+  <link rel="stylesheet" href="./assets/static-tailwind.css">
+  <link rel="stylesheet" href="./music-guide.css">
+  <link rel="stylesheet" href="./android-policy.css">
+  <meta property="og:title" content="LizMusic Privacy Policy · Android">
+  <meta property="og:description" content="How LizMusic for Android accesses audio and video, works with connected services and gives you control over permissions and data requests.">
+  <meta property="og:url" content="https://music.lizmediaapp.com/privacy-plain.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LizMusic Privacy Policy · Android">
+  <meta name="twitter:description" content="How LizMusic for Android accesses audio and video, works with connected services and gives you control over permissions and data requests.">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LizMusic Privacy Policy · Android","url":"https://music.lizmediaapp.com/privacy-plain.html","description":"How LizMusic for Android accesses audio and video, works with connected services and gives you control over permissions and data requests.","dateModified":"2026-12-30","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/"}}</script>
+<script src="./assets/back-to-top.js" defer></script>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/privacy-plain.html" data-local-href="./privacy-plain.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/privacy-plain.html" data-local-href="./zh/privacy-plain.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/privacy-plain.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body id="top" class="min-h-screen">
+<main class="max-w-4xl mx-auto px-6 py-8"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/privacy-plain.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./privacy-plain.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+<div class="policy-brand">
+<a href="./">LizMusic</a>
+<span>Android</span>
+</div>
+<!--email_off-->
+<article class="android-policy" id="en">
+<h1>LizMusic Privacy Policy</h1>
+<p class="date">Last updated <time dateTime="2026-12-30">30 December 2026</time>
+</p>
+<nav class="toc" aria-label="Contents">
+<strong>On this page</strong>
+<ol>
+<li>
+<a href="#scope">Who handles your information</a>
+</li>
+<li>
+<a href="#library">Music, video and file permissions</a>
+</li>
+<li>
+<a href="#local">What stays on your device</a>
+</li>
+<li>
+<a href="#network">Network playback, downloads and notifications</a>
+</li>
+<li>
+<a href="#devices">Casting, car controls and sharing</a>
+</li>
+<li>
+<a href="#sources">Connected storage and music servers</a>
+</li>
+<li>
+<a href="#lyrics">Local and online lyrics</a>
+</li>
+<li>
+<a href="#ads">Advertising and privacy choices</a>
+</li>
+<li>
+<a href="#diagnostics">Analytics, diagnostics and configuration</a>
+</li>
+<li>
+<a href="#purchases">Purchases and support requests</a>
+</li>
+<li>
+<a href="#retention">Security, retention and deletion</a>
+</li>
+<li>
+<a href="#rights">Your rights and how to make a request</a>
+</li>
+<li>
+<a href="#contact">Children, changes and contact</a>
+</li>
+</ol>
+</nav>
+<section id="scope">
+<h2>1. Who handles your information</h2>
+<p>
+<strong>lizmedia</strong> is the developer responsible for LizMusic for Android (<code>io.vicp.pomok.liz.music</code>). As the controller, we decide how and why we process data for the app. For privacy questions or requests, email <a href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a>. You can play your own local files without registering a LizMusic account.</p>
+<p>Some versions, including 1.0.26, focus on music. The video sections apply to versions that include a video library, such as 2.0.2. Availability depends on your version, device, region and choices. The website and Windows app have separate notices.</p>
+</section>
+<section id="library">
+<h2>2. Music, video and file permissions</h2>
+<p>
+<strong>Music.</strong> When you import or refresh music, LizMusic reads accessible audio files and information such as file names, artists, albums, durations and artwork to build your library and play songs. It can read related files such as lyrics.</p>
+<p>
+<strong>Videos.</strong> When you enter the video library, the app uses the access you allow to find and refresh videos across folders. It uses names, file references, folder names, durations and thumbnails to group, search, sort and play videos, including playing a folder in order. Scanning does not send your media library to lizmedia.</p>
+<p>
+<strong>Choose the scope.</strong> Android 13 and later separate audio access (<code>READ_MEDIA_AUDIO</code>) from video access (<code>READ_MEDIA_VIDEO</code>). On supported phones and tablets running Android 14 or later, you can allow selected videos only (<code>READ_MEDIA_VISUAL_USER_SELECTED</code>) and change your selection. The video library does not request access to your photo library.</p>
+<p>Android 12 and earlier use a shared storage read permission (<code>READ_EXTERNAL_STORAGE</code>), so you may not see a separate video prompt. Some earlier app versions declared a legacy storage write permission (<code>WRITE_EXTERNAL_STORAGE</code>) on older devices. Version 2.0.2 does not request that permission.</p>
+<p>
+<strong>Open a single file.</strong> If you decline video library access, you can still choose one video or a subtitle file through a supported system file picker. Android may keep a separate grant for a file you select so that you can reopen it. If the file comes from an online provider, that provider handles the request.</p>
+</section>
+<section id="local">
+<h2>3. What stays on your device</h2>
+<p>LizMusic stores the library index, file references, artwork, thumbnails, favorites, playlists, listening history, video progress, settings, lyrics and offline copies locally as needed. A recent video entry can include its title, file reference or network address and last position. Removing a recent entry and deleting a download are separate actions.</p>
+<p>In 2.0.2, network videos with a DRM configuration, embedded login details, a query string or a URL fragment are excluded from the recent video list. A link can still reveal private information in its path. Use only sources you trust.</p>
+<p>Android backup and device transfer depend on your system settings. The app excludes its main library database and specified credential stores from cloud backup. Other data may be backed up. Device transfer can include the database and some saved media and settings.</p>
+</section>
+<section id="network">
+<h2>4. Network playback, downloads and notifications</h2>
+<p>Opening a supported HTTPS video address sends requests to the host and its delivery services. They can receive your IP address, the requested path, connection details and requests for media segments or related resources. Protected playback may also contact a license service.</p>
+<p>You can start an offline download for an eligible unprotected source. LizMusic stores a copy on the device and may continue the transfer in a foreground data sync service while you use other apps. Network status helps apply Wi-Fi preferences. You can manage downloads from the player or Video sources.</p>
+<p>Foreground playback services support background music and active local video casting. Android notifications and lock screen controls may show a title, artwork, playback state or download progress. You can adjust notification visibility in Android. The app may keep the device awake during active tasks and check earlier playback state after restart.</p>
+<p>
+<strong>Android permissions.</strong> Internet and network status access (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>) support these connections and online services. Foreground services (<code>FOREGROUND_SERVICE</code>) use <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> for playback or casting and <code>FOREGROUND_SERVICE_DATA_SYNC</code> for video downloads. Notifications, keeping the device awake and restart handling use <code>POST_NOTIFICATIONS</code>, <code>WAKE_LOCK</code> and <code>RECEIVE_BOOT_COMPLETED</code>, respectively. Android manages some of these automatically.</p>
+</section>
+<section id="devices">
+<h2>5. Casting, car controls and sharing</h2>
+<p>Optional Bluetooth controls (<code>BLUETOOTH</code> or <code>BLUETOOTH_CONNECT</code>) can use paired device names, types and connection state. Android Auto and other media controllers can receive playback status, titles, artwork and queue information.</p>
+<p>When you select a Cast receiver, it can receive the selected audio or video, an address for playback and related metadata. For local files, LizMusic can make a temporary address available on your local network for the receiver to fetch the media. <strong>This local HTTP transfer is not encrypted in transit.</strong> Use a trusted network and receiver. Stop casting to end the session.</p>
+<p>If you use a share action, the app or recipient you select receives the information you choose to send. Review the destination and content before sharing.</p>
+</section>
+<section id="sources">
+<h2>6. Connected storage and music servers</h2>
+<p>If you connect Google Drive, Dropbox, OneDrive, WebDAV, Navidrome or another compatible Subsonic server, your device contacts the provider or server to sign in, browse, import, play or cache your music. Requests can include your IP address, service credentials or tokens, file identifiers and paths. The provider may return your account ID, display name or email address.</p>
+<p>LizMusic can store account labels, connection settings, credentials and authorization tokens on your device. It can check enabled sources, refresh authorization and retrieve music, artwork, lyrics or metadata according to your settings. Choose trusted services and secure HTTPS connections. Removing a source in LizMusic and revoking access at the provider are separate steps.</p>
+<p>
+<strong>Google Drive.</strong> The read-only permission <code>drive.readonly</code> allows viewing and downloading files across your Drive. LizMusic uses it to list folders and files and read music and related files for the library features you select. This permission does not allow LizMusic to edit or delete your Drive files. You can revoke access in your <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
+<p>We do not sell Google Drive data or use it for advertising. LizMusic’s use and transfer of information received from Google APIs will comply with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy#limited-use">Limited Use</a> requirements.</p>
+</section>
+<section id="lyrics">
+<h2>7. Local and online lyrics</h2>
+<p>LizMusic can display lyrics embedded in your music or supplied as files. If online lookup is available and used, the app can send the song title, artist and available duration to LRCLIB, or the artist and title to lyrics.ovh. The service receives your network request and IP address. Results may be cached on the device.</p>
+</section>
+<section id="ads">
+<h2>8. Advertising and privacy choices</h2>
+<p>When ads are enabled, Google Mobile Ads (AdMob) and its partners may collect and share IP addresses, approximate location inferred from IP, app and ad interactions, diagnostic information, the Android advertising ID (<code>AD_ID</code>), App Set ID and, where applicable, other identifiers. These services deliver and measure ads, analyze performance and detect fraud. App Set ID supports uses such as analytics and fraud prevention.</p>
+<p>Google’s User Messaging Platform may process consent choices. Ad personalization depends on the applicable region, choices and settings. If you choose a rewarded ad, the app uses its completion signal to grant the stated benefit. We do not use your media files, playlists or cloud file contents to build advertising profiles.</p>
+<p>Use the privacy options shown in the app where available, Android’s ad privacy controls and <a href="https://myadcenter.google.com/">My Ad Center</a> to manage your preferences. Limiting personalization does not stop all processing for ad delivery, measurement or fraud prevention. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner apps</a>.</p>
+</section>
+<section id="diagnostics">
+<h2>9. Analytics, diagnostics and configuration</h2>
+<p>Google Analytics for Firebase, Firebase Installations, Crashlytics, Performance Monitoring and Remote Config help us measure features, diagnose failures, improve performance and configure the app. They may process installation or instance identifiers, device and app details, approximate region, network data, crash logs, stack traces and performance traces. Network diagnostics can include hostnames and request paths.</p>
+<p>Events and properties can describe screens visited, source types, library size ranges, import, playback or search outcomes, subscription tier, ad impressions, rewards and ad value. An ad-free entitlement controls ad display. Analytics, purchase verification and crash reporting can still operate.</p>
+</section>
+<section id="purchases">
+<h2>10. Purchases and support requests</h2>
+<p>For purchases through Google Play, Google handles payment information. LizMusic uses product and plan identifiers, purchase tokens and status to check and restore benefits. Google services may record purchase events. You can <a href="https://play.google.com/store/account/subscriptions">manage subscriptions in Google Play</a>. Uninstalling the app does not cancel a subscription.</p>
+<p>If you contact us, we use your email address, message and any attachments you choose to provide to answer your request. Please remove private file names and addresses from screenshots. Never send passwords, login codes, access tokens or private media.</p>
+</section>
+<section id="retention">
+<h2>11. Security, retention and deletion</h2>
+<p>
+<strong>On the device.</strong> Local records remain until removed, replaced, cleared by the app or system, or erased with app data. Use the relevant library, source, history, download or cache controls where available. Change media access in Android settings. Revoking it limits future reads but may leave history, cached files or separate file grants in place.</p>
+<p>Clearing app storage or uninstalling removes app-private data from that installation. Backups, original files, other devices and provider records are managed separately. Disconnect cloud sources and revoke provider access if you no longer want a connection.</p>
+<p>
+<strong>Service records.</strong> We keep support messages as needed to resolve requests and follow up. We retain transaction or security records when needed to verify purchases, prevent abuse, resolve disputes or meet legal obligations. We delete or de-identify records under our control when those purposes end, unless retention is required by law.</p>
+<p>Providers apply their own settings and retention schedules. For example, Firebase states that Crashlytics starts removing crash stack traces and associated identifiers after 90 days. Analytics and purchase records follow separate schedules. See <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a> and <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p>
+<p>
+<strong>Protection and transfers.</strong> LizMusic uses Android app storage, protected credential stores for supported connections and HTTPS for supported public video links. The <a href="#devices">local casting exception</a> is described above. Services you use may process data outside your country. Where required, we use applicable transfer safeguards. Contact us for information about a particular transfer.</p>
+</section>
+<section id="rights">
+<h2>12. Your rights and how to make a request</h2>
+<p>Where a legal basis is required, we rely on performance of the services you request, consent where required, legal obligations, or legitimate interests in securing and improving the app where permitted and balanced against your rights. You can withdraw consent for future processing without affecting earlier lawful processing.</p>
+<p>Depending on where you live, you may request information about recipients and data use, access, correction, deletion, portability or restrictions, or object to processing. You may complain to your local data protection authority. This includes applicable rights in the EEA, the UK and Switzerland.</p>
+<p>Where applicable, California, Virginia and other US state laws may also let you opt out of data sales, sharing for cross-context advertising, targeted ads or certain profiling, limit sensitive data use and appeal a denied request. We will not discriminate against you for exercising your rights. In Brazil, applicable rights include confirming processing, requesting anonymization or blocking of certain data and requesting review of qualifying automated decisions.</p>
+<p>
+<strong>To request access, deletion or an opt-out,</strong> email <a href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a> with “LizMusic Android”, your request and enough context to identify the relevant record. To appeal, reply to our decision and explain why. We may need to verify identity and will respond according to applicable law. We cannot remotely erase files held only on your device. We will explain any records we must retain.</p>
+</section>
+<section id="contact">
+<h2>13. Children, changes and contact</h2>
+<p>LizMusic is a general media player. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information without necessary permission, please contact us so we can investigate and take appropriate action.</p>
+<p>We will update the date on this page when practices change and provide additional notice or seek consent where required. Contact lizmedia at <a href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a>. See also the <a href="./terms-plain.html">Terms of Service</a>.</p>
+</section>
+</article>
+<!--/email_off-->
+</main>
+<footer class="border-t border-[#eee2d7] bg-white py-10 px-6">
+<div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#665b52] sm:flex-row">
+<p>© 2026 Liz Media. All rights reserved.</p>
+<nav class="flex flex-wrap gap-6" aria-label="LizMusic policies">
+<a href="./">LizMusic home</a>
+<a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+<a href="https://lizmediaapp.com/terms/">Website terms</a>
+<a href="./terms-plain.html" class="hover:text-brand-chestnut">Android app terms</a>
+<a href="./privacy-plain.html" class="hover:text-brand-chestnut">Android app privacy</a>
+<a href="./terms-windows.html" class="hover:text-brand-chestnut">Windows Terms</a>
+<a href="./privacy-windows.html" class="hover:text-brand-chestnut">Windows Privacy</a>
+<noscript>
+<a href="#top">Back to top</a>
+</noscript>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      var targetHost = host;
+      var shouldRedirect = false;
+
+      if (host === 'lizmediaapp.github.io') {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === 'www.music.lizmediaapp.com') {
+        targetHost = canonicalHost;
+        shouldRedirect = true;
+      } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host !== canonicalHost) {
+        return;
+      }
+
+      if (path === '/index.html') {
+        path = '/';
+        shouldRedirect = true;
+      } else if (/\/index\.html$/.test(path)) {
+        path = path.replace(/\/index\.html$/, '/');
+        shouldRedirect = true;
+      }
+
+      if (host === canonicalHost && window.location.protocol !== 'https:') {
+        shouldRedirect = true;
+      }
+
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Windows 版服务条款 - LizMusic</title>
+  <meta name="description" content="阅读 LizMusic Windows 版有关应用使用、你的音乐、软件更新和支持的条款。">
+  <link rel="canonical" href="https://music.lizmediaapp.com/zh/terms-windows.html">
+  <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+  <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <meta property="og:title" content="Windows 版服务条款 - LizMusic">
+  <meta property="og:description" content="阅读 LizMusic Windows 版有关应用使用、你的音乐、软件更新和支持的条款。">
+  <meta property="og:url" content="https://music.lizmediaapp.com/zh/terms-windows.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Windows 版服务条款 - LizMusic">
+  <meta name="twitter:description" content="阅读 LizMusic Windows 版有关应用使用、你的音乐、软件更新和支持的条款。">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Windows 版服务条款 - LizMusic","url":"https://music.lizmediaapp.com/zh/terms-windows.html","description":"阅读 LizMusic Windows 版有关应用使用、你的音乐、软件更新和支持的条款。","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/zh/","inLanguage":"zh-CN"},"inLanguage":"zh-CN"}</script>
+<script src="../assets/back-to-top.js" defer=""></script>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/terms-windows.html" data-local-href="../terms-windows.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/terms-windows.html" data-local-href="./terms-windows.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/terms-windows.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+<main class="max-w-4xl mx-auto px-6 py-12"><!--language:start--><div class="language-row"><a href="../terms-windows.html?viewLang=en" hreflang="en">中文译文 · 查看英文原文</a><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./terms-windows.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../terms-windows.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+<h1 class="text-4xl md:text-5xl font-black text-brand-chestnut mb-8">Windows 版服务条款</h1>
+<p class="text-sm text-text-muted mb-8">最近更新于 2026 年 11 月 22 日</p>
+<div class="space-y-8 text-text-muted">
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">1. 适用范围</h2><p class="leading-relaxed">本条款适用于 LizMusic 开发者提供的 LizMusic Windows 版（本应用）。使用前请阅读本条款。使用本应用即表示你同意本条款。如不同意，请勿使用本应用。本页不改变其他 LizMusic 产品各自适用的条款。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">2. 本应用和你的音乐</h2><p class="leading-relaxed">LizMusic Windows 版是一款桌面音乐播放器，可播放和整理你所选位置中的音乐。可用功能可能因版本而异。你须自行提供音频、歌词、封面及其他内容，本应用不会授予你对这些内容的权利。你须确保拥有访问和使用这些内容所需的权利与许可，并遵守适用法律。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">3. 软件使用</h2><p class="leading-relaxed">你可以依照本条款和适用法律安装和使用本应用。不得使用本应用侵犯他人权利、干扰应用运行或违反法律。本条款不取代适用法律赋予你的权利。开发者和相关许可方保留对本应用及其组件的权利。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">4. 文件与备份</h2><p class="leading-relaxed">本应用通过维护本地音乐库和设置来提供相应功能。你仍须对自己的音乐文件、所选位置的访问及备份负责。设备故障、移除操作、卸载软件或其他事件可能导致文件和设置不可用或丢失。请另行备份重要内容和数据。从早期 Windows 版本迁移时，可能需要导入现有音乐库数据的副本，此后各版本可能各自保存变更。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">5. 更新与第三方服务</h2><p class="leading-relaxed">更新可能由 Microsoft Store 或你获取本应用的其他分发渠道提供。这些服务由各自的提供方运营，并可能有独立条款。更新是否可用及如何安装取决于分发渠道和你的设置。功能、兼容性及受支持版本可能随时间变化。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">6. 第三方组件</h2><p class="leading-relaxed">本应用包含第三方和开源组件。这些组件适用随应用提供的各自许可条款及声明。本条款不剥夺你依据这些许可享有的任何权利。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">7. 隐私</h2><p class="leading-relaxed">《 <a class="hover:text-brand-chestnut" href="./privacy-windows.html">LizMusic Windows 版隐私政策</a> 》说明了你使用 Windows 应用时的信息处理方式。Microsoft Store、网站和其他第三方服务依照各自政策处理信息。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">8. 可用性和责任</h2><p class="leading-relaxed">我们力求提供可靠的应用，但无法承诺运行不中断、无错误、兼容所有设备或文件，或所有功能始终可用。在适用法律允许的范围内，本应用按可用情况提供。本条款不排除或限制依法不得排除或限制的责任或消费者权利。</p></section>
+<section><h2 class="text-2xl font-black text-brand-chestnut mb-4">9. 变更与联系</h2><p class="leading-relaxed">随着应用或适用要求发生变化，我们可能更新本条款。现行版本及更新日期将在本页发布。如对 Windows 应用或本条款有疑问，请联系 <a class="hover:text-brand-chestnut" href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a>。</p></section>
+</div>
+</main>
+<footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6"><div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row"><p>© 2026 Liz Media。保留所有权利。</p><nav class="flex flex-wrap gap-6" aria-label="LizMusic 政策">
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a><a href="./terms-windows.html" class="hover:text-brand-chestnut">Windows 版服务条款</a><a href="./privacy-windows.html" class="hover:text-brand-chestnut">Windows 版隐私政策</a></nav></div></footer>
+
+
+</body></html>

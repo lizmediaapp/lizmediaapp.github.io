@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'music.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      var targetHost = host;
+      var shouldRedirect = false;
+
+      if (host === 'lizmediaapp.github.io') {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === 'www.music.lizmediaapp.com') {
+        targetHost = canonicalHost;
+        shouldRedirect = true;
+      } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+        path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host !== canonicalHost) {
+        return;
+      }
+
+      if (path === '/index.html') {
+        path = '/';
+        shouldRedirect = true;
+      } else if (/\/index\.html$/.test(path)) {
+        path = path.replace(/\/index\.html$/, '/');
+        shouldRedirect = true;
+      }
+
+      if (host === canonicalHost && window.location.protocol !== 'https:') {
+        shouldRedirect = true;
+      }
+
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>LizMusic Terms of Service · Android</title>
+  <meta name="description" content="Terms for your use of LizMusic for Android, including media rights, downloads, casting, ads, subscriptions and cancellation.">
+  <link rel="canonical" href="https://music.lizmediaapp.com/terms-plain.html">
+  <link rel="icon" type="image/x-icon" href="./image/lizmusic.ico">
+  <link rel="stylesheet" href="./assets/static-tailwind.css">
+  <link rel="stylesheet" href="./music-guide.css">
+  <link rel="stylesheet" href="./android-policy.css">
+  <meta property="og:title" content="LizMusic Terms of Service · Android">
+  <meta property="og:description" content="Terms for your use of LizMusic for Android, including media rights, downloads, casting, ads, subscriptions and cancellation.">
+  <meta property="og:url" content="https://music.lizmediaapp.com/terms-plain.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LizMusic Terms of Service · Android">
+  <meta name="twitter:description" content="Terms for your use of LizMusic for Android, including media rights, downloads, casting, ads, subscriptions and cancellation.">
+  <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LizMusic Terms of Service · Android","url":"https://music.lizmediaapp.com/terms-plain.html","description":"Terms for your use of LizMusic for Android, including media rights, downloads, casting, ads, subscriptions and cancellation.","dateModified":"2026-12-30","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"LizMusic","url":"https://music.lizmediaapp.com/"}}</script>
+<script src="./assets/back-to-top.js" defer></script>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/terms-plain.html" data-local-href="./terms-plain.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/terms-plain.html" data-local-href="./zh/terms-plain.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/terms-plain.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body id="top" class="min-h-screen">
+<main class="max-w-4xl mx-auto px-6 py-8"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/terms-plain.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./terms-plain.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+<div class="policy-brand">
+<a href="./">LizMusic</a>
+<span>Android</span>
+</div>
+<!--email_off-->
+<article class="android-policy" id="en">
+<h1>LizMusic Terms of Service</h1>
+<p class="date">Last updated <time dateTime="2026-12-30">30 December 2026</time>
+</p>
+<nav class="toc" aria-label="Contents">
+<strong>On this page</strong>
+<ol>
+<li>
+<a href="#scope">Who these terms apply to</a>
+</li>
+<li>
+<a href="#player">What LizMusic provides</a>
+</li>
+<li>
+<a href="#license">Your license and your files</a>
+</li>
+<li>
+<a href="#rights">Authorized playback, downloads and sharing</a>
+</li>
+<li>
+<a href="#connections">Cloud services, lyrics and external devices</a>
+</li>
+<li>
+<a href="#ads">Ads and optional rewards</a>
+</li>
+<li>
+<a href="#subscriptions">Plans, renewals and previous purchases</a>
+</li>
+<li>
+<a href="#cancel">Cancellation, restoration and refunds</a>
+</li>
+<li>
+<a href="#conduct">Responsible use and rights reports</a>
+</li>
+<li>
+<a href="#availability">Updates, availability and legal protections</a>
+</li>
+<li>
+<a href="#contact">Changes and contact</a>
+</li>
+</ol>
+</nav>
+<section id="scope">
+<h2>1. Who these terms apply to</h2>
+<p>These terms govern your use of LizMusic for Android (<code>io.vicp.pomok.liz.music</code>), provided by lizmedia. Please read them and the <a href="./privacy-plain.html">Privacy Policy</a> before using the app. By using the app, you agree to these terms. If you do not agree, please stop using it.</p>
+<p>If you need a parent or guardian’s permission to use the app or make purchases under local law, please get it first. Separate terms cover the website and Windows app.</p>
+</section>
+<section id="player">
+<h2>2. What LizMusic provides</h2>
+<p>LizMusic helps you organize and play media you supply. It can play local music, manage playlists and favorites, display lyrics, adjust sound and connect to compatible music sources. Local playback does not require a LizMusic account. We do not operate a public music or video catalog or supply a cloud account or a subscription to third-party content.</p>
+<p>The music-focused 1.0.26 release does not include the new video library. Versions with video support, such as 2.0.2, can organize accessible videos by folder, open individual videos and subtitles, remember playback positions and play supported network sources. Picture-in-picture, casting, downloads and other features depend on the source, device, permissions, region and version.</p>
+</section>
+<section id="license">
+<h2>3. Your license and your files</h2>
+<p>Subject to these terms, lizmedia grants you a limited, personal, non-exclusive, non-transferable license to use the app for private, non-commercial purposes. The app, its interface and original materials belong to lizmedia or its licensors. Open-source components remain subject to their own licenses.</p>
+<p>You and the relevant rights holders keep your rights in the files, recordings, videos, artwork, lyrics, subtitles and other material you use. Playing, indexing or caching them does not transfer ownership to us or give you additional rights. Keep your own backups of important originals.</p>
+</section>
+<section id="rights">
+<h2>4. Authorized playback, downloads and sharing</h2>
+<p>Only open, copy, download, display, cast or share content when you have the rights needed for that particular use. Permission to watch a stream may not include permission to save, redistribute or publicly show it. A working link or an available download button does not grant those rights.</p>
+<p>For network video, provide a compatible public HTTPS address you are authorized to use. Offline downloads are available only for eligible sources without digital rights management (DRM). In 2.0.2, links with embedded login details, query parameters or URL fragments are also excluded from offline video downloads. Storage limits, data charges and provider restrictions may apply.</p>
+<p>Do not bypass DRM, paywalls or access controls. Do not use LizMusic to distribute unauthorized copies, offer an unlicensed streaming service or infringe another person’s privacy or intellectual property. Respect the terms of the source and remove copies when your right to keep them ends.</p>
+</section>
+<section id="connections">
+<h2>5. Cloud services, lyrics and external devices</h2>
+<p>You provide and maintain your own Google Drive, Dropbox, OneDrive, WebDAV or compatible music server access. Authorize only accounts and folders you may use. Protect your login details. Provider charges, limits, link expiry, permission changes and service interruptions can affect browsing, imports, playback and cache availability.</p>
+<p>You can use lyrics or subtitle files you have permission to use. Where offered, online lyrics depend on third-party services and may be incomplete, inaccurate or unavailable. Access does not give you a right to republish the text.</p>
+<p>Check the receiving device before casting or sharing. A Cast receiver may receive media from your device over an unencrypted local HTTP connection. Use a trusted network and stop casting when finished. Use car and Bluetooth controls only when safe. The <a href="./privacy-plain.html">Privacy Policy</a> explains the related data transfers.</p>
+</section>
+<section id="ads">
+<h2>6. Ads and optional rewards</h2>
+<p>The free version may display ads. Formats and availability depend on the version, region, settings and your applicable entitlements. Where a rewarded ad is offered, you can choose whether to watch it for the benefit shown. The stated completion requirements apply. You do not need to click the ad or install another app to earn the viewing reward.</p>
+<p>Ad availability is not guaranteed. If you complete an offer but do not receive the displayed benefit, contact us with the approximate time and feature. Do not automate views, create artificial clicks or manipulate reward records.</p>
+</section>
+<section id="subscriptions">
+<h2>7. Plans, renewals and previous purchases</h2>
+<p>Where offered, <strong>No Ads</strong> removes display and rewarded ad interruptions. <strong>Liz Pro</strong> includes ad removal and the additional features shown for the offer, which may include more connected sources, offline tools, listening insights and smart playlists. The purchase covers app features. It does not grant access to third-party music, video, licenses or storage space.</p>
+<p>For a recurring subscription, benefits apply during the entitled period. Before paying, check the price, currency, billing interval, included benefits and any trial or introductory period in the app and the Google Play purchase sheet. Monthly and annual options depend on the offers available to your account.</p>
+<p>Auto-renewing subscriptions renew and charge through Google Play at the applicable price unless canceled before renewal. A trial or introductory offer may convert to paid renewal at the price and time shown when you enroll. Google Play communicates price changes and requests approval where required.</p>
+<p>
+<strong>Earlier purchases.</strong> These terms do not withdraw benefits already promised under an earlier purchase. If the offer you accepted described different benefits or a different duration, keep your purchase record and contact us for a review.</p>
+</section>
+<section id="cancel">
+<h2>8. Cancellation, restoration and refunds</h2>
+<p>To stop renewal, open <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a> with the account used to buy the plan, select LizMusic and choose “Cancel subscription”. Check the date and confirmation shown by Google Play. <strong>Uninstalling the app or clearing its data does not cancel billing.</strong>
+</p>
+<p>After cancellation, recurring benefits generally remain available through the paid period. A different rule may apply under your offer, a refund decision or local law. Cancellation does not automatically issue a refund. You can <a href="https://support.google.com/googleplay/answer/2479637">request a refund through Google Play</a> or contact us for help. Your legal rights remain in effect.</p>
+<p>If a purchase is missing, check that you are using the original Google Play account and use the restore option in the subscription screen when available. Pending payments may need confirmation. Contact us if the purchase is confirmed but the benefit is missing. Do not send payment card details, passwords or purchase tokens.</p>
+</section>
+<section id="conduct">
+<h2>9. Responsible use and rights reports</h2>
+<p>Do not interfere with the app or connected services, access another account without authorization, spread harmful software, remove ownership notices or bypass payment checks. Do not copy, modify, redistribute or reverse engineer the app except to the extent permitted by applicable law or a component license.</p>
+<p>To report a rights concern, email <a href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a> with your contact details, the work at issue, how to locate the material and why you believe its use is unauthorized. Tell us whether you are the rights holder or their representative. For files hosted elsewhere, the hosting service or account owner may also need to act. Please do not attach private media.</p>
+</section>
+<section id="availability">
+<h2>10. Updates, availability and legal protections</h2>
+<p>Updates may address security, compatibility or playback issues. Some functions depend on a supported version, codecs, network conditions, a compatible receiver or continued provider access. If access changes, you may need to update, reconnect or download an authorized copy again. We cannot guarantee that every file, link or third-party service will always work.</p>
+<p>You can stop using LizMusic at any time. Manage billing separately as described <a href="#cancel">above</a>. We may restrict affected features when necessary to address abuse, a serious breach or a legal requirement, subject to applicable law. Contact us if you think a restriction is mistaken.</p>
+<p>Where permitted by law, we are not responsible for indirect losses resulting from unauthorized use or failures outside our reasonable control. Nothing in these terms excludes liability that cannot lawfully be excluded, limits mandatory consumer rights or prevents you from using remedies or courts available to you by law. If a provision cannot be enforced, the remaining terms continue to apply to the extent permitted by law.</p>
+</section>
+<section id="contact">
+<h2>11. Changes and contact</h2>
+<p>When these terms change, we will update the date on this page. We will provide notice of material changes and request consent where required. For questions about LizMusic for Android, write to lizmedia at <a href="mailto:lizmediaapp@gmail.com">lizmediaapp@gmail.com</a>. Please include your app version and a short description of the issue.</p>
+</section>
+</article>
+<!--/email_off-->
+</main>
+<footer class="border-t border-[#eee2d7] bg-white py-10 px-6">
+<div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#665b52] sm:flex-row">
+<p>© 2026 Liz Media. All rights reserved.</p>
+<nav class="flex flex-wrap gap-6" aria-label="LizMusic policies">
+<a href="./">LizMusic home</a>
+<a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+<a href="https://lizmediaapp.com/terms/">Website terms</a>
+<a href="./terms-plain.html" class="hover:text-brand-chestnut">Android app terms</a>
+<a href="./privacy-plain.html" class="hover:text-brand-chestnut">Android app privacy</a>
+<a href="./terms-windows.html" class="hover:text-brand-chestnut">Windows Terms</a>
+<a href="./privacy-windows.html" class="hover:text-brand-chestnut">Windows Privacy</a>
+<noscript>
+<a href="#top">Back to top</a>
+</noscript>
+</nav>
+</div>
+</footer>
+</body>
+</html>

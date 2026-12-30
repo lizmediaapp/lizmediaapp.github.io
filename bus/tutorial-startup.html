@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="栗子巴士 Windows 版图文教程。设置开机启动，用托盘停止监控或退出。">
+  <meta name="theme-color" content="#fff8ef">
+  <link rel="canonical" href="https://bus.lizmediaapp.com/tutorial-startup.html">
+  <link rel="icon" href="./app.ico?v=e5c7c4c2b515">
+  <link rel="stylesheet" href="./guides.css?v=3eccddf18ab5">
+  <link rel="stylesheet" href="./tutorial/guide.css?v=bd595e7e6a31">
+  <script defer src="./tutorial/guide.js"></script>
+  <title>让 LizBus 在后台运行 | 栗子巴士图文教程</title>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://bus.lizmediaapp.com/en/tutorial-startup.html" data-local-href="./en/tutorial-startup.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bus.lizmediaapp.com/tutorial-startup.html" data-local-href="./tutorial-startup.html">
+    <link rel="alternate" hreflang="x-default" href="https://bus.lizmediaapp.com/tutorial-startup.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="bus" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="bus" src="./privacy.js?v=d7477cb23523"></script><!--language:end--></head>
+<body><a class="skip" href="#main">跳至主要内容</a><header class="header"><div class="wrap header-inner"><a class="brand" href="./"><img src="./buddy-logo.png" alt="" width="38" height="38"><span>栗子巴士</span></a><nav class="top-nav" aria-label="主导航"><a href="./">首页</a><a href="./guides.html" aria-current="page">使用教程</a><a href="./faq.html">常见问题</a><a href="./#download">软件下载</a></nav></div></header>
+<main id="main" class="tutorial-page"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./tutorial-startup.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./en/tutorial-startup.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+  <article class="wrap lb-guide">
+    <nav class="crumb" aria-label="教程导航"><a href="./guides.html">教程目录</a> / <a href="./guides.html#desktop">提醒与后台</a></nav>
+    <h1>让 LizBus 在后台运行</h1>
+    <p class="lb-intro">希望登录 Windows 后自动查车？分别设置何时打开 LizBus、打开后是否开始监控。</p>
+
+    <div class="lb-flow">
+      <section id="switches" style="--focus-box: 26.67% 2.22% 43.06% 49.63%">
+        <div class="lb-copy">
+          <h2><a href="#switches"><span>1</span>选好启动方式</a></h2>
+          <p>进入<strong>设置 → 常用设置</strong>。「启动与后台」里的<strong>开机启动</strong>让当前 Windows 用户登录后打开 LizBus。</p>
+          <p><strong>启动后自动监控</strong>决定每次打开软件时是否自动开启公交监控。两项都打开，就能在登录后按通勤时段查车。</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="./tutorial/settings/common.png" target="_blank" rel="noopener">
+            <img loading="eager" decoding="async" src="./tutorial/settings/common.png" width="1620" height="1080" alt="常用设置右上角的开机启动与启动后自动监控均已开启">
+          </a>
+          <figcaption><span>设置 · 常用设置 · 启动与后台</span><a class="lb-zoom" href="./tutorial/settings/common.png" target="_blank" rel="noopener">查看大图</a></figcaption>
+        </figure>
+      </section>
+      <section id="verify" style="--focus-box: 51.11% 10.74% 16.39% 50.56%">
+        <div class="lb-copy">
+          <h2><a href="#verify"><span>2</span>核对实际启动状态</a></h2>
+          <p>点击<strong>查看开机启动实际状态</strong>，核对当前安装的启动项是否已启用。更换安装位置后尤其值得检查。</p>
+          <p>如果状态未启用，而你希望登录后运行，点<strong>检查 / 恢复开机启动</strong>。这项操作会开启当前安装的启动项。</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="./tutorial/settings/startup.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="./tutorial/settings/startup.png" width="1620" height="1080" alt="开机启动实际状态面板显示当前安装已启用，底部有检查和恢复开机启动的按钮">
+          </a>
+          <figcaption><span>启动与后台 · 查看开机启动实际状态</span><a class="lb-zoom" href="./tutorial/settings/startup.png" target="_blank" rel="noopener">查看大图</a></figcaption>
+        </figure>
+      </section>
+      <section id="hide" style="--focus-box: 0.28% 0.37% 94.72% 94.44%">
+        <div class="lb-copy">
+          <h2><a href="#hide"><span>3</span>隐藏主窗，保留提醒</a></h2>
+          <p>主窗口右上角的 × 会把 LizBus 隐藏到系统托盘。已开启的监控会继续按时段运行。</p>
+          <p>希望隐藏后仍收到提醒，请在「设置 → 常用设置」打开「隐藏到托盘后仍提醒我」。单击托盘中的红色巴士图标可恢复主窗。</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="./tutorial/commute/04-arrival.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="./tutorial/commute/04-arrival.png" width="1620" height="1080" alt="主窗口右上角有最小化和隐藏按钮，主页显示监控已开启">
+          </a>
+          <figcaption><span>实时监控 · 主窗口右上角的关闭按钮</span><a class="lb-zoom" href="./tutorial/commute/04-arrival.png" target="_blank" rel="noopener">查看大图</a></figcaption>
+        </figure>
+      </section>
+      <section id="tray" style="--focus-box: 58.61% 1.48% 5.28% 80.93%">
+        <div class="lb-copy">
+          <h2><a href="#tray"><span>4</span>停止监听或退出软件</a></h2>
+          <p>右击 Windows 通知区域里的 LizBus 图标。只想停止首页查车，选<strong>停止公交监控</strong>。要同时停止换乘等监听，选<strong>停止全部监听</strong>。</p>
+          <p>彻底关闭程序时选<strong>退出 LizBus</strong>。若找不到托盘图标，也可以在「设置 → 工具与诊断」里退出。</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="./tutorial/settings/tray.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="./tutorial/settings/tray.png" width="1620" height="1080" alt="主窗口右下方展示托盘菜单，含停止公交监控、停止全部监听和退出 LizBus">
+          </a>
+          <figcaption><span>托盘右键菜单 · 停止监控与退出</span><a class="lb-zoom" href="./tutorial/settings/tray.png" target="_blank" rel="noopener">查看大图</a></figcaption>
+        </figure>
+      </section>
+      <nav aria-label="教程翻页">
+        <button type="button" class="lb-prev">上一步</button>
+        <button type="button" class="lb-next">下一步</button>
+      </nav>
+    </div>
+    <p class="lb-note">截图取自栗子巴士 Windows 版 v1.3.20。线路、班次和时间仅作示例，出行时请核对现场站牌和实际车辆。</p>
+    <nav class="lb-links" aria-label="相关教程">
+      <a class="previous" href="./tutorial-floating.html"><small>上一篇</small><strong>用悬浮窗随时看车</strong></a>
+      <a class="all" href="./guides.html#desktop">教程目录</a>
+      <a class="following" href="./tutorial-routes.html"><small>下一篇</small><strong>选好两站，查直达和换乘</strong></a>
+    </nav>
+  </article>
+  <dialog class="viewer" aria-label="截图预览">
+    <div class="viewer-bar"><span></span><button type="button" class="magnify">放大</button><a target="_blank" rel="noopener">查看原图</a><button type="button" class="close" aria-label="关闭大图" autofocus>×</button></div>
+    <div class="viewer-body" tabindex="0"></div>
+  </dialog>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>栗子巴士 · 让每一天的出发更从容</span><nav aria-label="页脚导航"><a href="./guides.html">使用教程</a><a href="./privacy.html">应用隐私政策</a><a href="./terms.html">应用服务条款</a><a href="https://lizmediaapp.com/zh/privacy/">网站隐私</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end--><a href="https://lizmediaapp.com/zh/terms/">网站条款</a><a href="mailto:lizmediaapp@gmail.com">联系我们</a></nav></div></footer>
+</body>
+</html>

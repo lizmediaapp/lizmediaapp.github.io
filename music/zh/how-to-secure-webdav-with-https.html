@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var h=window.location.hostname.toLowerCase(),p=window.location.pathname||'/',s=window.location.search||'',a=window.location.hash||'',c='music.lizmediaapp.com',t=h,r=false;if(h==='lizmediaapp.github.io'){t=c;p=p.replace(/^\/music(?=\/|$)/,'')||'/';r=true}else if(h==='www.music.lizmediaapp.com'){t=c;r=true}else if((h==='lizmediaapp.com'||h==='www.lizmediaapp.com')&&(p==='/music'||p.indexOf('/music/')===0)){t=c;p=p.replace(/^\/music(?=\/|$)/,'')||'/';r=true}else if(h===c&&(p==='/music'||p.indexOf('/music/')===0)){p=p.replace(/^\/music(?=\/|$)/,'')||'/';r=true}else if(h!==c)return;if(p==='/index.html'){p='/';r=true}else if(/\/index\.html$/.test(p)){p=p.replace(/\/index\.html$/,'/');r=true}if(h===c&&window.location.protocol!=='https:')r=true;var u='https://'+t+p+s+a;if(r&&u!==window.location.href)window.location.replace(u)})();</script>
+<meta name="robots" content="index,follow,max-image-preview:large"><title>如何使用 HTTPS 保护 WebDAV 连接 - LizMusic</title><meta name="description" content="了解 HTTPS 对 WebDAV 的重要性，以及如何使用证书、密码和应用专用密码，更安全地访问个人音频。"><link rel="canonical" href="https://music.lizmediaapp.com/zh/how-to-secure-webdav-with-https.html"><link rel="icon" type="image/x-icon" href="../image/lizmusic.ico"><meta property="og:title" content="如何使用 HTTPS 保护 WebDAV 连接"><meta property="og:description" content="使用 HTTPS、强身份验证和私有文件夹，提高 WebDAV 访问的安全性。"><meta property="og:url" content="https://music.lizmediaapp.com/zh/how-to-secure-webdav-with-https.html"><meta property="og:type" content="article"><meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="如何使用 HTTPS 保护 WebDAV 连接"><meta name="twitter:description" content="使用 HTTPS 和更安全的 WebDAV 设置访问个人文件。"><meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"如何使用 HTTPS 保护 WebDAV 连接","step":[{"@type":"HowToStep","name":"确认服务地址","text":"从 WebDAV 设置复制 HTTPS 网址，保留指定的端口和路径。使用计划连接的网络。能打开管理页面并不能说明可以访问音乐目录。"},{"@type":"HowToStep","name":"检查连接","text":"在可信客户端打开服务地址。若证书过期或名称不符，请取消连接，让管理员续签证书或确认正确的主机名。不要忽略警告继续操作。"},{"@type":"HowToStep","name":"修正后验证文件","text":"重试确认过的网址。警告消失后，使用专用账号和强密码或应用专用密码登录。只打开获授权的 Practice 文件夹，试播自己录制的一段短音频。"},{"@type":"HowToStep","name":"记录结果","text":"记下 Android 和 LizMusic 版本、网络类型、警告类别，以及文件夹能否打开、录音能否播放。省略主机名和凭据。若警告消失但仍无法访问，接着检查路径和账号。"}],"inLanguage":"zh-CN"}</script><link rel="stylesheet" href="../assets/static-tailwind.css"><style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/how-to-secure-webdav-with-https.html" data-local-href="../how-to-secure-webdav-with-https.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/how-to-secure-webdav-with-https.html" data-local-href="./how-to-secure-webdav-with-https.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/how-to-secure-webdav-with-https.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans"><main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./how-to-secure-webdav-with-https.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../how-to-secure-webdav-with-https.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end--><a href="./is-webdav-secure.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回 WebDAV 安全说明</a><div class="mt-8 max-w-3xl"><p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">通过 HTTPS 使用 WebDAV</p><h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">如何使用 HTTPS 保护 WebDAV 连接</h1><p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">数据在 Android 设备与服务器之间传输时，HTTPS 有助于保护 WebDAV 凭据和文件传输内容。外出使用 WebDAV 前，确认已启用 HTTPS 是最重要的安全检查之一。</p></div>
+<section class="music-guide">
+    <h2>输入密码前先核对地址</h2>
+    <p>以下为示例。NAS 所有者提供的 WebDAV 地址是 https://audio.example.org/dav/，但书签打开的是另一主机名下的管理界面。请向所有者确认哪个地址提供音乐文件夹。不要在示例地址输入凭据。</p>
+    <ol>
+        <li><strong>确认服务地址</strong><p>从 WebDAV 设置复制 HTTPS 网址，保留指定的端口和路径。使用计划连接的网络。能打开管理页面并不能说明可以访问音乐目录。</p></li>
+        <li><strong>检查连接</strong><p>在可信客户端打开服务地址。若证书过期或名称不符，请取消连接，让管理员续签证书或确认正确的主机名。不要忽略警告继续操作。</p></li>
+        <li><strong>修正后验证文件</strong><p>重试确认过的网址。警告消失后，使用专用账号和强密码或应用专用密码登录。只打开获授权的 Practice 文件夹，试播自己录制的一段短音频。</p></li>
+        <li><strong>记录结果</strong><p>记下 Android 和 LizMusic 版本、网络类型、警告类别，以及文件夹能否打开、录音能否播放。省略主机名和凭据。若警告消失但仍无法访问，接着检查路径和账号。</p></li>
+    </ol>
+    <nav><a href="./help-webdav.html">排查文件夹访问问题</a><a href="./is-webdav-secure.html">检查账号与共享风险</a></nav>
+</section>
+<section class="mt-12 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm"><h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">内容使用责任</h2><p class="mt-4 text-[1.02rem] leading-8 text-slate-700">HTTPS 保护传输过程，无法证明文件的版权状态。请仅用 LizMusic 播放自己拥有、创作、录制或获准使用的个人音频文件。</p></section></main>    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+</body></html>

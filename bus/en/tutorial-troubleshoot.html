@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LizBus for Windows, step by step. Check tray settings, notification permissions and pop-ups.">
+  <meta name="theme-color" content="#fff8ef">
+  <link rel="canonical" href="https://bus.lizmediaapp.com/en/tutorial-troubleshoot.html">
+  <link rel="icon" href="../app.ico?v=e5c7c4c2b515">
+  <link rel="stylesheet" href="../guides.css?v=3eccddf18ab5">
+  <link rel="stylesheet" href="../tutorial/guide.css?v=bd595e7e6a31">
+  <script defer="" src="../tutorial/guide.js"></script>
+  <title>Why didn’t I get an arrival alert? | LizBus guides</title>
+<!--language:start--><link rel="alternate" hreflang="en" href="https://bus.lizmediaapp.com/en/tutorial-troubleshoot.html" data-local-href="./tutorial-troubleshoot.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bus.lizmediaapp.com/tutorial-troubleshoot.html" data-local-href="../tutorial-troubleshoot.html">
+    <link rel="alternate" hreflang="x-default" href="https://bus.lizmediaapp.com/tutorial-troubleshoot.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="bus" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="bus" src="../privacy.js?v=d7477cb23523"></script><!--language:end--></head>
+<body><a class="skip" href="#main">Skip to main content</a><header class="header"><div class="wrap header-inner"><a class="brand" href="./"><img src="../buddy-logo.png" alt="" width="38" height="38"><span>LizBus</span></a><nav class="top-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./guides.html" aria-current="page">Guides</a><a href="./faq.html">FAQ</a><a href="./#download">Download</a></nav></div></header>
+<main id="main" class="tutorial-page"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="../tutorial-troubleshoot.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./tutorial-troubleshoot.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+  <article class="wrap lb-guide">
+    <nav class="crumb" aria-label="Guide navigation"><a href="./guides.html">All guides</a> / <a href="./guides.html#support">Troubleshooting</a></nav>
+    <h1>Why didn’t I get an arrival alert?</h1>
+    <p class="lb-intro">Is the bus nearby but you haven’t seen a notification? Check whether LizBus sent the alert, then review how Windows displays notifications.</p>
+
+    <div class="lb-flow">
+      <section id="running" style="--focus-box: 19.17% 31.3% 56.94% 35.19%">
+        <div class="lb-copy">
+          <h2><a href="#running"><span>1</span> Check which bus you’re tracking</a></h2>
+          <p>Open <strong>Live monitoring</strong> and check the route, direction, boarding stop and update time. If you see “Waiting for commute period,” adjust the times in Commute plan first.</p>
+          <p>Then check the alert settings at the bottom right. Here, LizBus alerts you when the bus is 3 stops or 5 minutes away. A bus farther away usually won’t trigger an alert.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/commute/04-arrival.png" target="_blank" rel="noopener">
+            <img loading="eager" decoding="async" src="../tutorial/commute/04-arrival.png" width="1620" height="1080" alt="The home screen shows the B20 from Jinding Terminus toward Xiangzhou. The target stop is Qianwan 2nd Road Central and monitoring is on.">
+          </a>
+          <figcaption><span>Live monitoring · Check the route, direction and monitoring status</span><a class="lb-zoom" href="../tutorial/commute/04-arrival.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="preferences" style="--focus-box: 32.22% 52.41% 52.78% 2.59%">
+        <div class="lb-copy">
+          <h2><a href="#preferences"><span>2</span> Check alerts when the window is hidden</a></h2>
+          <p>Open <strong>Settings → General</strong> and make sure “System notifications” is on. If you get notifications without sound, also check “Notification sound.”</p>
+          <p>If alerts appear only when the main window is open, check <strong>Keep alerting me when minimized to the tray</strong>.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/common.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/common.png" width="1620" height="1080" alt="General settings show System notifications, Notification sound and Keep alerting me when minimized to the tray.">
+          </a>
+          <figcaption><span>General · Check all three alert switches</span><a class="lb-zoom" href="../tutorial/settings/common.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="submit" style="--focus-box: 46.67% 51.85% 46.67% 38.52%">
+        <div class="lb-copy">
+          <h2><a href="#submit"><span>3</span> Check whether Windows received a test request</a></h2>
+          <p>Select <strong>Test notification</strong> and read the message below the button. If it says notifications are off in LizBus, turn them on and try again.</p>
+          <p>“Notification request submitted” means LizBus passed the request to Windows. Open the Windows Notification Center and look for “LizBus test notification.”</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/notification.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/notification.png" width="1620" height="1080" alt="The Alerts and sound section shows Test notification. The message at the top right reads “Notification request submitted.”">
+          </a>
+          <figcaption><span>General · Test notification</span><a class="lb-zoom" href="../tutorial/settings/notification.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <section id="windows" style="--focus-box: 43.33% 53.15% 40.83% 2.78%">
+        <div class="lb-copy">
+          <h2><a href="#windows"><span>4</span> Check Windows permissions and Do not disturb</a></h2>
+          <p>Go to <strong>Settings → Tools and diagnostics</strong> and select <strong>Troubleshooting tips</strong> or <strong>System notification settings</strong>. Check the main Windows notification switch, permissions for LizBus, banners and Do not disturb. Then send another test notification.</p>
+          <p>Did the test work, but you’re not getting repeat alerts? Once LizBus submits an alert for a bus at your target stop, it won’t resend it on every refresh if the bus’s reported stop hasn’t changed.</p>
+        </div>
+        <figure>
+          <a class="lb-image" href="../tutorial/settings/tools.png" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="../tutorial/settings/tools.png" width="1620" height="1080" alt="Under Tools and diagnostics, Notification troubleshooting offers Troubleshooting tips and System notification settings.">
+          </a>
+          <figcaption><span>Tools and diagnostics · Troubleshooting tips and system notification settings</span><a class="lb-zoom" href="../tutorial/settings/tools.png" target="_blank" rel="noopener">Enlarge</a></figcaption>
+        </figure>
+      </section>
+      <nav aria-label="Step navigation">
+        <button type="button" class="lb-prev">Previous</button>
+        <button type="button" class="lb-next">Next</button>
+      </nav>
+    </div>
+    <p class="lb-note">Screenshots show the Chinese interface of LizBus for Windows v1.3.20. Routes, buses and times are examples. Check the signs and buses at your stop before boarding.</p>
+    <nav class="lb-links" aria-label="Related guides">
+      <a class="previous" href="./tutorial-refresh.html"><small>Previous guide</small><strong>Why isn’t my bus information updating?</strong></a>
+      <a class="all" href="./guides.html#support">All guides</a>
+      <a class="following" href="./tutorial-records.html"><small>Next guide</small><strong>Troubleshoot with the activity log</strong></a>
+    </nav>
+  </article>
+  <dialog class="viewer" aria-label="Screenshot viewer">
+    <div class="viewer-bar"><span></span><button type="button" class="magnify">Zoom in</button><a target="_blank" rel="noopener">Original image</a><button type="button" class="close" aria-label="Close image" autofocus="">×</button></div>
+    <div class="viewer-body" tabindex="0"></div>
+  </dialog>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>LizBus · A calmer start to your trip</span><nav aria-label="Footer navigation"><a href="./guides.html">Guides</a><a href="./privacy.html">App privacy policy</a><a href="./terms.html">App terms of service</a><a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end--><a href="https://lizmediaapp.com/terms/">Website terms</a><a href="mailto:lizmediaapp@gmail.com">Contact us</a></nav></div></footer>
+
+
+</body></html>

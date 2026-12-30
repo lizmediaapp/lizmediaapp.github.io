@@ -1,0 +1,39 @@
+body { background: #fffdf9; color: #302923; }
+main { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.25rem; }
+main .language-row { order: 1; margin: 0 0 0 auto; }
+.policy-brand { display: flex; align-items: center; gap: .8rem; color: #665b52; font-size: .94rem; }
+.policy-brand a { font-size: 1.32rem; font-weight: 800; letter-spacing: -.04em; color: #823e1a; }
+.policy-brand span { border-left: 1px solid #d9bcaa; padding-left: .8rem; }
+.android-policy {
+  order: 2; flex: 0 0 100%; min-width: 0; margin-top: .45rem;
+  border-top: 1px solid #e6d7c8; font-size: 1.05rem; line-height: 1.75;
+}
+.android-policy h1, .android-policy h2 { font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.android-policy h1 { margin: 1em 0 .3em; font-size: clamp(1.85rem, 5vw, 2.85rem); letter-spacing: -.035em; }
+.android-policy h2 { color: #803f18; font-size: clamp(1.3rem, 3vw, 1.55rem); letter-spacing: -.02em; }
+.android-policy p { margin: .85rem 0 0; }
+.android-policy .date { color: #665b52; font-size: .96rem; margin: 0 0 1.6rem; }
+.android-policy code { font-size: .92em; }
+.android-policy a, footer a { color: #823e1a; text-decoration: underline; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #a34e16; outline-offset: 3px; }
+.toc { background: #f9efe4; padding: 1.25rem clamp(1rem, 4vw, 1.65rem); border-radius: 1rem; font-size: .98rem; }
+.toc ol { margin: .5rem 0 0; columns: 2; column-gap: 2.2rem; padding-left: 1.55rem; list-style: decimal; }
+.toc li { break-inside: avoid; line-height: 1.5; }
+.toc li::marker { color: #8b502a; font-variant-numeric: tabular-nums; }
+.toc a { display: block; padding: .34rem 0; }
+.android-policy section { padding: 2rem 0; scroll-margin-top: .5rem; }
+.android-policy section + section { border-top: 1px solid #e6d7c8; }
+@media (max-width: 680px) {
+  .toc ol { columns: 1; }
+  .toc a { padding: .52rem 0; }
+  footer nav { justify-content: center; }
+}
+@media print {
+  body { background: white; color: black; }
+  .policy-brand, main .language-row, .toc, footer, #lizmusic-back-to-top { display: none; }
+  main { display: block; }
+  .android-policy { border: none; font-size: 11pt; }
+  .android-policy section { padding: 1rem 0; }
+  .android-policy h2 { break-after: avoid; }
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tools.lizmediaapp.com/?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/platforms.html?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/platforms.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/platforms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/platforms.html" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/en/platforms.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/platforms.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/platforms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/platforms.html" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/privacy.html?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/privacy.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/privacy.html" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/privacy.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/privacy.html" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/support.html?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/support.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/support.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/support.html" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/en/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/support.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/support.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/support.html" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/terms.html?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/terms.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/terms.html" />
+  </url>
+  <url>
+    <loc>https://tools.lizmediaapp.com/en/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.lizmediaapp.com/terms.html?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.lizmediaapp.com/en/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.lizmediaapp.com/terms.html" />
+  </url>
+</urlset>

@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        var targetHost = host;
+        var shouldRedirect = false;
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+        if (host === canonicalHost && window.location.protocol !== 'https:') shouldRedirect = true;
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) window.location.replace(target);
+      })();
+    </script>
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <title>Android 个人音频库 - LizMusic</title>
+    <meta name="description" content="在 Android 上为自己拥有、创作、录制或获准使用的文件建立个人音频库，包括音乐和卡拉 OK 录音。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/personal-audio-library-android.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="Android 个人音频库 - LizMusic">
+    <meta property="og:description" content="用 LizMusic 管理自己有权使用的音频文件、个人录音、练习曲目、卡拉 OK 录音以及云端或本地曲库。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/personal-audio-library-android.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Android 个人音频库 - LizMusic">
+    <meta name="twitter:description" content="整理自己拥有、创作、录制或获准使用的个人音频文件。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android 个人音频库","url":"https://music.lizmediaapp.com/zh/personal-audio-library-android.html","description":"了解 LizMusic 如何支持用户拥有、创作、录制或获准使用的个人音频文件。","image":"https://music.lizmediaapp.com/image/lizmusic-logo.png","author":{"@type":"Organization","name":"LizMusic","url":"https://music.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"LizMusic 提供音乐文件吗？","acceptedAnswer":{"@type":"Answer","text":"不提供。LizMusic 不提供音乐、卡拉 OK 曲目、伴奏、共享曲库、下载链接或绕过版权限制的工具。"}},{"@type":"Question","name":"可以用 LizMusic 播放卡拉 OK 录音吗？","acceptedAnswer":{"@type":"Answer","text":"可以。你可以用 LizMusic 播放自己拥有、创作、录制或获准使用的卡拉 OK 录音或个人录音。"}},{"@type":"Question","name":"谁负责确认音频文件的使用权？","acceptedAnswer":{"@type":"Answer","text":"用户有责任确保播放的音频文件归自己所有、由自己创作或录制，或已取得使用许可。"}}],"inLanguage":"zh-CN"}</script>
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/personal-audio-library-android.html" data-local-href="../personal-audio-library-android.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/personal-audio-library-android.html" data-local-href="./personal-audio-library-android.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/personal-audio-library-android.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./personal-audio-library-android.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../personal-audio-library-android.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <a href="./" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回 LizMusic</a>
+        <div class="mt-8 max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">个人音频</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">在 Android 上建立个人音频库</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                LizMusic 专为你拥有、亲自创作、录制或获准使用的个人音频文件设计，包括合法获得的音乐、个人录音、练习曲目和卡拉 OK 录音。
+            </p>
+        </div>
+        <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm">
+            <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">版权与内容范围</h2>
+            <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+                LizMusic 不提供音乐、卡拉 OK 曲目、伴奏、共享曲库、下载链接或绕过版权限制的工具。你有责任确保播放的音频文件归你所有、由你创作或录制，或已取得使用许可。
+            </p>
+        </section>
+<section class="music-guide">
+    <h2>保留不同录制版本，避免重复收录</h2>
+    <p>假设两次录音都生成了 intro.mp3。分别放入 Practice/Day-1 和 Practice/Day-2。给工作副本设置不同的标题，例如 Intro 01 和 Intro 02，原始录音另行保存。</p>
+    <p>如果两个条目看起来仍然一样，请比较时长和开头的内容。删除前检查是否同时从本地和云端添加了同一个目录。移除重叠的来源与删除录音是两种不同的操作。</p>
+    <nav><a href="./webdav-music-library.html">在 NAS 上整理同一批录音</a></nav>
+</section>
+
+        <section class="mt-12 grid gap-5 md:grid-cols-3">
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.35rem] font-extrabold tracking-[-0.03em] text-slate-900">本地文件</h2>
+                <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">将专辑、录音和练习音频直接保存在 Android 设备上。</p>
+            </article>
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.35rem] font-extrabold tracking-[-0.03em] text-slate-900">云端存储</h2>
+                <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">连接自己的 Google Drive、Dropbox、OneDrive 或 WebDAV 存储，访问由你管理的文件。</p>
+            </article>
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.35rem] font-extrabold tracking-[-0.03em] text-slate-900">离线听歌</h2>
+                <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">网络较弱时，可以提前准备好有权使用的音频文件供离线收听。</p>
+            </article>
+        </section>
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2.15rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">继续阅读</h2>
+            <div class="mt-6 grid gap-4 md:grid-cols-2">
+                <a href="./cloud-music-player-android.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">Android 云端音乐播放器</a>
+                <a href="./webdav-music-library.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">WebDAV 曲库</a>
+                <a href="./local-vs-cloud-music-player-android.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">本地与云端音乐播放器对比</a>
+                <a href="./does-lizmusic-upload-my-music.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">LizMusic 会上传我的音乐吗？</a>
+            </div>
+        </section>
+    </main>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+</body></html>

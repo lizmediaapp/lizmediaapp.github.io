@@ -1,0 +1,35 @@
+body { overflow-wrap: anywhere; }
+.music-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem 1.25rem;
+  padding: 1.5rem;
+  background: white;
+  border-top: 1px solid #eee2d7;
+  font: 500 .925rem/1.7 system-ui, sans-serif;
+}
+.music-links a, .music-guide a { color: #804119; text-decoration: underline; text-underline-offset: .2em; }
+.music-links a:hover, .music-guide a:hover { color: #46230c; }
+.music-guide { margin: 2rem auto; padding: clamp(1rem, 4vw, 2rem); border: 1px solid #eee2d7; border-radius: 1.5rem; background: #fffaf5; line-height: 1.8; }
+.music-guide h2 { color: #4a2e1d; font-size: clamp(1.35rem, 4vw, 1.8rem); line-height: 1.25; font-weight: 800; letter-spacing: -.025em; }
+.music-guide p, .music-guide ol { margin-top: 1rem; max-width: 75ch; }
+.music-guide ol { padding-left: 1.25rem; list-style: decimal; }
+.music-guide li + li { margin-top: .75rem; }
+.music-guide nav { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; font-weight: 700; }
+footer nav { flex-wrap: wrap; }
+@media (max-width: 520px) {
+  header.fixed > div { padding-inline: .875rem; gap: .5rem; }
+  header.fixed > div > a:first-child { gap: .5rem; }
+  header.fixed > div > a:first-child img { width: 2rem; height: 2rem; }
+  header.fixed > div > a:first-child span { font-size: 1.2rem; }
+  header.fixed > div > a:last-child { min-width: 0; padding: .8rem; font-size: .875rem; }
+  main h1[class] { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.12; }
+  main h2[class] { font-size: 1.5rem; line-height: 1.25; }
+}
+
+.music-guide li > p { margin-top: .25rem; }
+.music-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.music-checks > div { border-top: 2px solid #e4b08a; padding-top: .75rem; }
+.music-checks h3 { color: #4a2e1d; font-weight: 750; line-height: 1.4; }
+.music-checks p { margin-top: .5rem; }

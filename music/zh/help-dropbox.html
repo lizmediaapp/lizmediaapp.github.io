@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        var targetHost = host;
+        var shouldRedirect = false;
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+        if (host === canonicalHost && window.location.protocol !== 'https:') shouldRedirect = true;
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) window.location.replace(target);
+      })();
+    </script>
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <title>Dropbox 帮助 - LizMusic</title>
+    <meta name="description" content="了解如何在 Android 上将自己的 Dropbox 账号连接到 LizMusic、选择音乐文件夹并解决常见的 Dropbox 播放问题。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/help-dropbox.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="Dropbox 帮助 - LizMusic">
+    <meta property="og:description" content="在 LizMusic 中播放 Dropbox 音乐的设置与故障排查指南。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/help-dropbox.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Dropbox 帮助 - LizMusic">
+    <meta name="twitter:description" content="将自己的 Dropbox 曲库连接到 LizMusic，解决常见的播放或授权问题。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/help-dropbox.html" data-local-href="../help-dropbox.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/help-dropbox.html" data-local-href="./help-dropbox.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/help-dropbox.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <main class="mx-auto max-w-5xl px-6 py-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./help-dropbox.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../help-dropbox.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <a href="./help.html" class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors hover:text-primary">返回帮助中心</a>
+        <div class="mt-8 max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Dropbox 帮助</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">将 LizMusic 连接到自己的 Dropbox 曲库</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                用自己的 Dropbox 账号授权后，LizMusic 即可播放个人 Dropbox 空间中的音乐。LizMusic 不提供 Dropbox 账号、托管音乐或共享曲库。
+            </p>
+        </div>
+
+        <section class="music-guide">
+            <h2>找不到新录音</h2>
+            <p>如果 Friday 文件夹中已有 take-01.mp3，但新录制的 take-02.mp3 仅在笔记本电脑上可见，请等待它同步到手机上的 Dropbox。检查录音是否保存在其他子文件夹中。只有账号或授权发生变动时才需要重新连接。</p>
+            <p>这些排查步骤适用于已联网的 Android 版 LizMusic。Windows 版播放本地文件。</p>
+            <nav aria-label="Dropbox 指南"><a href="./dropbox-music-player-android.html">Dropbox 适合我吗？</a><a href="./how-to-play-music-from-dropbox-on-android.html">播放第一段录音</a></nav>
+        </section>
+<section class="music-guide">
+    <h2>区分上传延迟和列表未更新</h2>
+    <p>刷新 LizMusic 前，先在手机的 Dropbox 中查找 take-02.mp3。如果只有电脑上能看到，请在电脑检查上传情况，并确认两台设备使用同一账号。刷新曲库无法完成尚未结束的上传。</p>
+    <p>等手机可以在 Dropbox 中打开 take-02.mp3 后，核对上级文件夹是否与 LizMusic 中选择的一致。刷新这个目录，分别播放两段录音。应能听到新录音，同时仍可打开原来的录音。</p>
+</section>
+
+
+        <section class="mt-10 grid gap-5 md:grid-cols-2">
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">准备工作</h2>
+                <ul class="mt-4 space-y-3 text-[0.98rem] leading-8 text-slate-600">
+                    <li>一个已经存有音乐文件的 Dropbox 账号。</li>
+                    <li>受支持的音频文件，保存在当前登录账号可访问的文件夹中。</li>
+                    <li>Android 设备上需有浏览器，以便完成 Dropbox 授权。</li>
+                </ul>
+            </article>
+            <article class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                <h2 class="text-[1.5rem] font-extrabold tracking-[-0.03em] text-slate-900">常用设置步骤</h2>
+                <ol class="mt-4 list-decimal space-y-3 pl-5 text-[0.98rem] leading-8 text-slate-600">
+                    <li>打开 LizMusic，依次进入“设置”→“存储”→“添加存储”。</li>
+                    <li>选择 Dropbox。</li>
+                    <li>登录自己的 Dropbox 账号。</li>
+                    <li>同意所请求的访问权限。</li>
+                    <li>选择要让 LizMusic 扫描并播放的文件夹路径。</li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2rem] font-extrabold tracking-[-0.04em] text-slate-900">Dropbox 常见问题与解决办法</h2>
+            <div class="mt-6 grid gap-5 md:grid-cols-2">
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">看不到音乐</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">确认所选 Dropbox 文件夹中有受支持的音频文件，且当前账号拥有这些文件或有权访问。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">授权已过期</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">如果访问权限被撤销、令牌过期或你修改了 Dropbox 账号设置，请在 LizMusic 中重新连接 Dropbox。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">文件已移动或重命名</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">如果 LizMusic 建立索引后文件在 Dropbox 中的路径发生变化，请刷新曲库。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">网络不稳定</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">移动网络或 Wi-Fi 不可靠时，请提前准备好需要离线收听的专辑。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+            <h2 class="text-3xl font-extrabold">想进一步了解云端播放？</h2>
+            <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+                如果还在考虑曲库存放在哪里，可以比较 Dropbox、Google Drive、OneDrive、WebDAV、本地文件和离线缓存。
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4">
+                <a href="./dropbox-music-player-android.html" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">查看 Dropbox 概览</a>
+                <a href="./cloud-music-player-android.html" class="inline-flex rounded-xl border border-slate-500 px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:border-slate-300">比较云端播放方式</a>
+            </div>
+        </section>
+    </main>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+</body></html>

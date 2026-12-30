@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'music.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.music.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/music' || path.indexOf('/music/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/music' || path.indexOf('/music/') === 0)) {
+          path = path.replace(/^\/music(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <title>适用于 Android 的 Google Drive 音乐播放器 - LizMusic</title>
+    <meta name="description" content="在 Android 上用 LizMusic 播放自己的 Google Drive 曲库。了解如何搭配本地文件、WebDAV、OneDrive、离线听歌和歌词功能。">
+    <link rel="canonical" href="https://music.lizmediaapp.com/zh/google-drive-music-player-android.html">
+    <link rel="icon" type="image/x-icon" href="../image/lizmusic.ico">
+    <meta property="og:title" content="适用于 Android 的 Google Drive 音乐播放器 - LizMusic">
+    <meta property="og:description" content="将自己的 Google Drive 曲库连接到 LizMusic，在 Android 上用专门的音乐播放器聆听。">
+    <meta property="og:url" content="https://music.lizmediaapp.com/zh/google-drive-music-player-android.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="适用于 Android 的 Google Drive 音乐播放器 - LizMusic">
+    <meta name="twitter:description" content="用 LizMusic 在 Android 上播放自己的 Google Drive 音乐文件，同时使用本地、WebDAV、OneDrive 和离线播放功能。">
+    <meta name="twitter:image" content="https://music.lizmediaapp.com/image/lizmusic-logo.png">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"在 Android 上播放 Google 云端硬盘中的音乐","description":"在 Android 上用 LizMusic 播放自己的 Google Drive 曲库。了解如何搭配本地文件、WebDAV、OneDrive、离线听歌和歌词功能。","url":"https://music.lizmediaapp.com/zh/google-drive-music-player-android.html","image":"https://music.lizmediaapp.com/image/lizmusic-logo.png","datePublished":"2026-05-15T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizMusic","url":"https://music.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<link rel="stylesheet" href="../music-guide.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://music.lizmediaapp.com/google-drive-music-player-android.html" data-local-href="../google-drive-music-player-android.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://music.lizmediaapp.com/zh/google-drive-music-player-android.html" data-local-href="./google-drive-music-player-android.html">
+    <link rel="alternate" hreflang="x-default" href="https://music.lizmediaapp.com/google-drive-music-player-android.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="music" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="music" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <header class="fixed left-0 right-0 top-5 z-40 px-4 sm:px-6">
+        <div class="mx-auto flex h-[86px] max-w-[1400px] items-center justify-between rounded-[2rem] border border-[#efe3d7] bg-white/94 px-6 shadow-[0_22px_60px_-38px_rgba(106,74,47,0.35)] backdrop-blur-xl sm:px-8 lg:px-10">
+            <a href="./" class="flex items-center gap-3 transition-opacity hover:opacity-90">
+                <img src="../image/lizmusic-logo.png" alt="LizMusic" class="h-12 w-12 rounded-2xl object-contain">
+                <span class="text-[2rem] font-extrabold tracking-[-0.03em] text-[#141414]">LizMusic</span>
+            </a>
+            <nav class="hidden items-center gap-10 lg:flex">
+                <a href="./" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">首页</a>
+                <a href="./features.html" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">功能</a>
+                <a href="./help.html" class="text-[1.05rem] font-medium text-[#1c1c1c] transition-colors hover:text-primary">帮助</a>
+            </nav>
+            <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.music" class="inline-flex min-w-[148px] items-center justify-center rounded-[1.1rem] bg-[#f47c20] px-6 py-4 text-base font-bold text-white shadow-[0_16px_32px_-22px_rgba(244,124,32,0.8)] transition-transform hover:-translate-y-0.5">获取应用</a>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./google-drive-music-player-android.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../google-drive-music-player-android.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <div class="max-w-3xl">
+            <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Google Drive 音乐</p>
+            <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">用 LizMusic 在 Android 上播放 Google Drive 音乐</h1>
+            <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+                LizMusic 可连接你的 Google Drive 曲库，让文件继续保存在云端，同时用专为听歌和管理个人曲库设计的 Android 播放器播放与整理音乐。
+            </p>
+        </div>
+
+        <section class="music-guide">
+            <h2>适合我的曲库吗？</h2>
+            <p>如果个人音乐文件夹在“我的云端硬盘”中，且你能在这台手机上登录，就可以选择 Google Drive。收到他人发送的链接并不代表你授权的账号能访问该文件夹。如果旅途中可能断网，出发前请先试播本地副本。</p>
+            <p>连接 Google Drive 需要网络畅通且服务可用。本指南适用于 Android。Windows 版 LizMusic 播放本地音频文件。</p>
+            <nav aria-label="Google Drive 指南"><a href="./how-to-play-music-from-google-drive-on-android.html">播放第一段录音</a><a href="./help-google-drive.html">解决连接与播放问题</a></nav>
+        </section>
+<section class="music-guide">
+    <h2>你需要播放哪份文件？</h2>
+    <div class="music-checks">
+        <div><h3>已在“我的云端硬盘”中</h3><p>如果能在手机上用同一个账号打开录音，也能选择所在文件夹，请先试播一首，再添加完整曲库。</p></div>
+        <div><h3>只有分享链接</h3><p>浏览器能打开链接，可能是因为登录了另一个账号。先向所有者确认实际文件夹的访问权限，再决定是否使用。</p></div>
+        <div><h3>仅在手机上</h3><p>如果文件已在本地且无需同步，可直接使用本地播放，省去上传和新的授权请求。</p></div>
+    </div>
+    <nav><a href="./help-local.html">使用已有的本地录音</a></nav>
+</section>
+
+
+        <section class="mt-10 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">使用 Google Drive 前须知</h2>
+            <div class="mt-6 grid gap-5 md:grid-cols-3">
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">使用自己的账号</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Google Drive 访问使用你授权的账号与文件夹。LizMusic 不提供音乐托管空间。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">整理好文件</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">清晰的文件夹结构能让你更方便地浏览和播放云端曲库，也有助于排查问题。</p>
+                </article>
+                <article class="rounded-2xl bg-slate-50 p-5">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">提前应对弱网环境</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">访问云端缓慢、中断或不稳定时，提前准备离线播放仍然很有用。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+            <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">相关 LizMusic 页面</h2>
+            <div class="mt-6 grid gap-4 md:grid-cols-2">
+                <a href="./help-google-drive.html" class="rounded-2xl border border-slate-200 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">Google Drive 连接帮助</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">查看 Google Drive 授权设置与故障排查指南。</p>
+                </a>
+                <a href="./offline-music-player-android.html" class="rounded-2xl border border-slate-200 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                    <h3 class="text-[1.15rem] font-extrabold text-slate-900">Android 离线音乐播放器</h3>
+                    <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解如何用离线听歌补充云端曲库的播放方式。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-[#eee2d7] bg-white/88 py-10 px-6">
+        <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 text-[0.96rem] text-[#7a7a7a] sm:flex-row">
+            <p>© 2026 Liz Media。保留所有权利。</p>
+            <nav class="flex gap-6">
+                <a href="./help.html" class="hover:text-primary">帮助中心</a>
+            </nav>
+        </div>
+    </footer>
+    <nav class="music-links" aria-label="LizMusic 资源">
+        <a href="./">LizMusic 首页</a>
+        <a href="./help.html">帮助中心</a>
+        <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+        <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        <a href="./privacy-plain.html">Android 应用隐私政策</a>
+        <a href="./terms-plain.html">Android 应用服务条款</a>
+        <a href="./privacy-windows.html">Windows 应用隐私政策</a>
+        <a href="./terms-windows.html">Windows 应用服务条款</a>
+    </nav>
+
+
+</body></html>
